@@ -1,38 +1,45 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>訪看ハンドブック</title>
+<title>いっぽ ハンドブック</title>
+<link rel="icon" href="/static/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600;700&family=Noto+Serif+JP:wght@700&display=swap" rel="stylesheet">
 <style id="app-css">
   :root{
-    --bg:#F5F7F6; --surface:#FFFFFF; --surface2:#EEF2F0;
-    --ink:#22302D; --muted:#5C6B67; --line:#DFE6E3;
-    --accent:#0E7A6E; --accent-ink:#0A5C53; --accent-soft:#E2F0ED;
-    --warn:#A16207; --warn-soft:#F8EFDC;
+    --bg:#faf9f7; --surface:#FFFFFF; --surface2:#f4f2ee;
+    --ink:#2d3748; --muted:#718096; --line:#e8e5df;
+    --accent:#3a9d6e; --accent-ink:#2d7a56; --accent-soft:#e8f8ef;
+    --gold:#c9a96e; --gold-soft:#faf5eb;
+    --pink:#d4829e; --pink-soft:#fdf0f4;
+    --warn:#A16207; --warn-soft:#faf5eb;
     --info:#31547E; --info-soft:#E5ECF4;
-    --shadow:0 1px 2px rgba(34,48,45,.06), 0 4px 16px rgba(34,48,45,.06);
+    --shadow:0 1px 3px rgba(0,0,0,.04), 0 4px 20px rgba(0,0,0,.04);
   }
   @media (prefers-color-scheme: dark){
     :root{
-      --bg:#131A18; --surface:#1B2422; --surface2:#222D2A;
-      --ink:#E6ECEA; --muted:#92A19C; --line:#2B3733;
-      --accent:#43B3A3; --accent-ink:#7ACDC1; --accent-soft:#173430;
+      --bg:#141a17; --surface:#1c2520; --surface2:#243029;
+      --ink:#e6ecea; --muted:#92a19c; --line:#2d3b34;
+      --accent:#5ec492; --accent-ink:#7dd3a8; --accent-soft:#1a3d2a;
       --warn:#DCA84F; --warn-soft:#312610;
       --info:#8FB0D8; --info-soft:#1D2A3A;
       --shadow:0 1px 2px rgba(0,0,0,.3), 0 4px 16px rgba(0,0,0,.25);
     }
   }
   :root[data-theme="light"]{
-    --bg:#F5F7F6; --surface:#FFFFFF; --surface2:#EEF2F0;
-    --ink:#22302D; --muted:#5C6B67; --line:#DFE6E3;
-    --accent:#0E7A6E; --accent-ink:#0A5C53; --accent-soft:#E2F0ED;
-    --warn:#A16207; --warn-soft:#F8EFDC;
+    --bg:#faf9f7; --surface:#FFFFFF; --surface2:#f4f2ee;
+    --ink:#2d3748; --muted:#718096; --line:#e8e5df;
+    --accent:#3a9d6e; --accent-ink:#2d7a56; --accent-soft:#e8f8ef;
+    --gold:#c9a96e; --gold-soft:#faf5eb;
+    --pink:#d4829e; --pink-soft:#fdf0f4;
+    --warn:#A16207; --warn-soft:#faf5eb;
     --info:#31547E; --info-soft:#E5ECF4;
-    --shadow:0 1px 2px rgba(34,48,45,.06), 0 4px 16px rgba(34,48,45,.06);
+    --shadow:0 1px 3px rgba(0,0,0,.04), 0 4px 20px rgba(0,0,0,.04);
   }
   :root[data-theme="dark"]{
-    --bg:#131A18; --surface:#1B2422; --surface2:#222D2A;
-    --ink:#E6ECEA; --muted:#92A19C; --line:#2B3733;
-    --accent:#43B3A3; --accent-ink:#7ACDC1; --accent-soft:#173430;
+    --bg:#141a17; --surface:#1c2520; --surface2:#243029;
+    --ink:#e6ecea; --muted:#92a19c; --line:#2d3b34;
+    --accent:#5ec492; --accent-ink:#7dd3a8; --accent-soft:#1a3d2a;
     --warn:#DCA84F; --warn-soft:#312610;
     --info:#8FB0D8; --info-soft:#1D2A3A;
     --shadow:0 1px 2px rgba(0,0,0,.3), 0 4px 16px rgba(0,0,0,.25);
@@ -41,7 +48,7 @@
   html,body{margin:0;padding:0}
   body{
     background:var(--bg); color:var(--ink);
-    font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic Medium","Yu Gothic","Noto Sans JP",Meiryo,sans-serif;
+    font-family:'Noto Sans JP',"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic Medium","Yu Gothic",Meiryo,sans-serif;
     font-size:15px; line-height:1.65;
     -webkit-font-smoothing:antialiased;
   }
@@ -50,25 +57,32 @@
   /* ---------- header ---------- */
   header.app{
     position:sticky; top:0; z-index:20;
-    background:var(--surface); border-bottom:1px solid var(--line);
+    background:linear-gradient(135deg, rgba(255,255,255,.97), rgba(250,245,235,.95));
+    backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);
+    border-bottom:1px solid rgba(201,169,110,.12);
     padding:0 20px;
+    box-shadow:0 1px 8px rgba(0,0,0,.03);
   }
-  .hd-inner{max-width:1080px; margin:0 auto; display:flex; align-items:center; gap:14px; height:58px;}
-  .brand{display:flex; align-items:center; gap:10px; cursor:pointer; user-select:none;}
-  .brand-mark{
-    width:30px;height:30px;border-radius:8px;background:var(--accent);
-    display:grid;place-items:center;color:#fff;font-weight:700;font-size:15px;flex:none;
-  }
-  .brand h1{font-size:16px; font-weight:700; margin:0; letter-spacing:.02em;}
-  .brand .sub{font-size:11px; color:var(--muted); letter-spacing:.08em; display:block; line-height:1.2;}
+  .hd-inner{max-width:1080px; margin:0 auto; display:flex; align-items:center; gap:14px; height:60px;}
+  .brand{display:flex; align-items:center; gap:12px; cursor:pointer; user-select:none;}
+  .brand-logo{width:40px;height:40px;border-radius:50%;object-fit:contain;flex:none;}
+  .brand h1{font-family:'Noto Serif JP',serif; font-size:17px; font-weight:700; margin:0; letter-spacing:.05em; color:#2d7a56;}
+  .brand .sub{font-size:10px; color:var(--gold); letter-spacing:.18em; display:block; line-height:1.2; font-weight:600;}
+  .hd-user{font-size:12px; color:var(--muted); display:flex; align-items:center; gap:8px;}
+  .hd-user .name{font-weight:600; color:var(--ink);}
+  .hd-user a{color:var(--accent); text-decoration:none; font-weight:600; font-size:12px;}
+  .hd-user a:hover{text-decoration:underline;}
+  .hd-admin-link{color:var(--accent); text-decoration:none; font-size:12px; font-weight:600; margin-right:4px;}
+  .hd-admin-link:hover{text-decoration:underline;}
   .hd-spacer{flex:1}
   .btn{
     border:1px solid var(--line); background:var(--surface); color:var(--ink);
-    border-radius:8px; padding:7px 14px; font-size:13.5px; cursor:pointer;
+    border-radius:10px; padding:8px 16px; font-size:13.5px; cursor:pointer;
+    transition:all .2s;
   }
-  .btn:hover{background:var(--surface2)}
-  .btn.primary{background:var(--accent); border-color:var(--accent); color:#fff; font-weight:600;}
-  .btn.primary:hover{background:var(--accent-ink); border-color:var(--accent-ink);}
+  .btn:hover{background:var(--surface2); border-color:var(--accent);}
+  .btn.primary{background:linear-gradient(135deg,#3a9d6e,#5ec492); border-color:transparent; color:#fff; font-weight:600; box-shadow:0 2px 8px rgba(58,157,110,.18);}
+  .btn.primary:hover{opacity:.9; box-shadow:0 4px 12px rgba(58,157,110,.25);}
   .btn:focus-visible, .card:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible{
     outline:2px solid var(--accent); outline-offset:2px;
   }
@@ -86,10 +100,11 @@
   .cat-btn{
     display:flex; align-items:center; gap:8px; text-align:left;
     border:none; background:none; color:var(--muted);
-    padding:9px 12px; border-radius:8px; font-size:14px; cursor:pointer; white-space:nowrap;
+    padding:10px 14px; border-radius:12px; font-size:14px; cursor:pointer; white-space:nowrap;
+    transition:all .2s;
   }
-  .cat-btn:hover{background:var(--surface2); color:var(--ink);}
-  .cat-btn.on{background:var(--accent-soft); color:var(--accent-ink); font-weight:700;}
+  .cat-btn:hover{background:var(--gold-soft); color:var(--ink);}
+  .cat-btn.on{background:linear-gradient(135deg,#e8f8ef,#faf5eb); color:var(--accent-ink); font-weight:700; box-shadow:0 1px 4px rgba(58,157,110,.08);}
   .cat-btn .n{
     margin-left:auto; font-size:11.5px; background:var(--surface2); color:var(--muted);
     border-radius:99px; padding:1px 8px; font-variant-numeric:tabular-nums;
@@ -99,9 +114,11 @@
   /* ---------- doc list ---------- */
   .searchbar{margin-bottom:16px; display:flex; gap:10px;}
   .searchbar input{
-    flex:1; border:1px solid var(--line); background:var(--surface); color:var(--ink);
-    border-radius:9px; padding:9px 14px; font-size:14.5px; font-family:inherit;
+    flex:1; border:1.5px solid var(--line); background:var(--surface); color:var(--ink);
+    border-radius:12px; padding:11px 16px; font-size:14.5px; font-family:inherit;
+    transition:border-color .2s, box-shadow .2s;
   }
+  .searchbar input:focus{border-color:var(--accent); box-shadow:0 0 0 3px rgba(58,157,110,.08);}
   .searchbar input::placeholder{color:var(--muted)}
   .group-label{
     font-size:12px; letter-spacing:.14em; color:var(--muted); font-weight:700;
@@ -110,24 +127,28 @@
   .group-label:first-of-type{margin-top:0}
   .cards{display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:12px;}
   .card{
-    background:var(--surface); border:1px solid var(--line); border-radius:12px;
-    padding:15px 16px 13px; cursor:pointer; text-align:left; color:var(--ink);
-    display:flex; flex-direction:column; gap:8px; box-shadow:var(--shadow);
-    transition:border-color .15s;
+    background:var(--surface); border:1px solid var(--line); border-radius:16px;
+    padding:18px 20px 16px; cursor:pointer; text-align:left; color:var(--ink);
+    display:flex; flex-direction:column; gap:8px;
+    box-shadow:0 1px 3px rgba(0,0,0,.03), 0 4px 16px rgba(0,0,0,.03);
+    transition:all .25s cubic-bezier(.16,1,.3,1);
+    position:relative; overflow:hidden;
   }
-  .card:hover{border-color:var(--accent)}
+  .card::before{content:''; position:absolute; top:0; left:0; right:0; height:3px; background:linear-gradient(90deg,#3a9d6e,#7dd3a8,#c9a96e); opacity:0; transition:opacity .25s;}
+  .card:hover{border-color:rgba(58,157,110,.3); box-shadow:0 8px 28px rgba(58,157,110,.1); transform:translateY(-2px);}
+  .card:hover::before{opacity:1;}
   .card h3{margin:0; font-size:14.5px; font-weight:700; line-height:1.45;}
   .card p{margin:0; font-size:12.5px; color:var(--muted); line-height:1.55;}
   .tags{display:flex; flex-wrap:wrap; gap:5px; margin-top:auto;}
   .pill{
-    font-size:10.5px; border-radius:99px; padding:2px 9px; font-weight:700; letter-spacing:.03em;
+    font-size:10.5px; border-radius:99px; padding:3px 10px; font-weight:700; letter-spacing:.03em;
     background:var(--surface2); color:var(--muted);
   }
-  .pill.ready{background:var(--accent-soft); color:var(--accent-ink);}
-  .pill.planned{background:var(--warn-soft); color:var(--warn);}
-  .pill.hoken{background:var(--info-soft); color:var(--info);}
+  .pill.ready{background:#e8f8ef; color:#2d7a56;}
+  .pill.planned{background:#faf5eb; color:#8b7340;}
+  .pill.hoken{background:#ede8f5; color:#6b46a3;}
   .pill.duty{background:var(--surface2); color:var(--muted);}
-  .pill.guide{background:var(--info-soft); color:var(--info);}
+  .pill.guide{background:#fdf0f4; color:#a85474;}
 
   /* ---------- 手順フロー ---------- */
   ol.flow{margin:0; padding:0; list-style:none; counter-reset:st;}
@@ -138,11 +159,14 @@
   ol.flow li:last-child{border-bottom:none}
   ol.flow li::before{
     content:counter(st); position:absolute; left:0; top:10px;
-    width:24px; height:24px; border-radius:50%;
-    background:var(--accent); color:#fff;
-    display:grid; place-items:center; font-size:12.5px; font-weight:700;
+    width:26px; height:26px; border-radius:50%;
+    background:linear-gradient(135deg,#3a9d6e,#7dd3a8); color:#fff;
+    display:grid; place-items:center; font-size:12px; font-weight:700;
     font-variant-numeric:tabular-nums;
+    box-shadow:0 2px 8px rgba(58,157,110,.2);
   }
+  ol.flow li:nth-child(3n+2)::before{background:linear-gradient(135deg,#c9a96e,#dbc195);}
+  ol.flow li:nth-child(3n+3)::before{background:linear-gradient(135deg,#d4829e,#e8a8bc);}
 
   /* ---------- detail view ---------- */
   .backbar{margin-bottom:16px;}
@@ -151,14 +175,15 @@
     color:var(--accent-ink); border-color:var(--line);
   }
   .detail-head{display:flex; align-items:flex-start; gap:12px; flex-wrap:wrap; margin-bottom:6px;}
-  .detail-head h2{margin:0; font-size:21px; font-weight:700; line-height:1.4; text-wrap:balance;}
+  .detail-head h2{margin:0; font-family:'Noto Serif JP',serif; font-size:22px; font-weight:700; line-height:1.5; text-wrap:balance; color:#2d7a56;}
   .detail-desc{color:var(--muted); font-size:14px; max-width:640px; margin:6px 0 20px;}
   .panel{
-    background:var(--surface); border:1px solid var(--line); border-radius:12px;
-    padding:18px 20px; margin-bottom:16px; box-shadow:var(--shadow);
+    background:var(--surface); border:1px solid var(--line); border-radius:16px;
+    padding:22px 24px; margin-bottom:18px;
+    box-shadow:0 1px 3px rgba(0,0,0,.03), 0 4px 16px rgba(0,0,0,.03);
   }
   .panel h4{
-    margin:0 0 10px; font-size:12px; letter-spacing:.14em; color:var(--muted); font-weight:700;
+    margin:0 0 12px; font-size:11.5px; letter-spacing:.18em; color:var(--gold); font-weight:700; text-transform:uppercase;
   }
   ul.items{margin:0; padding:0 0 0 2px; list-style:none;}
   ul.items li{
@@ -170,10 +195,61 @@
     width:7px; height:7px; border-radius:2px; background:var(--accent);
   }
   .note{
-    background:var(--warn-soft); border-radius:10px; padding:12px 15px;
+    background:linear-gradient(135deg,#faf5eb,#fdf0f4); border-radius:14px; padding:14px 18px;
     font-size:13.5px; color:var(--ink); line-height:1.7;
+    border-left:3px solid var(--gold);
   }
-  .note b{color:var(--warn)}
+  .note b{color:#8b7340;}
+
+  /* ---------- doc-table (data tables in detail) ---------- */
+  .doc-table{width:100%; border-collapse:collapse; font-size:13.5px; margin:8px 0 4px;}
+  .doc-table th, .doc-table td{padding:9px 12px; border:1px solid var(--line); text-align:left; vertical-align:top;}
+  .doc-table th{background:var(--surface2); font-weight:700; font-size:12.5px; color:var(--accent-ink); white-space:nowrap;}
+  .doc-table thead th{background:linear-gradient(135deg,#e8f8ef,#faf5eb); text-align:center;}
+  .doc-table tbody tr:hover{background:rgba(58,157,110,.03);}
+  .doc-table .num{text-align:right; font-variant-numeric:tabular-nums;}
+  .doc-table .cen{text-align:center;}
+  .doc-table .sub{font-size:11.5px; color:var(--muted); display:block; margin-top:2px;}
+  .doc-table .hl{background:#e8f8ef;}
+
+  /* ---------- timeline ---------- */
+  .timeline{position:relative; padding:0; margin:8px 0; list-style:none;}
+  .timeline::before{content:''; position:absolute; left:56px; top:8px; bottom:8px; width:3px; background:linear-gradient(to bottom,#3a9d6e,#c9a96e,#d4829e); border-radius:2px;}
+  .tl-item{position:relative; padding:6px 0 14px 86px; font-size:14px;}
+  .tl-time{position:absolute; left:0; top:7px; width:46px; text-align:right; font-size:13px; font-weight:700; color:var(--accent-ink); font-variant-numeric:tabular-nums;}
+  .tl-dot{position:absolute; left:52px; top:10px; width:11px; height:11px; border-radius:50%; background:#fff; border:3px solid var(--accent); z-index:1;}
+  .tl-item:nth-child(even) .tl-dot{border-color:var(--gold);}
+  .tl-item:nth-child(3n) .tl-dot{border-color:var(--pink);}
+  .tl-label{font-weight:700; display:inline;}
+  .tl-desc{font-size:13px; color:var(--muted); margin-top:2px;}
+
+  /* ---------- alert levels ---------- */
+  .alert-box{border-radius:12px; padding:12px 16px; font-size:13.5px; margin:6px 0;}
+  .alert-box.red{background:#fef2f2; border-left:4px solid #dc2626; color:#991b1b;}
+  .alert-box.yellow{background:#fffbeb; border-left:4px solid #d97706; color:#92400e;}
+  .alert-box.green{background:#f0fdf4; border-left:4px solid #16a34a; color:#166534;}
+  .alert-box.blue{background:#eff6ff; border-left:4px solid #2563eb; color:#1e40af;}
+  :root[data-theme="dark"] .alert-box.red{background:#2d1515; color:#fca5a5;}
+  :root[data-theme="dark"] .alert-box.yellow{background:#2d2215; color:#fcd34d;}
+  :root[data-theme="dark"] .alert-box.green{background:#152d1a; color:#86efac;}
+  :root[data-theme="dark"] .alert-box.blue{background:#15202d; color:#93c5fd;}
+
+  /* ---------- info-grid (card-style info blocks) ---------- */
+  .info-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:10px; margin:8px 0;}
+  .info-card{background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:14px 16px;}
+  .info-card .ic-label{font-size:11px; color:var(--muted); font-weight:700; letter-spacing:.08em; margin-bottom:4px;}
+  .info-card .ic-value{font-size:15px; font-weight:700; color:var(--ink);}
+  .info-card .ic-sub{font-size:12px; color:var(--muted); margin-top:2px;}
+
+  /* ---------- comparison / decision flow ---------- */
+  .vs-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:8px 0;}
+  @media(max-width:640px){.vs-grid{grid-template-columns:1fr;}}
+  .vs-box{border-radius:12px; padding:16px; border:1px solid var(--line);}
+  .vs-box h5{margin:0 0 8px; font-size:14px; display:flex; align-items:center; gap:6px;}
+  .vs-box ul{margin:4px 0 0; padding-left:18px; font-size:13px; line-height:1.7;}
+  .vs-box.left{background:#f0fdf4; border-color:rgba(58,157,110,.2);}
+  .vs-box.right{background:#eff6ff; border-color:rgba(37,99,235,.15);}
+
   .planned-box{
     border:1.5px dashed var(--line); border-radius:12px; padding:20px;
     text-align:center; color:var(--muted); font-size:13.5px;
@@ -243,13 +319,14 @@
 <header class="app">
   <div class="hd-inner">
     <div class="brand" onclick="go('home')" tabindex="0" role="button" aria-label="ホームへ">
-      <div class="brand-mark">看</div>
+      <img class="brand-logo" src="/static/logo.png" alt="いっぽ">
       <div>
-        <h1>訪看ハンドブック</h1>
-        <span class="sub">訪問看護の手順と書類</span>
+        <h1>いっぽ ハンドブック</h1>
+        <span class="sub">訪問看護ステーション いっぽ</span>
       </div>
     </div>
     <div class="hd-spacer"></div>
+    <div class="hd-user" id="hd-user"></div>
     <button class="btn" onclick="openSettings()">⚙ 事業所情報</button>
   </div>
 </header>
@@ -334,14 +411,81 @@ const DOCS = [
      '「個人情報の取り扱いには重々注意しています。事業所内での共有のほか、主治医・ケアマネジャーへの連絡、レセプト提出等で情報をやり取りします。学会発表や実習生対応が生じる場合は別途同意をいただきます」'
    ],
    note:'【訪問看護指示書の重要ルール】指示書が届く前にサービスを開始しない（原則）。指示書なしで訪問しトラブルが起きた場合、看護師・事業者の責任となる。急ぎの場合はFAXでの受領、または口頭での指示内容確認で対応可。指示書到着前は「契約のみ・実績なし」とする。｜【請求書】15日に送付→月末払い。訪問予定があれば訪問時に手渡しすると郵送代の節約になる。'},
+  {id:'ryokin', cat:'keiyaku', name:'利用料金の早見表（医療保険・介護保険）', status:'guide',
+   tags:['マニュアル','保険制度'],
+   desc:'利用者・家族への料金説明に使う早見表。医療保険と介護保険の違い、基本料金、加算の仕組みを整理。',
+   sections:[
+     {title:'医療保険の料金（1割負担の場合）', html:`
+<table class="doc-table"><thead><tr><th>区分</th><th>項目</th><th>金額（1割）</th><th>備考</th></tr></thead><tbody>
+<tr class="hl"><td rowspan="3"><b>毎回</b></td><td>基本療養費</td><td class="num">555円/回</td><td>週3回まで（週4回〜は680円）</td></tr>
+<tr class="hl"><td>管理療養費</td><td class="num">771円 / 301円</td><td>月初日 / 2日目以降</td></tr>
+<tr class="hl"><td>物価対応料</td><td class="num">6円 / 2円</td><td>月初日 / 2日目以降</td></tr>
+<tr><td><b>月額</b></td><td>24時間対応体制加算</td><td class="num">652円/月</td><td>利用者の希望で適用（届出済み）</td></tr>
+<tr><td rowspan="4"><b>該当時</b></td><td>緊急訪問看護加算</td><td class="num">265円/回</td><td>オンコールでの緊急訪問</td></tr>
+<tr><td>長時間訪問看護加算</td><td class="num">520円/回</td><td>90分超（特別管理の利用者のみ）</td></tr>
+<tr><td>複数名訪問看護加算</td><td class="num">450円/回</td><td>看護師2名での訪問</td></tr>
+<tr><td>情報提供療養費</td><td class="num">150円/月</td><td>市町村等への情報提供</td></tr>
+</tbody></table>`},
+     {title:'精神科訪問看護の料金（1割負担）', html:`
+<table class="doc-table"><tbody>
+<tr><td>精神科基本療養費（Ⅰ）</td><td class="num">575円/回</td><td>週3回まで（30分以上）</td></tr>
+<tr><td>精神科複数回訪問加算</td><td class="num">450円/回</td><td>1日に2回目以降</td></tr>
+</tbody></table>`},
+     {title:'保険外費用（運営規程 第7条）', html:`
+<table class="doc-table"><tbody>
+<tr><td>死後の処置（エンゼルケア）</td><td class="num"><b>15,000円</b>（税込）</td></tr>
+<tr><td>不在・無断キャンセル</td><td class="num"><b>1,000円</b>（税込）</td></tr>
+</tbody></table>
+<div class="alert-box yellow" style="margin-top:8px">※ 急変・入院・天災等やむを得ない場合はキャンセル料免除</div>`},
+     {title:'医療保険 vs 介護保険の違い', html:`
+<div class="vs-grid">
+  <div class="vs-box left"><h5>🟢 医療保険</h5><ul>
+    <li>年齢制限なし（小児〜高齢者）</li><li>主治医の指示書で開始</li><li>週3回まで（特別指示で拡大可）</li><li>自己負担 1〜3割</li><li>精神科は別枠の加算体系</li>
+  </ul></div>
+  <div class="vs-box right"><h5>🔵 介護保険</h5><ul>
+    <li>要介護・要支援認定が必要</li><li>ケアプランに基づく</li><li>支給限度額あり（超過分10割）</li><li>自己負担 1〜3割（負担割合証）</li><li>1単位≒10〜11.4円（地域加算）</li>
+  </ul></div>
+</div>
+<div class="alert-box red" style="margin-top:8px">⚠ <b>同一建物減算に注意：</b>1日に同じ建物で3人以上訪問すると基本療養費が大幅に減算される → 訪問日を分散してスケジュール調整する</div>`}
+   ],
+   note:'いっぽは開業初期に<b>精神科＋医療保険の軽〜中等度患者</b>で立ち上げ予定。介護保険の利用者は要介護認定とケアプランが必要なため、ケアマネジャーとの連携が前提。'},
+  {id:'shijisho', cat:'keiyaku', name:'訪問看護指示書の取り扱い', status:'guide',
+   tags:['マニュアル','重要'],
+   desc:'訪問看護の根拠となる指示書。種類・有効期限・依頼方法・管理のすべて。',
+   flow:[
+     '新規契約時に主治医へ指示書を依頼する（依頼書のFAXまたは郵送）',
+     '届いた指示書の内容を確認する（氏名・保険番号・指示内容・有効期間・主治医署名）',
+     '指示書をカイポケに登録し、原本はファイリングして保管する',
+     '有効期限（通常6か月以内）を管理表で管理し、期限1か月前に更新依頼を出す',
+     '主治医の指示内容に変更があれば、新しい指示書をもらう（口頭指示→後日書面化）',
+   ],
+   itemsTitle:'指示書の種類',
+   items:[
+     '【訪問看護指示書】通常の指示書。有効期間は最長6か月。すべての訪問看護の根拠',
+     '【特別訪問看護指示書】急性増悪等で頻回訪問が必要な場合。有効期間14日。月1回発行（気管カニューレ・真皮を超える褥瘡は月2回可）',
+     '【精神科訪問看護指示書】精神疾患の利用者に使用。一般の指示書とは別様式',
+     '【在宅患者訪問点滴注射指示書】週3回以上の点滴が必要な場合。有効期間7日',
+   ],
+   note:'【絶対ルール】指示書がない状態でサービスを提供してはならない。万が一トラブルが起きた場合、指示書なしの訪問は看護師個人と事業所の責任問題になる。急ぎの場合は主治医にFAXで即日発行を依頼する。'},
 
   /* ---- 通常対応（訪問時のふだんの対応） ---- */
   {id:'ichinichi', cat:'houmon', name:'出勤から退勤まで（1日の流れ）', status:'guide',
    tags:['マニュアル'],
    desc:'1日の仕事の全体像。訪問1件ごとの動きは「訪問当日の流れ」を参照。',
-   flow:['出勤・体調チェック（発熱・症状があるときは出勤前に管理者へ連絡して指示を受ける）','朝礼・申し送りで当日の訪問予定と利用者さんの変化を共有する','訪問準備（バッグ点検・指示内容/計画の確認・移動ルート確認）','訪問へ（1件ごとの流れは「訪問当日の流れ」参照。件と件の間で手指衛生）','昼休憩はしっかり取る（移動しながらの「ながら休憩」にしない）','帰所後：記録・報告を済ませ、翌日の準備と物品補充をする','退勤前：管理者・オンコール当番への申し送りを済ませてから帰る'],
+   body:`<h4>1日のタイムライン</h4>
+<ul class="timeline">
+  <li class="tl-item"><span class="tl-time">8:50</span><span class="tl-dot"></span><span class="tl-label">出勤・体調チェック</span><div class="tl-desc">発熱・症状があるときは出勤前に管理者へ連絡。検温・手指消毒</div></li>
+  <li class="tl-item"><span class="tl-time">9:00</span><span class="tl-dot"></span><span class="tl-label">朝礼・申し送り</span><div class="tl-desc">当日の訪問予定・利用者の変化を共有。オンコール当番からの引き継ぎ</div></li>
+  <li class="tl-item"><span class="tl-time">9:15</span><span class="tl-dot"></span><span class="tl-label">訪問準備</span><div class="tl-desc">バッグ点検・指示内容/計画の確認・移動ルート確認・カルテ端末の充電チェック</div></li>
+  <li class="tl-item"><span class="tl-time">9:30</span><span class="tl-dot"></span><span class="tl-label">午前の訪問（2〜3件）</span><div class="tl-desc">1件ごとの流れは「訪問当日の流れ」参照。件と件の間で必ず手指衛生</div></li>
+  <li class="tl-item"><span class="tl-time">12:00</span><span class="tl-dot"></span><span class="tl-label">昼休憩（60分）</span><div class="tl-desc">しっかり休む。移動しながらの「ながら休憩」にしない</div></li>
+  <li class="tl-item"><span class="tl-time">13:00</span><span class="tl-dot"></span><span class="tl-label">午後の訪問（2〜3件）</span><div class="tl-desc">午後は認知症や精神科など対応に時間がかかりやすい方を入れることも</div></li>
+  <li class="tl-item"><span class="tl-time">16:30</span><span class="tl-dot"></span><span class="tl-label">帰所・記録</span><div class="tl-desc">カイポケで記録を完成。報告が必要な変化は管理者へ。翌日の準備・物品補充</div></li>
+  <li class="tl-item"><span class="tl-time">17:45</span><span class="tl-dot"></span><span class="tl-label">申し送り・退勤</span><div class="tl-desc">管理者・オンコール当番への申し送りを済ませてから退勤</div></li>
+</ul>
+<div class="alert-box blue" style="margin-top:12px">📋 <b>直行直帰の場合：</b>開業初期は事務所出勤。件数増加後に導入予定。1件目の訪問開始＝出勤、最終訪問終了＝退勤。自宅⇔患者宅は通勤扱い（無給）。連絡ルールは事業所の取り決めに従う。</div>`,
    items:['訪問予定表','申し送りノート・事業所内チャット','携行品チェックリスト'],
-   note:'直行直帰する場合の連絡ルール（誰に・いつ・何を）は事業所の取り決めに従う。'},
+   note:'管理者（劉）のノルマ：12〜3月は6件/日、4月以降は4件/日。正社員は5件/日が目安。'},
   {id:'houmon-flow', cat:'houmon', name:'訪問当日の流れ（基本の型）', status:'guide',
    tags:['マニュアル'],
    desc:'ふだんの訪問1件の流れ。出発前の準備から帰所後の記録までの基本の型。',
@@ -401,6 +545,118 @@ const DOCS = [
    desc:'訪問バッグの中身の点検リスト。印刷してバッグに入れておき、定期的にチェックする。',
    items:['バイタル測定用品（体温計・血圧計・パルスオキシメーター・聴診器）','手指衛生用品（消毒剤・石けん・ペーパータオル）','PPE（手袋・マスク・エプロン）','処置用品（事業所の規定による）','記録用品・端末','名札・身分証・連絡先リスト','持ち帰り用ビニール袋'],
    note:'月1回など点検のタイミングを決めて、確認日を記録しておく。'},
+  {id:'keikakusho', cat:'houmon', name:'訪問看護計画書・報告書の作成ガイド', status:'guide',
+   tags:['マニュアル','重要','実地指導頻出'],
+   desc:'毎月作成する計画書と報告書の書き方。加算算定の根拠にもなる重要書類。カイポケで作成。',
+   flow:[
+     '初回訪問後、訪問看護指示書の内容に基づいて訪問看護計画書を作成する',
+     '計画書は利用者・家族に説明し、同意の署名をもらう（説明日・同意日を記録に残す）',
+     '計画書の内容：看護上の問題点・目標・具体的なケア内容・訪問頻度・緊急時の対応',
+     '毎月末に当月の経過をまとめ、訪問看護報告書を作成する',
+     '報告書の内容：実施した看護内容・利用者の状態変化・バイタルの推移・今後の方針',
+     '翌月10日までに計画書・報告書を主治医へ提出する（カイポケから印刷→FAXまたは郵送）',
+     '状態変化があった場合は計画を見直し、新しい計画書を再作成→再同意を得る',
+   ],
+   items:[
+     '計画書に必ず書く項目：看護・リハビリテーションの目標 ／ 問題点・解決策 ／ 評価',
+     '報告書に必ず書く項目：病状の経過 ／ 看護の内容 ／ 家族等との連携 ／ 衛生材料等の使用量・必要量',
+     '提出先：主治医（必須）／ ケアマネジャー（介護保険の場合）',
+   ],
+   note:'<b>実地指導の頻出指摘：</b>①計画書に利用者の同意署名がない ②報告書が主治医に提出されていない ③状態が変わっているのに計画が更新されていない。毎月ルーチンで作成し、提出記録（FAX送信票等）も保管する。'},
+  {id:'vital-kijun', cat:'houmon', name:'バイタルサイン基準値と報告判断', status:'guide',
+   tags:['マニュアル','クイックリファレンス'],
+   desc:'バイタルサインの正常値と「いつ報告するか」の判断基準。迷ったら報告する。',
+   body:`<h4>成人バイタルサイン基準値</h4>
+<table class="doc-table"><thead><tr><th>項目</th><th style="background:#f0fdf4">正常</th><th style="background:#fffbeb">注意</th><th style="background:#fef2f2">緊急報告</th></tr></thead><tbody>
+<tr><td><b>体温</b></td><td>36.0〜37.0℃</td><td>37.0〜37.9℃（微熱）</td><td>38.0℃以上</td></tr>
+<tr><td><b>脈拍</b></td><td>60〜100回/分</td><td>50〜59 or 101〜119</td><td>50未満 or 120以上</td></tr>
+<tr><td><b>血圧（収縮期）</b></td><td>100〜139 mmHg</td><td>140〜179 mmHg</td><td>180以上 or 90未満</td></tr>
+<tr><td><b>血圧（拡張期）</b></td><td>60〜89 mmHg</td><td>90〜109 mmHg</td><td>110以上</td></tr>
+<tr><td><b>呼吸</b></td><td>12〜20回/分</td><td>10〜11 or 21〜29</td><td>10未満 or 30以上</td></tr>
+<tr><td><b>SpO2</b></td><td>96〜99%</td><td>93〜95%</td><td>90%未満</td></tr>
+</tbody></table>`,
+   sections:[
+     {title:'報告レベルの判断基準', html:`
+<div class="alert-box red">🚨 <b>緊急報告（すぐ管理者・主治医へ）</b><br>意識レベルの低下 ／ 呼吸困難・チアノーゼ ／ 胸痛 ／ 大量出血 ／ 急激な血圧低下 ／ SpO2 90%未満 ／ 痙攣 ／ ショック症状</div>
+<div class="alert-box yellow">⚡ <b>当日中に報告</b><br>バイタルが通常範囲を逸脱 ／ 新しい症状の出現 ／ 食事・水分が摂れていない ／ 転倒あり ／ 服薬できていない ／ 発熱38℃未満だが普段より高い</div>
+<div class="alert-box green">📋 <b>次回訪問時にフォロー</b><br>軽微な変動でベースラインに近い ／ 一過性の症状で改善した ／ 本人の訴えが軽微</div>`}
+   ],
+   note:'利用者ごとに「いつもの値（ベースライン）」は異なる。高齢者は平熱が低い人も多いため、37.5℃でも「その人にとっては発熱」の場合がある。<b>ベースラインからの変化量</b>で判断する。'},
+  {id:'fukuyaku', cat:'houmon', name:'服薬管理・与薬の手順', status:'guide',
+   tags:['マニュアル'],
+   desc:'在宅での服薬確認・管理の手順。残薬チェックと飲み忘れ防止の工夫。',
+   flow:[
+     '訪問時に処方薬の内容を確認する（お薬手帳・処方箋・薬袋で照合）',
+     '残薬を確認する（1週間分のカレンダーや薬袋の残りで飲み忘れを把握）',
+     '飲み忘れが多い場合は原因を探る（忘れる？副作用がつらい？開封できない？）',
+     '服薬カレンダー・一包化・服薬時間の工夫など、本人に合った方法を提案する',
+     '残薬が多い場合は主治医・薬剤師に報告し、処方調整を検討する',
+     '麻薬・向精神薬は特に管理状況を確認し記録に残す',
+   ],
+   items:[
+     '確認項目：薬の名前・用法用量・残数・保管状態（遮光・冷所等）',
+     '記録すべきこと：服薬状況（○自己管理できている ／ △一部飲み忘れ ／ ×管理困難）・残薬数・指導内容',
+     '副作用の観察：ふらつき・眠気・便秘・口渇・低血糖症状・出血傾向など（薬の種類に応じて）',
+   ],
+   note:'看護師は処方の変更はできないが、「この薬でこういう症状が出ている」「残薬がこれだけある」と主治医に情報提供することが重要な役割。'},
+  {id:'jokuso', cat:'houmon', name:'褥瘡（床ずれ）の予防と処置', status:'guide',
+   tags:['マニュアル','処置'],
+   desc:'在宅で多い褥瘡の予防策と処置の基本。DESIGNで経過を評価する。',
+   flow:[
+     '毎回の訪問で好発部位（仙骨・踵・後頭部・肩甲骨等）を観察する',
+     '発赤を発見したら指で押して消退するか確認する（消退しない発赤＝Stage Ⅰ）',
+     '褥瘡を発見したらDESIGN-R®で評価し、主治医に報告する',
+     '主治医の指示に基づいて処置を実施する（洗浄→外用薬→被覆材）',
+     '処置内容・創の状態・サイズを毎回記録する（写真も可能であれば撮る）',
+     '予防策を本人・家族に指導する（体位変換・栄養・スキンケア・除圧用具）',
+   ],
+   items:[
+     '【DESIGN-R® 評価項目】D:深さ ／ E:滲出液 ／ S:サイズ ／ I:炎症・感染 ／ G:肉芽組織 ／ N:壊死組織 ／ P:ポケット',
+     '【好発部位】仰臥位：仙骨・踵・後頭部 ／ 側臥位：大転子・外果 ／ 座位：坐骨・尾骨',
+     '【予防の柱】①体位変換（2時間ごと目安）②栄養改善（タンパク質・亜鉛）③スキンケア（清潔・保湿）④除圧用具（エアマット等）',
+   ],
+   note:'褥瘡の処置は特別管理加算の対象（真皮を超える褥瘡）。加算算定には「計画的な管理」の記録が必要。処置内容・創の変化を毎回詳しく記録する。'},
+  {id:'taiin-conf', cat:'houmon', name:'退院時カンファレンス・退院前訪問', status:'guide',
+   tags:['マニュアル','連携'],
+   desc:'入院中の利用者の退院に向けたカンファレンス参加と退院前訪問の手順。スムーズな在宅移行のために。',
+   flow:[
+     '病院から退院カンファレンスの案内を受けたら日程を調整し参加する',
+     'カンファレンス前に利用者の情報（入院前の状態・ケア内容・生活状況）を整理する',
+     'カンファレンスでは①退院後の医療処置 ②服薬内容の変更 ③ADLの変化 ④必要な福祉用具 ⑤家族の介護力を確認する',
+     '退院前訪問（入院中に自宅を訪問して環境を確認）が必要な場合は病院と調整する',
+     '退院後の訪問看護計画を作成し、初回訪問の日程を決める',
+     '退院当日〜翌日に初回訪問を実施し、在宅での状態を確認する',
+   ],
+   items:[
+     '退院時共同指導加算（医療保険）：退院時カンファレンスに参加した場合に算定可',
+     '退院前訪問：入院中に自宅を訪問し、療養環境を評価。退院後の計画に反映',
+     '確認すべきこと：新しい処方内容・処置内容・リハビリ目標・介護用品の手配・次回受診日',
+   ],
+   note:'退院カンファレンスへの参加は加算が取れるだけでなく、病院スタッフと直接情報交換できる貴重な機会。積極的に参加する。'},
+  {id:'kasan-guide', cat:'houmon', name:'加算算定の早見ガイド', status:'guide',
+   tags:['マニュアル','保険制度','管理者'],
+   desc:'いっぽで算定できる主な加算と、算定に必要な記録・要件の一覧。「記録がなければ算定できない」が大原則。',
+   sections:[
+     {title:'医療保険の主な加算', html:`
+<table class="doc-table"><thead><tr><th>加算名</th><th>金額</th><th>頻度</th><th>算定要件・必要な記録</th></tr></thead><tbody>
+<tr class="hl"><td><b>24時間対応体制</b></td><td class="num">652円</td><td class="cen">月1回</td><td>届出＋利用者の書面同意</td></tr>
+<tr><td><b>緊急訪問看護</b></td><td class="num">265円</td><td class="cen">毎回</td><td>24h届出＋緊急訪問の記録（連絡内容・訪問必要性・看護内容）</td></tr>
+<tr><td><b>長時間訪問看護</b></td><td class="num">520円</td><td class="cen">毎回</td><td>90分超の訪問。特別管理加算対象者のみ</td></tr>
+<tr><td><b>複数名訪問看護</b></td><td class="num">450円</td><td class="cen">毎回</td><td>2名訪問の理由を記録（暴力リスク等）</td></tr>
+<tr class="hl"><td><b>特別管理（Ⅰ）</b></td><td class="num">500円</td><td class="cen">月1回</td><td>人工呼吸器・気管カニューレ使用者</td></tr>
+<tr class="hl"><td><b>特別管理（Ⅱ）</b></td><td class="num">250円</td><td class="cen">月1回</td><td>在宅酸素・真皮超の褥瘡・留置カテーテル・人工肛門等</td></tr>
+<tr><td><b>退院時共同指導</b></td><td class="num">800円</td><td class="cen">退院時</td><td>入院中の医療機関と共同指導。カンファ記録必須</td></tr>
+<tr><td><b>ターミナルケア療養費</b></td><td class="num">2,500円</td><td class="cen">死亡時</td><td>死亡日前14日以内に2回以上訪問＋ターミナルケア記録</td></tr>
+</tbody></table>`},
+     {title:'介護保険の主な加算', html:`
+<table class="doc-table"><thead><tr><th>加算名</th><th>単位数</th><th>頻度</th><th>算定要件</th></tr></thead><tbody>
+<tr><td><b>初回加算</b></td><td class="num">300単位</td><td class="cen">月1回</td><td>新規利用開始月（過去2月利用なし）</td></tr>
+<tr><td><b>緊急時訪問看護</b></td><td class="num">574単位</td><td class="cen">月1回</td><td>24h届出＋利用者同意＋緊急対応記録</td></tr>
+<tr><td><b>特別管理（Ⅰ）</b></td><td class="num">500単位</td><td class="cen">月1回</td><td>医療保険と同じ対象者</td></tr>
+<tr><td><b>看護体制強化</b></td><td class="num">600単位</td><td class="cen">月1回</td><td>看護職員6割以上常勤・ターミナル件数等</td></tr>
+</tbody></table>`}
+   ],
+   note:'<b>加算算定の鉄則：</b>①届出が必要な加算は事前に届け出る ②利用者の同意が必要な加算は書面で同意を取る ③「実施した内容」を記録に残す — 記録がなければ実施したとみなされない。'},
 
   /* ---- 人事・労務（パスワード保護） ---- */
   {id:'kinmu', cat:'tsujo', name:'勤務形態一覧表（勤務表）', status:'planned',
@@ -433,6 +689,38 @@ const DOCS = [
    desc:'職員の定期健康診断の実施記録。年1回の実施が事業者の義務。',
    items:['健康診断の実施日・受診者','ワクチン接種歴（B型肝炎・インフルエンザ等）の把握','ストレスチェック（50人以上の場合）'],
    note:''},
+  {id:'renrakusaki', cat:'tsujo', name:'連絡先一覧（緊急・関係機関）', status:'guide',
+   tags:['共通','重要'],
+   desc:'業務で使う連絡先の一覧。印刷して訪問バッグに入れておく。',
+   sections:[
+     {title:'事業所', html:`
+<table class="doc-table"><tbody>
+<tr><td><b>いっぽ（事業所）</b></td><td class="num">047-707-3812</td><td>FAX: 047-707-3813</td></tr>
+<tr><td><b>管理者 劉 娜</b></td><td class="num">※事業所で共有</td><td></td></tr>
+<tr><td><b>代表 広辺 雅乃</b></td><td class="num">090-1389-6888</td><td></td></tr>
+</tbody></table>`},
+     {title:'緊急', html:`
+<div style="display:flex;gap:12px;flex-wrap:wrap">
+<div class="alert-box red" style="flex:1;min-width:140px;text-align:center;font-size:18px"><b>救急 119</b></div>
+<div class="alert-box blue" style="flex:1;min-width:140px;text-align:center;font-size:18px"><b>警察 110</b></div>
+</div>`},
+     {title:'行政・相談窓口', html:`
+<table class="doc-table"><tbody>
+<tr><td>市川市介護保険課 施設グループ</td><td class="num">047-712-8548</td><td>苦情窓口②</td></tr>
+<tr><td>千葉県高齢者福祉課（介護指定）</td><td class="num">043-223-2386</td><td>変更届・届出</td></tr>
+<tr><td>千葉県国保連</td><td class="num">043-245-7428</td><td>苦情窓口③</td></tr>
+<tr><td>関東信越厚生局 千葉事務所</td><td class="num">043-379-2716</td><td>医療保険指定</td></tr>
+<tr><td>市川市地域包括支援センター</td><td class="num">※担当地域で異なる</td><td>虐待通報先</td></tr>
+</tbody></table>`},
+     {title:'保険・車両', html:`
+<table class="doc-table"><tbody>
+<tr><td>損害賠償保険</td><td>※加入後に記載</td></tr>
+<tr><td>車両保険・ロードサービス</td><td>※車内にも掲示</td></tr>
+<tr><td>駐車場</td><td>東菅野3-32-8 3番（月額8,800円）</td></tr>
+</tbody></table>`}
+   ],
+   note:'主治医・ケアマネジャー・薬局の連絡先は利用者ごとにカイポケで管理する。この一覧は定期的に更新する。'},
+
   {id:'kaigi', cat:'seibi', name:'委員会・研修 記録', status:'ready',
    tags:['義務','実地指導頻出'],
    desc:'感染対策委員会（6か月に1回以上）・虐待防止委員会・各種研修・訓練の開催記録。開催の証拠として必須。',
@@ -488,14 +776,110 @@ const DOCS = [
    flow:['本人の生活歴・できること・大切にしてきたことを把握する（その人らしさを中心に置く）','説得より納得。間違いを正面から否定せず、本人の世界に合わせて安心できる声かけをする','服薬・食事・水分・排泄など生活の基本を毎回確認する（本人の申告だけに頼らず、残薬や冷蔵庫の中など事実で確認）','急な症状の変化はせん妄や身体疾患（脱水・感染・便秘など）の可能性があるため、見逃さず報告する','外出して戻れない・火の始末などの安全リスクを評価し、家族・ケアマネジャーと環境調整を検討する','介護者の疲労・共倒れ・虐待リスクに気を配り、必要に応じて地域包括支援センターにつなぐ'],
    items:['生活歴・本人情報シート','服薬カレンダー','家族・ケアマネジャーの連絡先','地域包括支援センターの連絡先'],
    note:'「いつもと違う」に最初に気づけるのは訪問看護。小さな変化も記録して共有する。'},
+  {id:'tenteki', cat:'senmon', name:'在宅点滴・中心静脈カテーテル管理', status:'guide',
+   tags:['マニュアル','処置'],
+   desc:'在宅での点滴実施と中心静脈カテーテル（CV・PICC）の管理手順。',
+   flow:[
+     '訪問前に主治医の指示書を確認する（薬剤名・投与量・投与速度・投与日）',
+     '手指衛生→穿刺部位の観察（発赤・腫脹・疼痛・浸出液がないか確認）',
+     '点滴ルートの接続・滴下速度の調整を行う（輸液ポンプ使用時は設定値を確認）',
+     '投与中の観察：アレルギー反応（蕁麻疹・呼吸苦）・血管外漏出（腫脹・疼痛）がないか確認',
+     '投与終了後：ヘパリンロックまたは生食フラッシュ→ルート処理→刺入部の保護',
+     'CV・PICCの場合：刺入部のドレッシング交換（指示された頻度で。通常週1〜2回）',
+     '実施内容・観察結果を記録し、異常があれば主治医に報告する',
+   ],
+   items:[
+     '【在宅患者訪問点滴注射指示書】週3回以上の点滴時に必要。有効期間7日',
+     '【観察ポイント】刺入部：発赤・腫脹・疼痛・浸出液 ／ ルート：閉塞・接続外れ・エアー',
+     '【緊急時】発熱+悪寒（カテーテル感染疑い）→すぐ主治医に報告。ルート破損→クランプして連絡',
+   ],
+   note:'中心静脈カテーテル管理は特別管理加算（Ⅱ）の対象。処置内容・観察結果を毎回記録する。'},
+  {id:'kyuin', cat:'senmon', name:'吸引・経管栄養の管理', status:'guide',
+   tags:['マニュアル','処置'],
+   desc:'気管吸引と経管栄養（胃ろう・経鼻）の在宅での実施手順と家族指導。',
+   flow:[
+     '吸引：SpO2低下・ゴロゴロ音・呼吸努力がみられたら実施する',
+     '吸引前にカフ圧（気管切開の場合）を確認する',
+     '吸引圧は20kPa以下（新生児は10kPa以下）。1回の吸引は10〜15秒以内',
+     '吸引後にSpO2・呼吸状態を確認し、痰の量・性状・色を記録する',
+     '経管栄養：栄養剤の種類・量・注入速度を指示書で確認する',
+     '注入前に胃残量を確認し、体位を30〜45度挙上する',
+     '注入中・注入後30分は上半身挙上を維持し、嘔吐・腹部膨満に注意する',
+     '胃ろうの場合：ろう孔周囲の皮膚を観察し、スキンケアを実施する',
+   ],
+   items:[
+     '【家族への指導項目】吸引器の使い方・吸引カテーテルの管理 ／ 経管栄養の準備・注入手順',
+     '【緊急時】チューブ抜去→ろう孔にガーゼ→すぐ主治医連絡（ろう孔は数時間で閉鎖し始める）',
+     '【観察記録】痰の量(少・中・多)・性状(粘稠・水様)・色(白・黄・緑) ／ 腹部膨満・嘔吐の有無',
+   ],
+   note:'気管カニューレ使用者は特別管理加算（Ⅰ）の対象。吸引と経管栄養は家族が行う場合も多いため、手技の確認と再指導を定期的に行う。'},
+  {id:'hifu-haisetsu', cat:'senmon', name:'スキンケア・排泄ケアの基本', status:'guide',
+   tags:['マニュアル'],
+   desc:'在宅で頻度の高いスキンケアと排泄管理（バルーンカテーテル・ストーマ含む）。',
+   flow:[
+     '皮膚の観察：乾燥・発赤・浮腫・びらん・白癬（水虫）をチェックする',
+     '清潔保持：清拭・入浴介助・足浴・陰部洗浄を計画に基づいて実施する',
+     '保湿：入浴/清拭後に保湿剤を塗布する（特に冬季・高齢者の乾燥肌）',
+     'バルーンカテーテル：尿の色・量・混濁を確認。固定位置・膀胱洗浄の要否を観察',
+     'ストーマ：ストーマの色（ピンク〜赤が正常）・周囲皮膚・排泄物の状態を観察',
+     '排便管理：便秘→最終排便日・腹部膨満・食事量を確認し、主治医に下剤調整を相談',
+   ],
+   items:[
+     '【バルーンカテーテル】交換目安：2〜4週間（主治医指示）。尿路感染徴候：混濁・発熱・膀胱部痛',
+     '【ストーマ】装具交換：3〜5日ごと ／ 皮膚トラブル：びらん・かぶれがあれば皮膚保護材を検討',
+     '【IAD（失禁関連皮膚炎）】排泄物の付着で皮膚が赤くなる→洗浄+撥水性クリームで予防',
+   ],
+   note:'留置カテーテル・人工肛門は特別管理加算（Ⅱ）の対象。ストーマケアは装具メーカーの認定看護師への相談も活用する。'},
+  {id:'tashokusu', cat:'senmon', name:'多職種連携の基本（誰に何を伝えるか）', status:'guide',
+   tags:['マニュアル','連携'],
+   desc:'訪問看護師が関わる多職種と、それぞれに伝えるべきこと・もらうべき情報の整理。',
+   body:`<h4>多職種との連携マップ</h4>
+<table class="doc-table"><thead><tr><th>連携先</th><th>こちらから伝えること</th><th>もらう情報</th><th>主な連絡手段</th></tr></thead><tbody>
+<tr><td><b>主治医</b></td><td>状態変化・バイタル異常・処置結果・計画書/報告書</td><td>指示書・処方変更・治療方針</td><td>FAX・電話・報告書</td></tr>
+<tr><td><b>ケアマネジャー</b></td><td>サービス変更の必要性・入院/退院・状態悪化</td><td>ケアプラン・他サービス情報・認定更新</td><td>電話・FAX・担当者会議</td></tr>
+<tr><td><b>薬剤師</b></td><td>残薬状況・副作用の訴え・服薬困難の原因</td><td>薬の作用/副作用・一包化の可否・配合変化</td><td>電話・お薬手帳</td></tr>
+<tr><td><b>PT/OT/ST</b></td><td>ADLの変化・転倒リスク・嚥下状態</td><td>リハビリ進捗・自主トレメニュー</td><td>カルテ・ミーティング</td></tr>
+<tr><td><b>ヘルパー（訪問介護）</b></td><td>体調変化・注意事項・皮膚トラブル</td><td>生活状況・食事量・家族の変化</td><td>連絡ノート・電話</td></tr>
+<tr><td><b>地域包括支援センター</b></td><td>虐待疑い・介護負担過多・独居リスク</td><td>地域の社会資源・福祉サービス情報</td><td>電話・訪問</td></tr>
+</tbody></table>`,
+   note:'<b>サービス担当者会議</b>：ケアマネが招集。ケアプランの共有と多職種の意見交換の場。訪問看護からは医療面の意見を述べる。欠席時は書面で意見を提出。'},
+  {id:'hoken-handan', cat:'senmon', name:'医療保険 vs 介護保険の判断フロー', status:'guide',
+   tags:['マニュアル','保険制度'],
+   desc:'訪問看護で医療保険・介護保険のどちらを使うかの判断基準。請求ミスを防ぐために必ず確認。',
+   body:`<h4>判断フローチャート</h4>
+<div class="alert-box green">① 利用者は<b>介護保険の認定</b>（要支援・要介護）を受けていますか？</div>
+<div style="padding-left:24px">
+  <div class="alert-box blue" style="margin:6px 0">→ <b>NO</b>（認定なし or 40歳未満 or 小児）＝ <b>医療保険</b></div>
+  <div class="alert-box yellow" style="margin:6px 0">→ <b>YES</b>（認定あり）＝ 原則<b>介護保険</b>　ただし以下の例外あり ↓</div>
+</div>
+<div class="alert-box red" style="margin:8px 0">🔄 <b>介護認定があっても医療保険になるケース：</b></div>
+<table class="doc-table"><tbody>
+<tr><td>①</td><td><b>厚労省が定める疾病等</b></td><td>末期の悪性腫瘍・多発性硬化症・ALS・パーキンソン病（ヤール3以上）等 20疾病</td></tr>
+<tr><td>②</td><td><b>精神科訪問看護</b></td><td>精神科の主治医から精神科訪問看護指示書が出ている場合</td></tr>
+<tr><td>③</td><td><b>特別訪問看護指示書</b></td><td>急性増悪等で主治医が発行。14日間は医療保険</td></tr>
+<tr><td>④</td><td><b>認知症以外の精神疾患</b></td><td>認知症は介護保険。それ以外の精神疾患は医療保険</td></tr>
+</tbody></table>`,
+   note:'<b>迷ったら管理者に確認。</b>医療保険と介護保険を同月に併用できるケースもあるが、原則はどちらか一方。請求先を間違えると返戻になるため、契約時に必ず確認する。'},
 
   /* ---- イレギュラー対応 ---- */
   {id:'oncall-flow', cat:'irreg', name:'緊急時（オンコール）対応フロー', status:'guide',
    tags:['マニュアル','24時間対応'],
    desc:'夜間・休日にオンコール電話を受けたときの対応手順。',
-   flow:['電話を受け、利用者名・症状・バイタル・服薬状況・家族の状況を聞き取る','緊急度を判断する（生命に関わる状態なら、ためらわず119番通報を案内する）','電話対応で済む場合：具体的な対処方法を伝え、翌日のフォロー（訪問または電話）を約束する','緊急訪問が必要な場合：当番看護師が訪問し、必要に応じて主治医へ報告し指示を受ける','家族・ケアマネジャーへ状況を連絡する','対応内容を必ず記録する（緊急訪問は加算算定の根拠になる）'],
+   body:`<h4>オンコール手当（運営規程準拠）</h4>
+<table class="doc-table"><thead><tr><th>種別</th><th>時間帯</th><th>単価</th></tr></thead><tbody>
+<tr><td><b>待機手当（平日）</b></td><td>18:00〜翌08:59</td><td class="num">2,000円/回</td></tr>
+<tr><td><b>待機手当（土日祝）</b></td><td>09:00〜翌08:59</td><td class="num">5,000円/回</td></tr>
+<tr><td><b>出動手当（日中）</b></td><td>08:00〜18:00</td><td class="num">3,000円/回</td></tr>
+<tr><td><b>出動手当（夜間）</b></td><td>18:00〜22:00 / 06:00〜08:00</td><td class="num">4,000円/回</td></tr>
+<tr><td><b>出動手当（深夜）</b></td><td>22:00〜06:00</td><td class="num">5,000円/回</td></tr>
+</tbody></table>
+<h4 style="margin-top:16px">緊急度の判断</h4>
+<div class="alert-box red">🚨 <b>119番通報を案内する状況：</b>意識なし・呼吸停止・心停止・大量出血・激しい胸痛・痙攣が止まらない・アナフィラキシー</div>
+<div class="alert-box yellow">⚡ <b>緊急訪問が必要：</b>高熱+全身状態悪化・転倒で動けない・カテーテルトラブル・強い疼痛・呼吸状態の悪化・精神状態の急変</div>
+<div class="alert-box green">📞 <b>電話対応で可：</b>軽度の発熱・排便トラブル・不安/不眠の訴え・内服の確認・一時的な症状で安定</div>`,
+   flow:['電話を受け、利用者名・症状・バイタル・服薬状況・家族の状況を聞き取る','上の判断基準で緊急度を判断する（生命に関わる状態なら、ためらわず119番通報を案内する）','電話対応で済む場合：具体的な対処方法を伝え、翌日のフォロー（訪問または電話）を約束する','緊急訪問が必要な場合：当番看護師が訪問し、必要に応じて主治医へ報告し指示を受ける','家族・ケアマネジャーへ状況を連絡する','対応内容を必ず記録する（緊急訪問看護加算265円/回の算定根拠になる）'],
    items:['オンコール当番表','緊急時連絡先リスト（主治医・家族・ケアマネジャー）','緊急対応の記録様式'],
-   note:'翌朝の申し送りで全スタッフに共有し、計画の見直しが必要か検討する。'},
+   note:'翌朝の申し送りで全スタッフに共有し、計画の見直しが必要か検討する。<b>管理者のオンコール待機手当は月給に含まれる（出動手当のみ別途）。</b>'},
   {id:'jiko-flow', cat:'irreg', name:'事故・ヒヤリハット発生時フロー', status:'guide',
    tags:['マニュアル'],
    desc:'訪問中の事故（転倒・誤薬・針刺し等）やヒヤリハットが起きたときの手順。',
@@ -543,6 +927,37 @@ const DOCS = [
    note:'優先訪問利用者リストは平時から作成し、定期的に更新しておくことが前提。'},
 
   /* ---- 規程・研修の整備 ---- */
+  {id:'jigyosho', cat:'seibi', name:'事業所概要（指定申請情報）', status:'guide',
+   tags:['指定基準','届出済み'],
+   desc:'千葉県へ提出した指定申請書に基づく、訪問看護ステーションいっぽの公式情報。令和8年10月14日受理・12月1日指定。',
+   body:`<h4>事業所情報</h4>
+<div class="info-grid">
+  <div class="info-card"><div class="ic-label">法人名</div><div class="ic-value">合同会社あゆみ</div><div class="ic-sub">法人番号: 8040003030578</div></div>
+  <div class="info-card"><div class="ic-label">代表者</div><div class="ic-value">広辺 雅乃</div><div class="ic-sub">代表社員</div></div>
+  <div class="info-card"><div class="ic-label">事業所名称</div><div class="ic-value">訪問看護ステーション いっぽ</div></div>
+  <div class="info-card"><div class="ic-label">管理者</div><div class="ic-value">劉 娜（りゅう な）</div><div class="ic-sub">看護師・常勤</div></div>
+  <div class="info-card"><div class="ic-label">電話 / FAX</div><div class="ic-value">047-707-3812</div><div class="ic-sub">FAX: 047-707-3813</div></div>
+  <div class="info-card"><div class="ic-label">開設日</div><div class="ic-value">令和8年12月1日</div><div class="ic-sub">千葉県指定</div></div>
+  <div class="info-card"><div class="ic-label">所在地</div><div class="ic-value" style="font-size:13px">〒272-0823 千葉県市川市東菅野3-18-10</div><div class="ic-sub">サンクレストマンション201</div></div>
+  <div class="info-card"><div class="ic-label">実施地域</div><div class="ic-value">市川市全域</div><div class="ic-sub">その他応相談。交通費の追加徴収なし</div></div>
+</div>`,
+   sections:[
+     {title:'人員体制（指定申請時）', html:`
+<table class="doc-table"><thead><tr><th>職種</th><th>氏名</th><th>勤務形態</th><th>勤務時間</th><th>備考</th></tr></thead><tbody>
+<tr><td><b>管理者 兼 看護師</b></td><td>劉 娜</td><td class="cen">常勤（兼務）</td><td class="cen">管理1h+看護7h/日</td><td>管理業務と看護業務を兼務</td></tr>
+<tr><td><b>看護師</b></td><td>滝田 あん</td><td class="cen">常勤（専従）</td><td class="cen">8h/日</td><td></td></tr>
+<tr><td><b>看護師</b></td><td>（非常勤）</td><td class="cen">非常勤（専従）</td><td class="cen">不定期</td><td>パート</td></tr>
+<tr class="hl"><td colspan="3"><b>常勤換算合計</b></td><td class="cen"><b>2.6人</b></td><td>基準: 2.5人以上</td></tr>
+</tbody></table>`},
+     {title:'営業日・営業時間（運営規程 第5条）', html:`
+<table class="doc-table"><tbody>
+<tr><th>営業日</th><td>月曜日〜金曜日（祝日・12/29〜1/3を除く）</td></tr>
+<tr><th>営業時間</th><td>9:00〜18:00（休憩 12:00〜13:00）</td></tr>
+<tr><th>サービス提供</th><td><b>24時間対応可能</b>（電話で常時連絡可能な体制）</td></tr>
+<tr><th>サービス種類</th><td>訪問看護 ／ 介護予防訪問看護 ／ 医療保険による訪問看護</td></tr>
+</tbody></table>`}
+   ],
+   note:'この情報は指定申請書・付表第一号（三）に基づく。職員の変更・増員があった場合は変更届の提出が必要（千葉県高齢者福祉課 043-223-2386）。'},
   {id:'kitei', cat:'seibi', name:'運営規程（全文）', status:'guide',
    tags:['指定基準','令和8年12月1日施行'],
    desc:'訪問看護ステーションいっぽの運営に関する基本規程（全17条）。指定申請時に千葉県へ提出済み。',
@@ -599,6 +1014,64 @@ const DOCS = [
    desc:'緊急時対応・苦情対応・事故対応の手順を定めたマニュアル類。フローはイレギュラー対応カテゴリにガイドあり。',
    items:['緊急時対応マニュアル','苦情対応マニュアル','事故対応マニュアル','関係機関連絡先リスト'],
    note:'このアプリの「イレギュラー対応」の各フローを事業所の実情に合わせて文書化したものが実質のマニュアルになる。'},
+  {id:'nenkan', cat:'seibi', name:'年間行事・法定研修カレンダー', status:'guide',
+   tags:['義務','管理者'],
+   desc:'法定で求められる委員会・研修・届出の年間スケジュール。管理者が月初に確認する。',
+   body:`<h4>年間スケジュール</h4>
+<table class="doc-table"><thead><tr><th>月</th><th>委員会・研修</th><th>届出・更新</th><th>その他</th></tr></thead><tbody>
+<tr><td class="cen"><b>4月</b></td><td>虐待防止研修（年度初め）</td><td>介護報酬改定の確認</td><td>年間研修計画の策定</td></tr>
+<tr><td class="cen"><b>5月</b></td><td>感染対策委員会①</td><td></td><td></td></tr>
+<tr><td class="cen"><b>6月</b></td><td>BCP研修・訓練（感染症）</td><td></td><td>定期健康診断の手配</td></tr>
+<tr><td class="cen"><b>7月</b></td><td>事故防止・ヒヤリハット振り返り</td><td></td><td></td></tr>
+<tr><td class="cen"><b>8月</b></td><td>ハラスメント研修</td><td></td><td></td></tr>
+<tr><td class="cen"><b>9月</b></td><td>BCP研修・訓練（自然災害）</td><td></td><td>防災の日に合わせた訓練</td></tr>
+<tr><td class="cen"><b>10月</b></td><td>感染対策研修①</td><td></td><td>インフルエンザ予防接種</td></tr>
+<tr><td class="cen"><b>11月</b></td><td>感染対策委員会②</td><td></td><td></td></tr>
+<tr><td class="cen"><b>12月</b></td><td>虐待防止委員会</td><td></td><td>年末年始の当番体制決定</td></tr>
+<tr><td class="cen"><b>1月</b></td><td>接遇研修</td><td></td><td></td></tr>
+<tr><td class="cen"><b>2月</b></td><td>感染対策研修②</td><td></td><td>翌年度の研修計画準備</td></tr>
+<tr><td class="cen"><b>3月</b></td><td>年間振り返り・次年度計画</td><td>指定更新の確認</td><td>決算準備</td></tr>
+</tbody></table>`,
+   items:[
+     '感染対策委員会：6か月に1回以上（年2回以上）',
+     '虐待防止委員会：年1回以上',
+     '感染対策研修・訓練：年2回程度',
+     'BCP研修・訓練：年1回以上（感染症・自然災害それぞれ）',
+     '定期健康診断：年1回（全職員）',
+   ],
+   note:'実施したら必ず「委員会・研修 記録」テンプレートで記録を残す。<b>記録がなければ未実施と同じ。</b>'},
+  {id:'joho-security', cat:'seibi', name:'情報セキュリティ・端末管理', status:'guide',
+   tags:['マニュアル','個人情報'],
+   desc:'業務用端末（タブレット・スマホ）と個人情報の管理ルール。運営規程 第12条に基づく。',
+   flow:[
+     '業務用タブレット・スマホは施錠できる場所で保管する。車内に放置しない',
+     '端末には必ずパスコード・生体認証を設定する。他人に教えない',
+     '利用者の個人情報が含まれるデータを私用端末・私用メールで送受信しない',
+     '公衆Wi-Fiに業務端末を接続しない',
+     'USBメモリ等の外部記録媒体への個人情報コピーは原則禁止',
+     '退職時は業務端末・データ・書類をすべて返却する。個人端末内の業務データも削除する',
+     '紛失・盗難が発生した場合は直ちに管理者に報告する',
+   ],
+   items:[
+     '業務用端末：タブレット5台＋スマホ5台（11月〜レンタル）',
+     '使用システム：カイポケ（電子カルテ・レセプト）',
+     'パスワード：定期変更＋使い回し禁止',
+     '退職時チェック：秘密保持誓約書の再確認＋端末返却＋アカウント停止',
+   ],
+   note:'個人情報漏洩は事業所の信用を失うだけでなく、行政処分の対象にもなる。「これくらい大丈夫」が一番危険。'},
+  {id:'taiyo', cat:'seibi', name:'貸与品一覧・物品管理', status:'guide',
+   tags:['共通'],
+   desc:'職員に貸与する物品の一覧と管理ルール。入職時に受け取り、退職時に返却する。',
+   body:`<h4>貸与品一覧</h4>
+<table class="doc-table"><thead><tr><th>品目</th><th>数量</th><th>管理ルール</th></tr></thead><tbody>
+<tr><td><b>業務用タブレット</b></td><td class="cen">1台/人</td><td>カイポケ記録用。パスコード必須。車内放置禁止</td></tr>
+<tr><td><b>業務用スマートフォン</b></td><td class="cen">1台/人</td><td>利用者・関係機関との連絡用。私用利用禁止</td></tr>
+<tr><td><b>名札・身分証</b></td><td class="cen">1枚</td><td>訪問時は常に携帯（運営規程 第17条②）</td></tr>
+<tr><td><b>訪問バッグ</b></td><td class="cen">1個</td><td>携行品チェックリストで定期点検</td></tr>
+<tr><td><b>ユニフォーム</b></td><td class="cen">※事業所で決定</td><td>清潔に保つ</td></tr>
+<tr><td><b>車両キー</b></td><td class="cen">共有</td><td>使用後は所定の場所に返却。事故時は即報告</td></tr>
+</tbody></table>`,
+   note:'退職時にすべて返却する。破損・紛失した場合は速やかに管理者に報告する。'},
 ];
 
 /* ---- 定型文セット（複数の欄で共用） ---- */
@@ -892,15 +1365,17 @@ function renderDoc(d){
     </div>
     <p class="detail-desc">${d.desc}</p>
 
+    ${d.body ? `<div class="panel">${d.body}</div>` : ''}
     ${d.flow ? `
     <div class="panel">
       <h4>対応の流れ</h4>
       <ol class="flow">${d.flow.map(s=>`<li>${s}</li>`).join('')}</ol>
     </div>` : ''}
-    <div class="panel">
+    ${d.items ? `<div class="panel">
       <h4>${d.itemsTitle || (d.flow ? '使う書類・備えておくもの' : 'この書類に必要な項目')}</h4>
       <ul class="items">${d.items.map(i=>`<li>${i}</li>`).join('')}</ul>
-    </div>
+    </div>` : ''}
+    ${d.sections ? d.sections.map(s=>`<div class="panel"><h4>${s.title}</h4>${s.html}</div>`).join('') : ''}
     ${d.note ? `<div class="note" style="margin-bottom:16px">${d.note}</div>` : ''}
 
     ${form ? `
@@ -1036,4 +1511,17 @@ function saveSettings(){
 // 読み込み時は必ず「一覧」階層から始める（リロードで古い履歴状態が残っていても正常に戻れるように）
 try{ history.replaceState(null, ''); }catch(e){}
 render();
+
+// ── ログインユーザー情報の表示 ──
+(function(){
+  const u = window.__HB_USER__;
+  if(!u) return;
+  const el = document.getElementById('hd-user');
+  if(!el) return;
+  let html = '';
+  if(u.admin) html += '<a class="hd-admin-link" href="/admin">社員管理</a>';
+  html += '<span class="name">' + u.name + '</span>';
+  html += '<a href="/logout">ログアウト</a>';
+  el.innerHTML = html;
+})();
 </script>
