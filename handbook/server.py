@@ -8,9 +8,10 @@ import json
 import os
 import secrets
 import sqlite3
+from datetime import datetime
 from pathlib import Path
 
-from fastapi import FastAPI, Form, Request
+from fastapi import FastAPI, Form, Request, UploadFile, File
 from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse, Response
 from fastapi.staticfiles import StaticFiles
 from itsdangerous import BadSignature, SignatureExpired, URLSafeTimedSerializer
@@ -41,9 +42,18 @@ def get_db():
     return conn
 
 
+DOCS_DEFAULT_PATH = Path(__file__).parent / "docs_default.json"
+
+
 def init_db():
     conn = get_db()
     conn.executescript("""
+        CREATE TABLE IF NOT EXISTS documents (
+            doc_id TEXT PRIMARY KEY,
+            doc_json TEXT NOT NULL,
+            updated_at TEXT DEFAULT (datetime('now','localtime')),
+            updated_by TEXT DEFAULT ''
+        );
         CREATE TABLE IF NOT EXISTS employees (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             employee_number TEXT UNIQUE NOT NULL,
@@ -93,6 +103,18 @@ def init_db():
                 is_admin=excluded.is_admin, is_active=1
         """, (emp["num"].upper(), emp["name"], h, is_admin))
 
+    # ── 書類データのシード（テーブル空の場合のみ） ──
+    doc_count = conn.execute("SELECT COUNT(*) FROM documents").fetchone()[0]
+    if doc_count == 0 and DOCS_DEFAULT_PATH.exists():
+        with open(DOCS_DEFAULT_PATH, encoding="utf-8") as f:
+            default_docs = json.load(f)
+        for doc in default_docs:
+            conn.execute(
+                "INSERT INTO documents (doc_id, doc_json) VALUES (?, ?)",
+                (doc["id"], json.dumps(doc, ensure_ascii=False)),
+            )
+        print(f"[INFO] Seeded {len(default_docs)} documents from docs_default.json")
+
     conn.commit()
     conn.close()
 
@@ -122,6 +144,25 @@ def set_session_cookie(response: Response, data: dict):
     )
 
 
+# ── 書類データ取得ヘルパー ────────────────────────────
+def get_all_docs():
+    """DBから全書類をJSON配列として取得"""
+    conn = get_db()
+    rows = conn.execute(
+        "SELECT doc_id, doc_json, updated_at, updated_by FROM documents ORDER BY rowid"
+    ).fetchall()
+    conn.close()
+    return [json.loads(r["doc_json"]) for r in rows]
+
+
+def get_default_docs():
+    """デフォルトの書類データを読み込む"""
+    if not DOCS_DEFAULT_PATH.exists():
+        return {}
+    with open(DOCS_DEFAULT_PATH, encoding="utf-8") as f:
+        return {d["id"]: d for d in json.load(f)}
+
+
 # ── ハンドブック本体 ──────────────────────────────────
 @app.get("/", response_class=HTMLResponse)
 async def index(request: Request):
@@ -131,13 +172,19 @@ async def index(request: Request):
     html_path = Path(__file__).parent / "index.html"
     with open(html_path, encoding="utf-8") as f:
         html = f.read()
-    # ユーザー情報をJS変数として注入（headerタグの直前＝JS文字列内にない安全な位置）
+    # ユーザー情報をJS変数として注入
     user_json = json.dumps(
         {"name": session["name"], "num": session["num"],
          "admin": session.get("admin", False)},
         ensure_ascii=False,
     )
-    inject = f'<script>window.__HB_USER__={user_json};</script>\n'
+    # DB内の書類データを注入
+    docs = get_all_docs()
+    docs_json = json.dumps(docs, ensure_ascii=False)
+    inject = (
+        f'<script>window.__HB_USER__={user_json};'
+        f'window.__HB_DOCS__={docs_json};</script>\n'
+    )
     html = html.replace('<header class="app">', inject + '<header class="app">', 1)
     return HTMLResponse(html)
 
@@ -283,6 +330,111 @@ async def delete_employee(emp_id: int, request: Request):
     conn.commit()
     conn.close()
     return {"ok": True}
+
+
+# ── 書類API（管理者限定） ─────────────────────────────
+@app.get("/api/docs")
+async def api_docs_list(request: Request):
+    """全書類を取得（ログイン必須）"""
+    session = get_session(request)
+    if not session:
+        return JSONResponse({"error": "unauthorized"}, 403)
+    conn = get_db()
+    rows = conn.execute(
+        "SELECT doc_id, doc_json, updated_at, updated_by FROM documents ORDER BY rowid"
+    ).fetchall()
+    conn.close()
+    return [
+        {"doc_id": r["doc_id"], "doc": json.loads(r["doc_json"]),
+         "updated_at": r["updated_at"], "updated_by": r["updated_by"]}
+        for r in rows
+    ]
+
+
+@app.put("/api/docs/{doc_id}")
+async def api_docs_update(doc_id: str, request: Request):
+    """書類を更新（管理者限定）"""
+    session = get_session(request)
+    if not session or not session.get("admin"):
+        return JSONResponse({"error": "unauthorized"}, 403)
+    body = await request.json()
+    doc = body.get("doc")
+    if not doc or not isinstance(doc, dict):
+        return JSONResponse({"error": "docフィールドが必要です"}, 400)
+    # idを強制的にdoc_idに合わせる
+    doc["id"] = doc_id
+    conn = get_db()
+    existing = conn.execute(
+        "SELECT 1 FROM documents WHERE doc_id=?", (doc_id,)
+    ).fetchone()
+    if not existing:
+        conn.close()
+        return JSONResponse({"error": "書類が見つかりません"}, 404)
+    conn.execute(
+        "UPDATE documents SET doc_json=?, updated_at=datetime('now','localtime'), updated_by=? WHERE doc_id=?",
+        (json.dumps(doc, ensure_ascii=False), session["name"], doc_id),
+    )
+    conn.commit()
+    conn.close()
+    return {"ok": True}
+
+
+@app.post("/api/docs/reset/{doc_id}")
+async def api_docs_reset(doc_id: str, request: Request):
+    """書類をデフォルトに戻す（管理者限定）"""
+    session = get_session(request)
+    if not session or not session.get("admin"):
+        return JSONResponse({"error": "unauthorized"}, 403)
+    defaults = get_default_docs()
+    if doc_id not in defaults:
+        return JSONResponse({"error": "デフォルトデータがありません"}, 404)
+    doc = defaults[doc_id]
+    conn = get_db()
+    conn.execute(
+        "UPDATE documents SET doc_json=?, updated_at=datetime('now','localtime'), updated_by=? WHERE doc_id=?",
+        (json.dumps(doc, ensure_ascii=False), session["name"] + "（リセット）", doc_id),
+    )
+    conn.commit()
+    conn.close()
+    return {"ok": True, "doc": doc}
+
+
+@app.get("/api/docs/export")
+async def api_docs_export(request: Request):
+    """全書類をJSONエクスポート（管理者限定）"""
+    session = get_session(request)
+    if not session or not session.get("admin"):
+        return JSONResponse({"error": "unauthorized"}, 403)
+    docs = get_all_docs()
+    return Response(
+        content=json.dumps(docs, ensure_ascii=False, indent=2),
+        media_type="application/json",
+        headers={"Content-Disposition": f'attachment; filename="handbook_docs_{datetime.now().strftime("%Y%m%d_%H%M%S")}.json"'},
+    )
+
+
+@app.post("/api/docs/import")
+async def api_docs_import(request: Request):
+    """JSONインポート（管理者限定）— 全書類を置き換え"""
+    session = get_session(request)
+    if not session or not session.get("admin"):
+        return JSONResponse({"error": "unauthorized"}, 403)
+    body = await request.json()
+    docs = body.get("docs")
+    if not docs or not isinstance(docs, list):
+        return JSONResponse({"error": "docs配列が必要です"}, 400)
+    conn = get_db()
+    conn.execute("DELETE FROM documents")
+    for doc in docs:
+        if not isinstance(doc, dict) or "id" not in doc:
+            continue
+        conn.execute(
+            "INSERT INTO documents (doc_id, doc_json, updated_at, updated_by) VALUES (?, ?, datetime('now','localtime'), ?)",
+            (doc["id"], json.dumps(doc, ensure_ascii=False), session["name"] + "（インポート）"),
+        )
+    conn.commit()
+    conn.close()
+    return {"ok": True, "count": len(docs)}
 
 
 # ══════════════════════════════════════════════════════

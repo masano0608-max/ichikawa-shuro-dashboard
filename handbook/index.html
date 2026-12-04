@@ -169,7 +169,7 @@
   ol.flow li:nth-child(3n+3)::before{background:linear-gradient(135deg,#d4829e,#e8a8bc);}
 
   /* ---------- detail view ---------- */
-  .backbar{margin-bottom:16px;}
+  .backbar{display:flex; align-items:center; gap:8px; margin-bottom:16px;}
   .btn.back{
     display:inline-flex; align-items:center; gap:6px; font-weight:700;
     color:var(--accent-ink); border-color:var(--line);
@@ -314,6 +314,102 @@
   .sheet ol li{margin-bottom:1.5mm;}
 
   @media (prefers-reduced-motion: reduce){ *{transition:none !important;} }
+
+  /* ---------- doc editor ---------- */
+  .editor-overlay{
+    position:fixed; inset:0; z-index:200; background:rgba(0,0,0,.45);
+    display:flex; align-items:stretch; justify-content:center;
+    overflow-y:auto; padding:20px;
+  }
+  .editor-wrap{
+    background:var(--surface); border-radius:16px; width:min(960px, 100%);
+    max-height:calc(100vh - 40px); display:flex; flex-direction:column;
+    box-shadow:0 12px 48px rgba(0,0,0,.2); overflow:hidden;
+  }
+  .editor-header{
+    display:flex; align-items:center; gap:12px; padding:16px 20px;
+    border-bottom:1px solid var(--line); flex:none;
+  }
+  .editor-header h3{flex:1; margin:0; font-size:16px; font-weight:700; color:var(--accent-ink);}
+  .editor-body{flex:1; overflow-y:auto; padding:20px;}
+  .editor-tabs{
+    display:flex; gap:4px; margin-bottom:16px; flex-wrap:wrap;
+    border-bottom:2px solid var(--line); padding-bottom:0;
+  }
+  .editor-tab{
+    border:none; background:none; color:var(--muted); font-size:13.5px; font-weight:600;
+    padding:8px 14px; cursor:pointer; border-bottom:2px solid transparent; margin-bottom:-2px;
+    font-family:inherit; transition:all .15s;
+  }
+  .editor-tab:hover{color:var(--ink);}
+  .editor-tab.on{color:var(--accent-ink); border-bottom-color:var(--accent);}
+  .editor-panel{display:none;}
+  .editor-panel.on{display:block;}
+  .ed-field{margin-bottom:14px;}
+  .ed-field label{font-size:12px; font-weight:700; color:var(--muted); display:block; margin-bottom:4px;}
+  .ed-field input, .ed-field textarea, .ed-field select{
+    width:100%; border:1.5px solid var(--line); background:var(--bg); color:var(--ink);
+    border-radius:8px; padding:9px 12px; font-size:14px; font-family:inherit; line-height:1.6;
+  }
+  .ed-field textarea{resize:vertical; min-height:80px;}
+  .ed-row{display:flex; gap:12px;}
+  .ed-row > *{flex:1;}
+  .list-editor .le-item{
+    display:flex; gap:8px; align-items:flex-start; margin-bottom:8px;
+    background:var(--surface2); border-radius:8px; padding:8px 10px;
+  }
+  .list-editor .le-item textarea{
+    flex:1; border:1px solid var(--line); background:var(--surface); color:var(--ink);
+    border-radius:6px; padding:6px 10px; font-size:13.5px; font-family:inherit;
+    line-height:1.5; resize:vertical; min-height:36px;
+  }
+  .list-editor .le-btn{
+    border:none; background:none; cursor:pointer; font-size:16px; padding:4px;
+    color:var(--muted); line-height:1;
+  }
+  .list-editor .le-btn:hover{color:var(--ink);}
+  .list-editor .le-btn.del:hover{color:#e53e3e;}
+  .le-add{
+    border:1.5px dashed var(--line); background:none; color:var(--accent-ink);
+    border-radius:8px; padding:8px; width:100%; font-size:13px; font-weight:600;
+    cursor:pointer; font-family:inherit;
+  }
+  .le-add:hover{border-color:var(--accent); background:var(--accent-soft);}
+  .html-editor{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
+  @media(max-width:760px){.html-editor{grid-template-columns:1fr;}}
+  .html-editor textarea{
+    width:100%; min-height:200px; border:1.5px solid var(--line); background:var(--bg);
+    color:var(--ink); border-radius:8px; padding:10px; font-size:13px;
+    font-family:'Menlo','Consolas',monospace; line-height:1.5; resize:vertical;
+  }
+  .html-preview{
+    border:1.5px solid var(--line); border-radius:8px; padding:10px;
+    min-height:200px; overflow:auto; font-size:14px; line-height:1.6;
+    background:var(--surface);
+  }
+  .snippet-bar{display:flex; gap:6px; margin-bottom:8px; flex-wrap:wrap; align-items:center;}
+  .snippet-bar select{
+    border:1px solid var(--line); background:var(--bg); color:var(--ink);
+    border-radius:6px; padding:5px 8px; font-size:12px; font-family:inherit;
+  }
+  .snippet-bar button{
+    border:1px solid var(--accent); background:var(--accent-soft); color:var(--accent-ink);
+    border-radius:6px; padding:5px 10px; font-size:12px; font-weight:600;
+    cursor:pointer; font-family:inherit;
+  }
+  .editor-footer{
+    display:flex; gap:10px; padding:14px 20px; border-top:1px solid var(--line);
+    flex:none; flex-wrap:wrap; align-items:center;
+  }
+  .editor-footer .spacer{flex:1;}
+  .btn.danger-text{color:#e53e3e; border-color:#fed7d7;}
+  .btn.danger-text:hover{background:#fff5f5;}
+  .sec-editor .se-item{
+    border:1px solid var(--line); border-radius:10px; padding:12px; margin-bottom:12px;
+    background:var(--surface2);
+  }
+  .se-item .se-title-row{display:flex; gap:8px; align-items:center; margin-bottom:8px;}
+  .se-item .se-title-row input{flex:1;}
 </style>
 
 <header class="app">
@@ -1212,6 +1308,13 @@ async function tryUnlock(catId){
   }
 }
 
+/* ================= DBから書類データ上書き ================= */
+if(window.__HB_DOCS__ && Array.isArray(window.__HB_DOCS__) && window.__HB_DOCS__.length > 0){
+  // サーバーから注入された書類データでDOCS配列を置き換え
+  DOCS.length = 0;
+  window.__HB_DOCS__.forEach(d => DOCS.push(d));
+}
+
 /* ================= state & utils ================= */
 let view = {name:'home', cat:'keiyaku', q:''};
 const $ = id => document.getElementById(id);
@@ -1357,8 +1460,12 @@ function renderList(ret){
 function renderDoc(d){
   const cat = CATS.find(c=>c.id===d.cat);
   const form = FORMS[d.id];
+  const isAdmin = window.__HB_USER__ && window.__HB_USER__.admin;
   return `
-    <div class="backbar"><button class="btn back" onclick="goBack()">← ${cat.name}の一覧に戻る</button></div>
+    <div class="backbar">
+      <button class="btn back" onclick="goBack()">← ${cat.name}の一覧に戻る</button>
+      ${isAdmin ? `<button class="btn" onclick="openDocEditor('${d.id}')" style="margin-left:auto;color:var(--accent-ink);font-weight:700">✎ 編集</button>` : ''}
+    </div>
     <div class="detail-head">
       <h2>${d.name}</h2>
       ${d.status==='ready' ? '<span class="pill ready" style="margin-top:6px">✓ 入力・印刷OK</span>' : d.status==='guide' ? '<span class="pill guide" style="margin-top:6px">📖 手順ガイド</span>' : '<span class="pill planned" style="margin-top:6px">テンプレ準備中</span>'}
@@ -1524,4 +1631,382 @@ render();
   html += '<a href="/logout">ログアウト</a>';
   el.innerHTML = html;
 })();
+
+/* ================= 書類エディタ ================= */
+let editorDoc = null;
+let editorTab = 'basic';
+
+const SNIPPETS = {
+  table: `<table class="doc-table">
+<thead><tr><th>列1</th><th>列2</th><th>列3</th></tr></thead>
+<tbody>
+<tr><td>データ1</td><td>データ2</td><td>データ3</td></tr>
+</tbody>
+</table>`,
+  alert_red: `<div class="alert-box red">🚨 <b>重要：</b>ここに内容を記入</div>`,
+  alert_yellow: `<div class="alert-box yellow">⚡ <b>注意：</b>ここに内容を記入</div>`,
+  alert_green: `<div class="alert-box green">📋 <b>メモ：</b>ここに内容を記入</div>`,
+  alert_blue: `<div class="alert-box blue">📌 <b>参考：</b>ここに内容を記入</div>`,
+  timeline: `<ul class="timeline">
+<li class="tl-item"><span class="tl-time">9:00</span><span class="tl-dot"></span><span class="tl-label">タイトル</span><div class="tl-desc">説明</div></li>
+</ul>`,
+  info_grid: `<div class="info-grid">
+<div class="info-card"><div class="ic-label">ラベル</div><div class="ic-value">値</div><div class="ic-sub">補足</div></div>
+</div>`,
+};
+
+function openDocEditor(docId){
+  editorDoc = JSON.parse(JSON.stringify(DOCS.find(d=>d.id===docId)));
+  if(!editorDoc) return;
+  editorTab = 'basic';
+  renderEditor();
+}
+
+function closeEditor(){
+  const ov = document.getElementById('editor-overlay');
+  if(ov) ov.remove();
+  editorDoc = null;
+}
+
+function switchEditorTab(tab){
+  editorTab = tab;
+  // 直接DOM更新（タブ切替だけで全体を再描画しない）
+  document.querySelectorAll('.editor-tab').forEach(t => t.classList.toggle('on', t.dataset.tab === tab));
+  document.querySelectorAll('.editor-panel').forEach(p => p.classList.toggle('on', p.dataset.panel === tab));
+}
+
+function renderEditor(){
+  let existing = document.getElementById('editor-overlay');
+  if(existing) existing.remove();
+  if(!editorDoc) return;
+  const d = editorDoc;
+
+  const overlay = document.createElement('div');
+  overlay.id = 'editor-overlay';
+  overlay.className = 'editor-overlay';
+  overlay.onclick = e => { if(e.target === overlay) closeEditor(); };
+
+  const hasSections = d.sections && d.sections.length > 0;
+  const tabs = [
+    {id:'basic', label:'基本情報'},
+    {id:'flow', label:'手順（flow）'},
+    {id:'items', label:'持ち物/項目'},
+    {id:'body', label:'本文（HTML）'},
+    {id:'sections', label:'セクション'},
+    {id:'note', label:'備考'},
+  ];
+
+  overlay.innerHTML = `
+  <div class="editor-wrap">
+    <div class="editor-header">
+      <h3>書類を編集: ${escA(d.name)}</h3>
+      <button class="btn" onclick="closeEditor()">✕</button>
+    </div>
+    <div class="editor-body">
+      <div class="editor-tabs">
+        ${tabs.map(t => `<button class="editor-tab ${editorTab===t.id?'on':''}" data-tab="${t.id}" onclick="switchEditorTab('${t.id}')">${t.label}</button>`).join('')}
+      </div>
+
+      <!-- 基本情報 -->
+      <div class="editor-panel ${editorTab==='basic'?'on':''}" data-panel="basic">
+        <div class="ed-field"><label>書類名</label><input id="ed-name" value="${escA(d.name)}" oninput="editorDoc.name=this.value"></div>
+        <div class="ed-field"><label>説明</label><textarea id="ed-desc" oninput="editorDoc.desc=this.value">${escA(d.desc||'')}</textarea></div>
+        <div class="ed-row">
+          <div class="ed-field"><label>ステータス</label>
+            <select id="ed-status" onchange="editorDoc.status=this.value">
+              <option value="guide" ${d.status==='guide'?'selected':''}>手順ガイド</option>
+              <option value="ready" ${d.status==='ready'?'selected':''}>入力・印刷OK</option>
+              <option value="planned" ${d.status==='planned'?'selected':''}>準備中</option>
+            </select>
+          </div>
+          <div class="ed-field"><label>タグ（カンマ区切り）</label><input id="ed-tags" value="${escA((d.tags||[]).join(', '))}" oninput="editorDoc.tags=this.value.split(',').map(s=>s.trim()).filter(Boolean)"></div>
+        </div>
+        <div class="ed-field"><label>項目見出し（itemsTitle）</label><input id="ed-itemsTitle" value="${escA(d.itemsTitle||'')}" oninput="editorDoc.itemsTitle=this.value||undefined"></div>
+      </div>
+
+      <!-- 手順 flow -->
+      <div class="editor-panel ${editorTab==='flow'?'on':''}" data-panel="flow">
+        <div class="list-editor" id="ed-flow-list">
+          ${renderListEditor(d.flow || [], 'flow')}
+        </div>
+        <button class="le-add" onclick="edAddItem('flow')">＋ 手順を追加</button>
+      </div>
+
+      <!-- 項目 items -->
+      <div class="editor-panel ${editorTab==='items'?'on':''}" data-panel="items">
+        <div class="list-editor" id="ed-items-list">
+          ${renderListEditor(d.items || [], 'items')}
+        </div>
+        <button class="le-add" onclick="edAddItem('items')">＋ 項目を追加</button>
+      </div>
+
+      <!-- 本文 body (HTML) -->
+      <div class="editor-panel ${editorTab==='body'?'on':''}" data-panel="body">
+        <div class="snippet-bar">
+          <span style="font-size:12px;font-weight:600;color:var(--muted)">スニペット:</span>
+          <select id="ed-snippet">
+            <option value="table">テーブル</option>
+            <option value="alert_red">アラート（赤）</option>
+            <option value="alert_yellow">アラート（黄）</option>
+            <option value="alert_green">アラート（緑）</option>
+            <option value="alert_blue">アラート（青）</option>
+            <option value="timeline">タイムライン</option>
+            <option value="info_grid">情報カード</option>
+          </select>
+          <button onclick="edInsertSnippet()">挿入</button>
+        </div>
+        <div class="html-editor">
+          <textarea id="ed-body-html" oninput="editorDoc.body=this.value;edUpdateBodyPreview()">${escA(d.body||'')}</textarea>
+          <div class="html-preview" id="ed-body-preview">${d.body||'<span style="color:var(--muted)">プレビュー</span>'}</div>
+        </div>
+      </div>
+
+      <!-- セクション sections -->
+      <div class="editor-panel ${editorTab==='sections'?'on':''}" data-panel="sections">
+        <div class="sec-editor" id="ed-sec-list">
+          ${renderSectionsEditor(d.sections || [])}
+        </div>
+        <button class="le-add" onclick="edAddSection()">＋ セクションを追加</button>
+      </div>
+
+      <!-- 備考 note -->
+      <div class="editor-panel ${editorTab==='note'?'on':''}" data-panel="note">
+        <div class="ed-field"><label>備考（HTMLも使用可）</label>
+          <textarea id="ed-note" style="min-height:120px" oninput="editorDoc.note=this.value">${escA(d.note||'')}</textarea>
+        </div>
+        <div style="margin-top:8px">
+          <div style="font-size:12px;font-weight:600;color:var(--muted);margin-bottom:4px">プレビュー:</div>
+          <div class="html-preview" id="ed-note-preview" style="min-height:60px">${d.note||''}</div>
+        </div>
+      </div>
+    </div>
+    <div class="editor-footer">
+      <button class="btn danger-text" onclick="edResetDoc()">デフォルトに戻す</button>
+      <div class="spacer"></div>
+      <button class="btn" onclick="closeEditor()">キャンセル</button>
+      <button class="btn primary" onclick="edSaveDoc()">保存</button>
+    </div>
+  </div>`;
+  document.body.appendChild(overlay);
+}
+
+function renderListEditor(arr, field){
+  if(!arr || !arr.length) return '<div style="color:var(--muted);font-size:13px;padding:8px">（空）</div>';
+  return arr.map((item, i) => `
+    <div class="le-item">
+      <span style="color:var(--muted);font-size:12px;min-width:20px;padding-top:8px">${i+1}</span>
+      <textarea oninput="edUpdateListItem('${field}',${i},this.value)">${escA(item)}</textarea>
+      <button class="le-btn" onclick="edMoveItem('${field}',${i},-1)" title="上へ">↑</button>
+      <button class="le-btn" onclick="edMoveItem('${field}',${i},1)" title="下へ">↓</button>
+      <button class="le-btn del" onclick="edRemoveItem('${field}',${i})" title="削除">✕</button>
+    </div>`).join('');
+}
+
+function renderSectionsEditor(secs){
+  if(!secs || !secs.length) return '<div style="color:var(--muted);font-size:13px;padding:8px">（セクションなし）</div>';
+  return secs.map((s, i) => `
+    <div class="se-item">
+      <div class="se-title-row">
+        <span style="color:var(--muted);font-size:12px">${i+1}</span>
+        <input value="${escA(s.title||'')}" placeholder="セクションタイトル" oninput="editorDoc.sections[${i}].title=this.value">
+        <button class="le-btn" onclick="edMoveSec(${i},-1)">↑</button>
+        <button class="le-btn" onclick="edMoveSec(${i},1)">↓</button>
+        <button class="le-btn del" onclick="edRemoveSec(${i})">✕</button>
+      </div>
+      <textarea style="width:100%;min-height:120px;font-family:'Menlo','Consolas',monospace;font-size:12px;border:1px solid var(--line);border-radius:6px;padding:8px;background:var(--bg);color:var(--ink)" oninput="editorDoc.sections[${i}].html=this.value">${escA(s.html||'')}</textarea>
+    </div>`).join('');
+}
+
+// リストエディタ操作
+function edUpdateListItem(field, idx, val){
+  if(!editorDoc[field]) editorDoc[field] = [];
+  editorDoc[field][idx] = val;
+}
+
+function edAddItem(field){
+  if(!editorDoc[field]) editorDoc[field] = [];
+  editorDoc[field].push('');
+  const container = document.getElementById('ed-'+field+'-list');
+  if(container) container.innerHTML = renderListEditor(editorDoc[field], field);
+  // 新しい項目にフォーカス
+  const items = container.querySelectorAll('textarea');
+  if(items.length) items[items.length-1].focus();
+}
+
+function edRemoveItem(field, idx){
+  if(!editorDoc[field]) return;
+  editorDoc[field].splice(idx, 1);
+  document.getElementById('ed-'+field+'-list').innerHTML = renderListEditor(editorDoc[field], field);
+}
+
+function edMoveItem(field, idx, dir){
+  const arr = editorDoc[field];
+  if(!arr) return;
+  const to = idx + dir;
+  if(to < 0 || to >= arr.length) return;
+  [arr[idx], arr[to]] = [arr[to], arr[idx]];
+  document.getElementById('ed-'+field+'-list').innerHTML = renderListEditor(arr, field);
+}
+
+// セクション操作
+function edAddSection(){
+  if(!editorDoc.sections) editorDoc.sections = [];
+  editorDoc.sections.push({title:'', html:''});
+  document.getElementById('ed-sec-list').innerHTML = renderSectionsEditor(editorDoc.sections);
+}
+
+function edRemoveSec(idx){
+  editorDoc.sections.splice(idx, 1);
+  document.getElementById('ed-sec-list').innerHTML = renderSectionsEditor(editorDoc.sections);
+}
+
+function edMoveSec(idx, dir){
+  const to = idx + dir;
+  if(to < 0 || to >= editorDoc.sections.length) return;
+  [editorDoc.sections[idx], editorDoc.sections[to]] = [editorDoc.sections[to], editorDoc.sections[idx]];
+  document.getElementById('ed-sec-list').innerHTML = renderSectionsEditor(editorDoc.sections);
+}
+
+// HTML本文
+function edUpdateBodyPreview(){
+  const el = document.getElementById('ed-body-preview');
+  if(el) el.innerHTML = editorDoc.body || '<span style="color:var(--muted)">プレビュー</span>';
+}
+
+function edInsertSnippet(){
+  const sel = document.getElementById('ed-snippet');
+  const ta = document.getElementById('ed-body-html');
+  if(!sel || !ta) return;
+  const snippet = SNIPPETS[sel.value] || '';
+  const start = ta.selectionStart;
+  const before = ta.value.substring(0, start);
+  const after = ta.value.substring(ta.selectionEnd);
+  ta.value = before + snippet + after;
+  editorDoc.body = ta.value;
+  edUpdateBodyPreview();
+  ta.focus();
+  ta.selectionStart = ta.selectionEnd = start + snippet.length;
+}
+
+// 備考プレビュー更新
+document.addEventListener('input', e => {
+  if(e.target.id === 'ed-note'){
+    const el = document.getElementById('ed-note-preview');
+    if(el) el.innerHTML = e.target.value || '';
+  }
+});
+
+// 保存
+async function edSaveDoc(){
+  if(!editorDoc) return;
+  // 空配列の整理
+  if(editorDoc.flow && !editorDoc.flow.length) delete editorDoc.flow;
+  if(editorDoc.items && !editorDoc.items.length) delete editorDoc.items;
+  if(editorDoc.sections && !editorDoc.sections.length) delete editorDoc.sections;
+  if(!editorDoc.body) delete editorDoc.body;
+  if(!editorDoc.note) delete editorDoc.note;
+  if(!editorDoc.itemsTitle) delete editorDoc.itemsTitle;
+
+  try{
+    const r = await fetch('/api/docs/' + editorDoc.id, {
+      method: 'PUT',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({doc: editorDoc}),
+    });
+    const data = await r.json();
+    if(data.error){ alert('保存エラー: ' + data.error); return; }
+    // ローカルのDOCS配列も更新
+    const idx = DOCS.findIndex(d => d.id === editorDoc.id);
+    if(idx >= 0) DOCS[idx] = JSON.parse(JSON.stringify(editorDoc));
+    closeEditor();
+    render();
+  }catch(err){
+    alert('保存に失敗しました: ' + err.message);
+  }
+}
+
+// デフォルトに戻す
+async function edResetDoc(){
+  if(!editorDoc) return;
+  if(!confirm('この書類をデフォルトの内容に戻しますか？\n（現在の編集内容はすべて失われます）')) return;
+  try{
+    const r = await fetch('/api/docs/reset/' + editorDoc.id, {method:'POST'});
+    const data = await r.json();
+    if(data.error){ alert('エラー: ' + data.error); return; }
+    const idx = DOCS.findIndex(d => d.id === editorDoc.id);
+    if(idx >= 0) DOCS[idx] = data.doc;
+    editorDoc = JSON.parse(JSON.stringify(data.doc));
+    renderEditor();
+  }catch(err){
+    alert('リセットに失敗しました: ' + err.message);
+  }
+}
+
+// 管理者メニューにエクスポート/インポート追加
+(function(){
+  const u = window.__HB_USER__;
+  if(!u || !u.admin) return;
+  // ヘッダーに書類管理ボタンを追加
+  const hdr = document.querySelector('.hd-inner');
+  if(!hdr) return;
+  const btn = document.createElement('button');
+  btn.className = 'btn';
+  btn.style.fontSize = '12px';
+  btn.textContent = '書類管理';
+  btn.onclick = showDocsAdmin;
+  hdr.querySelector('.hd-spacer').insertAdjacentElement('afterend', btn);
+})();
+
+function showDocsAdmin(){
+  const ov = document.createElement('div');
+  ov.className = 'editor-overlay';
+  ov.id = 'docs-admin-overlay';
+  ov.onclick = e => { if(e.target === ov) ov.remove(); };
+  ov.innerHTML = `
+  <div class="editor-wrap" style="max-width:500px">
+    <div class="editor-header">
+      <h3>書類データ管理</h3>
+      <button class="btn" onclick="document.getElementById('docs-admin-overlay').remove()">✕</button>
+    </div>
+    <div class="editor-body" style="text-align:center;padding:30px 20px">
+      <p style="margin-bottom:20px;color:var(--muted);font-size:13.5px">書類データのバックアップとリストアができます。</p>
+      <div style="display:flex;flex-direction:column;gap:12px;max-width:300px;margin:0 auto">
+        <button class="btn primary" onclick="docsExport()">📥 JSONエクスポート</button>
+        <button class="btn" onclick="document.getElementById('docs-import-file').click()">📤 JSONインポート</button>
+        <input type="file" id="docs-import-file" accept=".json" style="display:none" onchange="docsImport(this)">
+      </div>
+      <div id="docs-admin-msg" style="margin-top:16px;font-size:13px;min-height:1.5em"></div>
+    </div>
+  </div>`;
+  document.body.appendChild(ov);
+}
+
+async function docsExport(){
+  window.location.href = '/api/docs/export';
+}
+
+async function docsImport(input){
+  const file = input.files[0];
+  if(!file) return;
+  const msg = document.getElementById('docs-admin-msg');
+  try{
+    const text = await file.text();
+    const docs = JSON.parse(text);
+    if(!Array.isArray(docs)){ msg.textContent = 'エラー: JSON配列ではありません'; msg.style.color = '#e53e3e'; return; }
+    if(!confirm(docs.length + '件の書類をインポートします。現在のデータは上書きされます。よろしいですか？')) return;
+    const r = await fetch('/api/docs/import', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({docs}),
+    });
+    const data = await r.json();
+    if(data.error){ msg.textContent = 'エラー: ' + data.error; msg.style.color = '#e53e3e'; return; }
+    msg.textContent = data.count + '件インポートしました。ページを再読み込みします...';
+    msg.style.color = 'var(--accent-ink)';
+    setTimeout(() => location.reload(), 1000);
+  }catch(err){
+    msg.textContent = 'エラー: ' + err.message; msg.style.color = '#e53e3e';
+  }
+  input.value = '';
+}
 </script>
