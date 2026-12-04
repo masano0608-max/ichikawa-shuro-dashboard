@@ -78,7 +78,7 @@ def init_db():
     # デフォルト社員データ（環境変数で上書き可能）
     default_employees = [
         {"num": "0001", "name": "劉 娜",  "pin": "0001", "admin": True},
-        {"num": "0002", "name": "滝田 あん", "pin": "0002"},
+        {"num": "0002", "name": "滝田 あん", "pin": "0002", "admin": True},
         {"num": "0003", "name": "清水",   "pin": "0003"},
     ]
 
