@@ -140,6 +140,39 @@ NIHONGO_HELP = (
     "なんでも聞いてください！"
 )
 
+# --- あいさつメッセージ（友だち追加時） ---
+
+CUSTOMER_GREETING = (
+    "友だち追加ありがとうございます！\n\n"
+    "訪問看護ステーション いっぽ です。\n"
+    "ご質問やご相談がありましたら、お気軽にメッセージをお送りください。\n\n"
+    "【よくあるご質問】\n"
+    "・訪問看護ってどんなサービス？\n"
+    "・利用するにはどうすればいい？\n"
+    "・費用はどのくらい？\n"
+    "・対応エリアは？\n\n"
+    "営業時間: 平日 9:00〜18:00\n"
+    "ホームページ: https://ippo-kango.jp/"
+)
+
+NIHONGO_GREETING = (
+    "友だち追加ありがとうございます！\n\n"
+    "いっぽ ビジネス日本語サポートBotです。\n"
+    "仕事で使う敬語やフレーズで困ったら、いつでも質問してください。\n\n"
+    "例えば…\n"
+    "・「ケアマネに電話したい」\n"
+    "・「クレーム対応の言い方」\n"
+    "・「わかりましたの敬語は？」\n\n"
+    "━━━━━━━━━━━━━━━\n"
+    "📖 ビジネス日本語マニュアル:\n"
+    "https://handbook.ippo-kango.jp/\n"
+    "→「ビジネス日本語」カテゴリ\n\n"
+    "📚 いっぽハンドブック:\n"
+    "https://handbook.ippo-kango.jp/\n"
+    "━━━━━━━━━━━━━━━\n\n"
+    "一緒に頑張りましょう！"
+)
+
 
 def verify_signature(body: bytes, signature: str, channel_secret: str) -> bool:
     """LINE署名検証"""
@@ -198,7 +231,8 @@ def ask_gemini(user_message: str, system_prompt: str) -> str:
 
 
 def _process_webhook(body: bytes, signature: str, channel_secret: str,
-                     access_token: str, system_prompt: str, help_text: str) -> dict:
+                     access_token: str, system_prompt: str, help_text: str,
+                     greeting_text: str = "") -> dict:
     """共通ウェブフック処理"""
     if not verify_signature(body, signature, channel_secret):
         logger.warning("Invalid LINE signature")
@@ -208,13 +242,20 @@ def _process_webhook(body: bytes, signature: str, channel_secret: str,
     events = data.get("events", [])
 
     for event in events:
+        reply_token = event.get("replyToken", "")
+
+        # 友だち追加イベント
+        if event.get("type") == "follow" and greeting_text:
+            logger.info("LINE follow event: sending greeting")
+            reply_to_line(reply_token, greeting_text, access_token)
+            continue
+
         if event.get("type") != "message":
             continue
         if event["message"].get("type") != "text":
             continue
 
         user_message = event["message"]["text"]
-        reply_token = event["replyToken"]
 
         logger.info(f"LINE message received: {user_message[:50]}")
 
@@ -234,13 +275,15 @@ def handle_line_webhook(body: bytes, signature: str) -> dict:
         body, signature,
         CUSTOMER_CHANNEL_SECRET, CUSTOMER_CHANNEL_ACCESS_TOKEN,
         CUSTOMER_SYSTEM_PROMPT, CUSTOMER_HELP,
+        CUSTOMER_GREETING,
     )
 
 
 def handle_nihongo_webhook(body: bytes, signature: str) -> dict:
-    """劉娜さん用 ビジネス日本語Bot ウェブフック"""
+    """ビジネス日本語Bot ウェブフック"""
     return _process_webhook(
         body, signature,
         NIHONGO_CHANNEL_SECRET, NIHONGO_CHANNEL_ACCESS_TOKEN,
         NIHONGO_SYSTEM_PROMPT, NIHONGO_HELP,
+        NIHONGO_GREETING,
     )
