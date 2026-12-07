@@ -110,6 +110,14 @@
     border-radius:99px; padding:1px 8px; font-variant-numeric:tabular-nums;
   }
   .cat-btn.on .n{background:var(--surface); color:var(--accent-ink);}
+  .cat-link{
+    display:flex; align-items:center; gap:8px; text-align:left;
+    border:1.5px dashed var(--accent); background:var(--accent-bg,#e8f8ef); color:var(--accent-ink);
+    padding:10px 14px; border-radius:12px; font-size:14px; cursor:pointer; white-space:nowrap;
+    transition:all .2s; text-decoration:none; font-weight:600; margin-top:8px;
+  }
+  .cat-link:hover{background:#d1f0de; border-color:var(--accent-ink);}
+  .cat-link .arrow{margin-left:auto; font-size:11px; opacity:.6;}
 
   /* ---------- doc list ---------- */
   .searchbar{margin-bottom:16px; display:flex; gap:10px;}
@@ -1436,6 +1444,10 @@ function renderHome(){
           <span>${c.icon}</span> ${c.name}
           <span class="n">${DOCS.filter(d=>d.cat===c.id).length}</span>
         </button>`).join('')}
+      <a class="cat-link" href="/ippo/ryoukin" target="_blank">
+        <span>🧮</span> 料金かんたん計算
+        <span class="arrow">↗</span>
+      </a>
     </nav>
     <main>
       <div class="searchbar">
