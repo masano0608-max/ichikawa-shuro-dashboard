@@ -36,7 +36,7 @@ from app.database import (
 )
 from app.scheduler import run_houmon_update, start_scheduler, stop_scheduler
 from app.fetcher_houmon import fetch_houmon_comparison
-from app.line_bot import handle_line_webhook
+from app.line_bot import handle_line_webhook, handle_nihongo_webhook
 
 logging.basicConfig(
     level=logging.INFO,
@@ -464,6 +464,14 @@ async def line_webhook(request: Request):
     body = await request.body()
     signature = request.headers.get("X-Line-Signature", "")
     result = handle_line_webhook(body, signature)
+    return JSONResponse(content=result)
+
+
+@app.post("/line/nihongo-webhook")
+async def line_nihongo_webhook(request: Request):
+    body = await request.body()
+    signature = request.headers.get("X-Line-Signature", "")
+    result = handle_nihongo_webhook(body, signature)
     return JSONResponse(content=result)
 
 
