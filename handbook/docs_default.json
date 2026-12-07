@@ -381,7 +381,15 @@
       "名札・身分証・連絡先リスト",
       "持ち帰り用ビニール袋"
     ],
-    "note": "月1回など点検のタイミングを決めて、確認日を記録しておく。"
+    "note": "月1回など点検のタイミングを決めて、確認日を記録しておく。",
+    "formNoPatient": true,
+    "formFnameKey": "kakuninsha",
+    "formFields": [
+      {"k": "kakuninbi", "l": "確認日", "t": "date"},
+      {"k": "kakuninsha", "l": "確認者", "t": "text"},
+      {"k": "biko", "l": "補充が必要なもの・メモ", "t": "textarea", "full": true}
+    ],
+    "formTemplate": "<div class=\"sheet\"><h1>訪問バッグ携行品チェックリスト</h1><table><tr><th>バイタル測定</th><td>□ 体温計　　□ 血圧計　　□ パルスオキシメーター　　□ 聴診器</td></tr><tr><th>手指衛生</th><td>□ 手指消毒剤　　□ 石けん　　□ ペーパータオル</td></tr><tr><th>感染防護（PPE）</th><td>□ 使い捨て手袋　　□ マスク（予備含む）　　□ 使い捨てエプロン</td></tr><tr><th>処置用品</th><td>□ ガーゼ・テープ類　　□ ハサミ・ピンセット　　□ 絆創膏　　□ （事業所の規定による追加品）</td></tr><tr><th>記録・連絡</th><td>□ 記録用紙または端末　　□ ペン　　□ 連絡先リスト　　□ 名札・身分証</td></tr><tr><th>その他</th><td>□ 持ち帰り用ビニール袋　　□ ウェットティッシュ　　□ メジャー　　□ 予備のマスク・手袋</td></tr></table><table><tr><th>補充が必要なもの</th><td>{{v.biko|br}}</td></tr></table><table><tr><th>確認日</th><td>{{v.kakuninbi|date}}</td><th>確認者</th><td>{{v.kakuninsha}}</td></tr><tr><th>事業所名</th><td colspan=\"3\">{{st.name}}</td></tr></table><p style=\"font-size:9pt; margin-top:4mm\">※ 印刷してバッグに入れておき、月1回など決めたタイミングで点検してください。</p></div>"
   },
   {
     "id": "keikakusho",
@@ -610,7 +618,15 @@
       "退職後の秘密保持と資料返却",
       "誓約日・署名"
     ],
-    "note": "入職時に全職員から取得しておく。実地指導でも確認されることがある。"
+    "note": "入職時に全職員から取得しておく。実地指導でも確認されることがある。",
+    "formNoPatient": true,
+    "formFnameKey": "shimei",
+    "formFields": [
+      {"k": "shimei", "l": "誓約者氏名", "t": "text"},
+      {"k": "yakushoku", "l": "職種", "t": "text", "ph": "看護師 / 理学療法士 など"},
+      {"k": "seiyakubi", "l": "誓約日", "t": "date"}
+    ],
+    "formTemplate": "<div class=\"sheet\"><h1>秘密保持誓約書</h1><p style=\"text-align:right\">{{st.name}}<br>管理者　{{st.kanri}}　殿</p><p>私は、貴事業所の業務に従事するにあたり、次の事項を誓約いたします。</p><ol><li>業務上知り得た利用者およびそのご家族等の個人情報・プライバシーに関する情報を、在職中はもとより退職後においても、正当な理由なく第三者に漏らしません。</li><li>業務上知り得た貴事業所の経営・運営に関する秘密を、正当な理由なく第三者に漏らしません。</li><li>利用者・ご家族に関する情報や業務内容を、SNS等のインターネット上に投稿しません。</li><li>利用者情報を含む書類・データは業務目的以外で持ち出さず、退職時にはすべて返却または破棄します。</li><li>本誓約に違反し、貴事業所または利用者等に損害を与えた場合は、その責任を負います。</li></ol><div class=\"stamp\"><div class=\"sig\">誓約日：{{v.seiyakubi|date}}<div class=\"line\">職種：{{v.yakushoku}}</div><div class=\"line\">氏名：{{v.shimei}}　㊞</div></div></div></div>"
   },
   {
     "id": "kenshin",
@@ -676,7 +692,29 @@
       "決定事項・共有事項",
       "記録者"
     ],
-    "note": "<b>「開催した証拠」が残っていないと未実施扱いになる。</b>この記録テンプレで毎回残しておく。"
+    "note": "<b>「開催した証拠」が残っていないと未実施扱いになる。</b>この記録テンプレで毎回残しておく。",
+    "formNoPatient": true,
+    "formFnameKey": "shubetsu",
+    "formFields": [
+      {"k": "shubetsu", "l": "種別", "t": "select", "opts": ["感染対策委員会", "虐待防止委員会", "安全管理・事故防止委員会", "研修（内部）", "研修（外部）", "訓練・シミュレーション", "その他会議"]},
+      {"k": "kaisaibi", "l": "開催日", "t": "date"},
+      {"k": "jikan", "l": "時間", "t": "text", "ph": "14:00〜14:30"},
+      {"k": "basho", "l": "場所", "t": "text", "ph": "事業所内 / オンライン など"},
+      {"k": "sanka", "l": "参加者", "t": "textarea", "full": true, "ph": "氏名を列記"},
+      {"k": "kesseki", "l": "欠席者（後日共有の方法）", "t": "text", "full": true, "ph": "例）田中（議事録回覧で共有）"},
+      {"k": "gidai", "l": "議題・内容", "t": "textarea", "full": true, "presets": "GIDAI"},
+      {"k": "kettei", "l": "決定事項・共有事項", "t": "textarea", "full": true},
+      {"k": "kirokusha", "l": "記録者", "t": "text"}
+    ],
+    "formPresets": [
+      {"label": "感染対策委員会（定例）", "text": "・地域の感染症流行状況の共有\n・標準予防策（手指衛生・PPE）の遵守状況の確認\n・感染防護具の在庫確認\n・体調不良時の報告ルールの再確認"},
+      {"label": "虐待防止委員会（定例）", "text": "・虐待防止チェックリストの実施結果の共有\n・気になる事例の共有と対応の検討\n・相談窓口の周知状況の確認"},
+      {"label": "感染対策研修", "text": "・標準予防策の基礎（手指衛生・個人防護具の着脱）\n・訪問先での感染対策の実際\n・感染症発生時の連絡体制の確認"},
+      {"label": "虐待防止研修", "text": "・高齢者虐待の定義と種類\n・身体拘束の禁止と例外三要件\n・通報義務と相談窓口の確認"},
+      {"label": "BCP訓練（机上訓練）", "text": "・災害／感染症BCPに基づく机上訓練\n・安否確認と優先訪問利用者の確認\n・課題の洗い出しとBCPの見直し"},
+      {"label": "事故防止・ヒヤリハット共有", "text": "・今月のヒヤリハット事例の共有\n・要因分析と再発防止策の検討\n・事故対応フローの確認"}
+    ],
+    "formTemplate": "<div class=\"sheet\"><h1>委員会・研修等 記録</h1><table><tr><th>種別</th><td>{{v.shubetsu}}</td><th>開催日</th><td>{{v.kaisaibi|date}}　{{v.jikan}}</td></tr><tr><th>場所</th><td colspan=\"3\">{{v.basho}}</td></tr><tr><th>参加者</th><td colspan=\"3\">{{v.sanka|br}}</td></tr><tr><th>欠席者</th><td colspan=\"3\">{{v.kesseki}}</td></tr></table><table><tr><th>議題・内容</th><td>{{v.gidai|br}}</td></tr><tr><th>決定事項・共有事項</th><td>{{v.kettei|br}}</td></tr></table><table><tr><th>事業所名</th><td>{{st.name}}</td><th>記録者</th><td>{{v.kirokusha}}</td></tr></table></div>"
   },
   {
     "id": "kenshu-plan",

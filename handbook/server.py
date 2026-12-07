@@ -379,6 +379,52 @@ async def api_docs_update(doc_id: str, request: Request):
     return {"ok": True}
 
 
+@app.post("/api/docs")
+async def api_docs_create(request: Request):
+    """書類を新規作成（管理者限定）"""
+    session = get_session(request)
+    if not session or not session.get("admin"):
+        return JSONResponse({"error": "unauthorized"}, 403)
+    body = await request.json()
+    doc = body.get("doc")
+    if not doc or not isinstance(doc, dict) or not doc.get("id"):
+        return JSONResponse({"error": "docフィールドとidが必要です"}, 400)
+    doc_id = doc["id"]
+    conn = get_db()
+    existing = conn.execute(
+        "SELECT 1 FROM documents WHERE doc_id=?", (doc_id,)
+    ).fetchone()
+    if existing:
+        conn.close()
+        return JSONResponse({"error": "このIDの書類は既に存在します"}, 409)
+    conn.execute(
+        "INSERT INTO documents (doc_id, doc_json, updated_at, updated_by) VALUES (?, ?, datetime('now','localtime'), ?)",
+        (doc_id, json.dumps(doc, ensure_ascii=False), session["name"]),
+    )
+    conn.commit()
+    conn.close()
+    return {"ok": True, "doc_id": doc_id}
+
+
+@app.delete("/api/docs/{doc_id}")
+async def api_docs_delete(doc_id: str, request: Request):
+    """書類を削除（管理者限定）"""
+    session = get_session(request)
+    if not session or not session.get("admin"):
+        return JSONResponse({"error": "unauthorized"}, 403)
+    conn = get_db()
+    existing = conn.execute(
+        "SELECT 1 FROM documents WHERE doc_id=?", (doc_id,)
+    ).fetchone()
+    if not existing:
+        conn.close()
+        return JSONResponse({"error": "書類が見つかりません"}, 404)
+    conn.execute("DELETE FROM documents WHERE doc_id=?", (doc_id,))
+    conn.commit()
+    conn.close()
+    return {"ok": True}
+
+
 @app.post("/api/docs/reset/{doc_id}")
 async def api_docs_reset(doc_id: str, request: Request):
     """書類をデフォルトに戻す（管理者限定）"""

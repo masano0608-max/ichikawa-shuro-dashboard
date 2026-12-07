@@ -1181,9 +1181,42 @@ const PRESET_SETS = {
     {label:'事故防止・ヒヤリハット共有', text:'・今月のヒヤリハット事例の共有\n・要因分析と再発防止策の検討\n・事故対応フローの確認'},
   ],
 };
-function fieldPresets(f){
+function fieldPresets(f, doc){
+  // doc.formPresetsがある場合、フィールドのpresets='GIDAI'を無視してdocのプリセットを使う
+  if(doc && doc.formPresets && f.presets) return doc.formPresets;
   if(!f.presets) return null;
   return typeof f.presets === 'string' ? PRESET_SETS[f.presets] : f.presets;
+}
+
+/* ---- フォーム定義取得: doc.formFieldsがあればそちらを優先 ---- */
+function getFormDef(docId){
+  const doc = DOCS.find(d => d.id === docId);
+  if(doc && doc.formFields && doc.formFields.length > 0){
+    return {
+      fields: doc.formFields,
+      noPatient: !!doc.formNoPatient,
+      fnameBase: v => {
+        const key = doc.formFnameKey;
+        if(key && v[key]) return (v[key]||'').trim().replace(/\s+/g,'') || '無記名';
+        return '無記名';
+      },
+      template: doc.formTemplate || null,
+      presets: doc.formPresets || null,
+      _fromDoc: true,
+    };
+  }
+  if(FORMS[docId]) return {...FORMS[docId], _fromDoc: false};
+  return null;
+}
+
+/* ---- テンプレートエンジン: {{v.xxx}}, {{v.xxx|date}}, {{v.xxx|br}}, {{st.xxx}} ---- */
+function renderFormTemplate(template, v, st){
+  return template.replace(/\{\{(v|st)\.(\w+)(?:\|(\w+))?\}\}/g, (_, scope, key, filter) => {
+    const raw = scope === 'st' ? (st[key] || '') : (v[key] || '');
+    if(filter === 'date') return jdate(raw);
+    if(filter === 'br') return escA(raw).replace(/\n/g, '<br>') || '　';
+    return escA(raw) || '　';
+  });
 }
 
 /* ---- 動くテンプレの定義 ---- */
@@ -1335,7 +1368,7 @@ function getDraft(docId){ try{ return JSON.parse(localStorage.getItem(draftKey(d
 /* ---- ファイル名「記入者名_書類名_日付」 ---- */
 function docFileName(docId){
   const v = collect();
-  const form = FORMS[docId] || {};
+  const form = getFormDef(docId) || {};
   const pname = form.fnameBase ? form.fnameBase(v) : '無記名';
   const d = DOCS.find(x=>x.id===docId);
   const today = new Date().toISOString().slice(0,10);
@@ -1459,7 +1492,7 @@ function renderList(ret){
 
 function renderDoc(d){
   const cat = CATS.find(c=>c.id===d.cat);
-  const form = FORMS[d.id];
+  const form = getFormDef(d.id);
   const isAdmin = window.__HB_USER__ && window.__HB_USER__.admin;
   return `
     <div class="backbar">
@@ -1491,9 +1524,9 @@ function renderDoc(d){
       <div class="form-grid" oninput="autoSave('${d.id}')">
         ${form.fields.map(f=>{
           const full = f.full || f.t==='textarea' ? 'full' : '';
-          if(f.t==='select') return `<div class="fld ${full}"><label>${f.l}</label><select data-k="${f.k}"><option value=""></option>${f.opts.map(o=>`<option>${o}</option>`).join('')}</select></div>`;
+          if(f.t==='select') return `<div class="fld ${full}"><label>${f.l}</label><select data-k="${f.k}"><option value=""></option>${(f.opts||[]).map(o=>`<option>${o}</option>`).join('')}</select></div>`;
           if(f.t==='textarea'){
-            const ps = fieldPresets(f);
+            const ps = fieldPresets(f, d);
             const picker = ps ? `<select class="preset-pick" onchange="insertPreset(this,'${d.id}','${f.k}')">
               <option value="">＋ 定型文から選んで挿入（選択後も編集できます）</option>
               ${ps.map((p,i)=>`<option value="${i}">${p.label}</option>`).join('')}
@@ -1521,7 +1554,7 @@ function renderDoc(d){
 /* ================= form logic ================= */
 function bindForm(){
   const d = DOCS.find(x=>x.id===view.doc);
-  if(!FORMS[d.id]) return;
+  if(!getFormDef(d.id)) return;
   const draft = getDraft(d.id);
   document.querySelectorAll('[data-k]').forEach(el=>{
     if(draft[el.dataset.k]) el.value = draft[el.dataset.k];
@@ -1540,8 +1573,10 @@ function insertPreset(sel, docId, key){
   const i = sel.value;
   sel.value = '';
   if(i === '') return;
-  const f = FORMS[docId].fields.find(x=>x.k===key);
-  const text = fieldPresets(f)[i].text;
+  const form = getFormDef(docId);
+  const doc = DOCS.find(d=>d.id===docId);
+  const f = form.fields.find(x=>x.k===key);
+  const text = fieldPresets(f, doc)[i].text;
   const ta = document.querySelector(`textarea[data-k="${key}"]`);
   // 既に入力があれば消さずに改行して追記する
   ta.value = ta.value.trim() ? ta.value.replace(/\s+$/,'') + '\n\n' + text : text;
@@ -1556,21 +1591,28 @@ function clearDraft(id){
   localStorage.removeItem(draftKey(id));
   document.querySelectorAll('[data-k]').forEach(el=>{ el.value=''; });
 }
-function printDoc(id){
+function renderFormOutput(id){
   const st = getSt();
-  $('print-area').innerHTML = FORMS[id].render(collect(), st);
-  // 「PDFとして保存」のファイル名は文書タイトルが使われるため、記入者名_書類名_日付をセットする
+  const v = collect();
+  const form = getFormDef(id);
+  if(!form) return '';
+  // テンプレートがあればテンプレートエンジンを使用、なければ旧render関数
+  if(form.template) return renderFormTemplate(form.template, v, st);
+  if(FORMS[id] && FORMS[id].render) return FORMS[id].render(v, st);
+  return '';
+}
+function printDoc(id){
+  $('print-area').innerHTML = renderFormOutput(id);
   const orig = document.title;
   document.title = docFileName(id);
   window.print();
   setTimeout(()=>{ document.title = orig; }, 1000);
 }
 function sheetFileHtml(id){
-  const st = getSt();
   const css = document.getElementById('app-css').textContent;
   return '<!doctype html><html><head><meta charset="utf-8"><title>' + escA(docFileName(id)) + '</title>'
     + '<style>' + css + '<\/style></head><body style="background:#fff">'
-    + FORMS[id].render(collect(), st) + '</body></html>';
+    + renderFormOutput(id) + '</body></html>';
 }
 async function saveFile(id){
   const fname = docFileName(id) + '.html';
@@ -1687,6 +1729,7 @@ function renderEditor(){
   overlay.onclick = e => { if(e.target === overlay) closeEditor(); };
 
   const hasSections = d.sections && d.sections.length > 0;
+  const hasForm = d.formFields && d.formFields.length > 0;
   const tabs = [
     {id:'basic', label:'基本情報'},
     {id:'flow', label:'手順（flow）'},
@@ -1694,6 +1737,11 @@ function renderEditor(){
     {id:'body', label:'本文（HTML）'},
     {id:'sections', label:'セクション'},
     {id:'note', label:'備考'},
+    ...(hasForm ? [
+      {id:'formFields', label:'入力フォーム'},
+      {id:'formTemplate', label:'印刷テンプレート'},
+      {id:'formPresets', label:'定型文'},
+    ] : []),
   ];
 
   overlay.innerHTML = `
@@ -1779,9 +1827,43 @@ function renderEditor(){
           <div class="html-preview" id="ed-note-preview" style="min-height:60px">${d.note||''}</div>
         </div>
       </div>
+
+      ${hasForm ? `
+      <!-- 入力フォーム formFields -->
+      <div class="editor-panel ${editorTab==='formFields'?'on':''}" data-panel="formFields">
+        <div style="font-size:12px;color:var(--muted);margin-bottom:12px">フォームの入力フィールド定義。キー(k)はテンプレートで <code>{{v.キー名}}</code> として参照されます。</div>
+        <div id="ed-formFields-list">
+          ${renderFormFieldsEditor(d.formFields || [])}
+        </div>
+        <button class="le-add" onclick="edAddFormField()">＋ フィールドを追加</button>
+      </div>
+
+      <!-- 印刷テンプレート formTemplate -->
+      <div class="editor-panel ${editorTab==='formTemplate'?'on':''}" data-panel="formTemplate">
+        <div style="font-size:12px;color:var(--muted);margin-bottom:8px">印刷用HTMLテンプレート。<code>{{v.キー名}}</code> <code>{{v.キー名|date}}</code> <code>{{v.キー名|br}}</code> <code>{{st.name}}</code> <code>{{st.kanri}}</code> が使えます。</div>
+        <div class="ed-row" style="margin-bottom:8px">
+          <div class="ed-field" style="flex:1"><label>ファイル名キー（formFnameKey）</label><input id="ed-formFnameKey" value="${escA(d.formFnameKey||'')}" oninput="editorDoc.formFnameKey=this.value||undefined"></div>
+          <div class="ed-field"><label style="display:flex;align-items:center;gap:6px"><input type="checkbox" id="ed-formNoPatient" ${d.formNoPatient?'checked':''} onchange="editorDoc.formNoPatient=this.checked"> 患者情報不要</label></div>
+        </div>
+        <div class="html-editor">
+          <textarea id="ed-formTemplate-html" oninput="editorDoc.formTemplate=this.value;edUpdateFormTemplatePreview()" style="font-family:'Menlo','Consolas',monospace;font-size:12px">${escA(d.formTemplate||'')}</textarea>
+          <div class="html-preview" id="ed-formTemplate-preview">${d.formTemplate ? renderFormTemplate(d.formTemplate, {}, getSt()) : '<span style="color:var(--muted)">プレビュー（保存後にフォームで値を入力するとここに反映されます）</span>'}</div>
+        </div>
+      </div>
+
+      <!-- 定型文 formPresets -->
+      <div class="editor-panel ${editorTab==='formPresets'?'on':''}" data-panel="formPresets">
+        <div style="font-size:12px;color:var(--muted);margin-bottom:12px">フォームのテキストエリアに挿入できる定型文。</div>
+        <div id="ed-formPresets-list">
+          ${renderFormPresetsEditor(d.formPresets || [])}
+        </div>
+        <button class="le-add" onclick="edAddFormPreset()">＋ 定型文を追加</button>
+      </div>
+      ` : ''}
     </div>
     <div class="editor-footer">
       <button class="btn danger-text" onclick="edResetDoc()">デフォルトに戻す</button>
+      <button class="btn danger-text" onclick="edDeleteDoc()" style="margin-left:8px">この書類を削除</button>
       <div class="spacer"></div>
       <button class="btn" onclick="closeEditor()">キャンセル</button>
       <button class="btn primary" onclick="edSaveDoc()">保存</button>
@@ -1896,6 +1978,92 @@ document.addEventListener('input', e => {
   }
 });
 
+/* ---- フォームフィールドエディタ ---- */
+function renderFormFieldsEditor(fields){
+  if(!fields || !fields.length) return '<div style="color:var(--muted);font-size:13px;padding:8px">（フィールドなし）</div>';
+  return fields.map((f, i) => `
+    <div class="le-item" style="flex-wrap:wrap;gap:4px">
+      <span style="color:var(--muted);font-size:12px;min-width:20px;padding-top:8px">${i+1}</span>
+      <input style="width:80px" value="${escA(f.k||'')}" placeholder="キー(k)" oninput="editorDoc.formFields[${i}].k=this.value">
+      <input style="flex:1;min-width:100px" value="${escA(f.l||'')}" placeholder="ラベル(l)" oninput="editorDoc.formFields[${i}].l=this.value">
+      <select style="width:90px" onchange="editorDoc.formFields[${i}].t=this.value;edRefreshFormFields()">
+        ${['text','date','textarea','select'].map(t=>`<option ${f.t===t?'selected':''}>${t}</option>`).join('')}
+      </select>
+      <label style="font-size:11px;display:flex;align-items:center;gap:3px"><input type="checkbox" ${f.full?'checked':''} onchange="editorDoc.formFields[${i}].full=this.checked||undefined"> 全幅</label>
+      ${f.t==='select' ? `<input style="width:100%;margin-top:2px" value="${escA((f.opts||[]).join(', '))}" placeholder="選択肢（カンマ区切り）" oninput="editorDoc.formFields[${i}].opts=this.value.split(',').map(s=>s.trim()).filter(Boolean)">` : ''}
+      ${f.t==='textarea' ? `<input style="width:100%;margin-top:2px" value="${escA(f.ph||'')}" placeholder="プレースホルダー" oninput="editorDoc.formFields[${i}].ph=this.value||undefined">` : ''}
+      ${f.t==='text' ? `<input style="width:100px" value="${escA(f.ph||'')}" placeholder="ph" oninput="editorDoc.formFields[${i}].ph=this.value||undefined">` : ''}
+      <button class="le-btn" onclick="edMoveFormField(${i},-1)">↑</button>
+      <button class="le-btn" onclick="edMoveFormField(${i},1)">↓</button>
+      <button class="le-btn del" onclick="edRemoveFormField(${i})">✕</button>
+    </div>`).join('');
+}
+
+function edRefreshFormFields(){
+  const el = document.getElementById('ed-formFields-list');
+  if(el) el.innerHTML = renderFormFieldsEditor(editorDoc.formFields || []);
+}
+function edAddFormField(){
+  if(!editorDoc.formFields) editorDoc.formFields = [];
+  editorDoc.formFields.push({k:'', l:'', t:'text'});
+  edRefreshFormFields();
+}
+function edRemoveFormField(idx){
+  editorDoc.formFields.splice(idx, 1);
+  edRefreshFormFields();
+}
+function edMoveFormField(idx, dir){
+  const arr = editorDoc.formFields;
+  const to = idx + dir;
+  if(to < 0 || to >= arr.length) return;
+  [arr[idx], arr[to]] = [arr[to], arr[idx]];
+  edRefreshFormFields();
+}
+
+/* ---- 定型文エディタ ---- */
+function renderFormPresetsEditor(presets){
+  if(!presets || !presets.length) return '<div style="color:var(--muted);font-size:13px;padding:8px">（定型文なし）</div>';
+  return presets.map((p, i) => `
+    <div class="le-item" style="flex-wrap:wrap;gap:4px">
+      <span style="color:var(--muted);font-size:12px;min-width:20px;padding-top:8px">${i+1}</span>
+      <input style="flex:1;min-width:150px" value="${escA(p.label||'')}" placeholder="ラベル" oninput="editorDoc.formPresets[${i}].label=this.value">
+      <button class="le-btn" onclick="edMoveFormPreset(${i},-1)">↑</button>
+      <button class="le-btn" onclick="edMoveFormPreset(${i},1)">↓</button>
+      <button class="le-btn del" onclick="edRemoveFormPreset(${i})">✕</button>
+      <textarea style="width:100%;min-height:60px;margin-top:4px;font-size:12px" placeholder="定型文の内容" oninput="editorDoc.formPresets[${i}].text=this.value">${escA(p.text||'')}</textarea>
+    </div>`).join('');
+}
+
+function edRefreshFormPresets(){
+  const el = document.getElementById('ed-formPresets-list');
+  if(el) el.innerHTML = renderFormPresetsEditor(editorDoc.formPresets || []);
+}
+function edAddFormPreset(){
+  if(!editorDoc.formPresets) editorDoc.formPresets = [];
+  editorDoc.formPresets.push({label:'', text:''});
+  edRefreshFormPresets();
+}
+function edRemoveFormPreset(idx){
+  editorDoc.formPresets.splice(idx, 1);
+  edRefreshFormPresets();
+}
+function edMoveFormPreset(idx, dir){
+  const arr = editorDoc.formPresets;
+  const to = idx + dir;
+  if(to < 0 || to >= arr.length) return;
+  [arr[idx], arr[to]] = [arr[to], arr[idx]];
+  edRefreshFormPresets();
+}
+
+/* ---- テンプレートプレビュー更新 ---- */
+function edUpdateFormTemplatePreview(){
+  const el = document.getElementById('ed-formTemplate-preview');
+  if(!el) return;
+  try{
+    el.innerHTML = renderFormTemplate(editorDoc.formTemplate || '', {}, getSt());
+  }catch(e){ el.textContent = 'プレビューエラー: ' + e.message; }
+}
+
 // 保存
 async function edSaveDoc(){
   if(!editorDoc) return;
@@ -1906,6 +2074,12 @@ async function edSaveDoc(){
   if(!editorDoc.body) delete editorDoc.body;
   if(!editorDoc.note) delete editorDoc.note;
   if(!editorDoc.itemsTitle) delete editorDoc.itemsTitle;
+  // フォーム系フィールドの整理
+  if(editorDoc.formFields && !editorDoc.formFields.length) delete editorDoc.formFields;
+  if(editorDoc.formPresets && !editorDoc.formPresets.length) delete editorDoc.formPresets;
+  if(!editorDoc.formTemplate) delete editorDoc.formTemplate;
+  if(!editorDoc.formFnameKey) delete editorDoc.formFnameKey;
+  if(!editorDoc.formNoPatient) delete editorDoc.formNoPatient;
 
   try{
     const r = await fetch('/api/docs/' + editorDoc.id, {
@@ -1942,6 +2116,116 @@ async function edResetDoc(){
   }
 }
 
+// 書類削除
+async function edDeleteDoc(){
+  if(!editorDoc) return;
+  if(!confirm('「' + editorDoc.name + '」を削除しますか？\nこの操作は元に戻せません。')) return;
+  try{
+    const r = await fetch('/api/docs/' + editorDoc.id, {method:'DELETE'});
+    const data = await r.json();
+    if(data.error){ alert('削除エラー: ' + data.error); return; }
+    const idx = DOCS.findIndex(d => d.id === editorDoc.id);
+    if(idx >= 0) DOCS.splice(idx, 1);
+    closeEditor();
+    go('cat', view.cat);
+  }catch(err){
+    alert('削除に失敗しました: ' + err.message);
+  }
+}
+
+// 新規書類ダイアログ
+function showNewDocDialog(){
+  const ov = document.createElement('div');
+  ov.className = 'editor-overlay';
+  ov.id = 'newdoc-overlay';
+  ov.onclick = e => { if(e.target === ov) ov.remove(); };
+  ov.innerHTML = `
+  <div class="editor-wrap" style="max-width:500px">
+    <div class="editor-header">
+      <h3>新規書類を作成</h3>
+      <button class="btn" onclick="document.getElementById('newdoc-overlay').remove()">✕</button>
+    </div>
+    <div class="editor-body" style="padding:24px 20px">
+      <div class="ed-field"><label>カテゴリ</label>
+        <select id="nd-cat">
+          ${CATS.map(c => `<option value="${c.id}">${c.icon} ${c.name}</option>`).join('')}
+        </select>
+      </div>
+      <div class="ed-field"><label>書類名</label>
+        <input id="nd-name" placeholder="例: 外出届">
+      </div>
+      <div class="ed-field"><label>タイプ</label>
+        <select id="nd-type">
+          <option value="guide">手順ガイド</option>
+          <option value="ready">テンプレート（入力・印刷OK）</option>
+          <option value="planned">準備中</option>
+          <option value="form">入力フォーム付き</option>
+        </select>
+      </div>
+      <div class="ed-field"><label>ID（自動生成・変更可）</label>
+        <input id="nd-id" placeholder="自動生成されます" style="font-family:monospace">
+      </div>
+      <div id="nd-err" style="color:#e53e3e;font-size:13px;min-height:1.4em"></div>
+      <div style="display:flex;gap:10px;margin-top:16px;justify-content:flex-end">
+        <button class="btn" onclick="document.getElementById('newdoc-overlay').remove()">キャンセル</button>
+        <button class="btn primary" onclick="submitNewDoc()">作成</button>
+      </div>
+    </div>
+  </div>`;
+  document.body.appendChild(ov);
+  // 名前変更時にID自動生成
+  const ndName = document.getElementById('nd-name');
+  const ndId = document.getElementById('nd-id');
+  ndName.addEventListener('input', () => {
+    const name = ndName.value.trim();
+    if(!name){ ndId.value = ''; return; }
+    // ローマ字風のID自動生成（簡易）
+    ndId.value = 'doc-' + Date.now().toString(36);
+  });
+  ndName.focus();
+}
+
+async function submitNewDoc(){
+  const cat = document.getElementById('nd-cat').value;
+  const name = document.getElementById('nd-name').value.trim();
+  const type = document.getElementById('nd-type').value;
+  let id = document.getElementById('nd-id').value.trim();
+  const errEl = document.getElementById('nd-err');
+  if(!name){ errEl.textContent = '書類名を入力してください'; return; }
+  if(!id) id = 'doc-' + Date.now().toString(36);
+  // ID重複チェック
+  if(DOCS.some(d => d.id === id)){ errEl.textContent = 'このIDは既に使われています'; return; }
+
+  const doc = {
+    id, cat, name,
+    status: type === 'form' ? 'ready' : type,
+    tags: [],
+    desc: '',
+    items: [],
+  };
+  // フォーム付きの場合は空のformFields/formTemplateを初期セット
+  if(type === 'form'){
+    doc.formFields = [];
+    doc.formTemplate = '<div class="sheet"><h1>' + escA(name) + '</h1></div>';
+    doc.formNoPatient = true;
+  }
+
+  try{
+    const r = await fetch('/api/docs', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({doc}),
+    });
+    const data = await r.json();
+    if(data.error){ errEl.textContent = 'エラー: ' + data.error; return; }
+    DOCS.push(doc);
+    document.getElementById('newdoc-overlay').remove();
+    go('doc', id);
+  }catch(err){
+    errEl.textContent = '作成に失敗しました: ' + err.message;
+  }
+}
+
 // 管理者メニューにエクスポート/インポート追加
 (function(){
   const u = window.__HB_USER__;
@@ -1949,12 +2233,18 @@ async function edResetDoc(){
   // ヘッダーに書類管理ボタンを追加
   const hdr = document.querySelector('.hd-inner');
   if(!hdr) return;
+  const newBtn = document.createElement('button');
+  newBtn.className = 'btn';
+  newBtn.style.cssText = 'font-size:12px;color:var(--accent-ink);font-weight:700';
+  newBtn.textContent = '＋ 新規書類';
+  newBtn.onclick = showNewDocDialog;
+  hdr.querySelector('.hd-spacer').insertAdjacentElement('afterend', newBtn);
   const btn = document.createElement('button');
   btn.className = 'btn';
   btn.style.fontSize = '12px';
   btn.textContent = '書類管理';
   btn.onclick = showDocsAdmin;
-  hdr.querySelector('.hd-spacer').insertAdjacentElement('afterend', btn);
+  newBtn.insertAdjacentElement('afterend', btn);
 })();
 
 function showDocsAdmin(){
