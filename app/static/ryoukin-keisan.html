@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>料金かんたん計算 | 訪問看護ステーション いっぽ</title>
+<link rel="icon" href="/static/images/favicon-ippo.png" type="image/png">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --pri: #3a9d6e;
+  --pri-l: #e8f8ef;
+  --pri-m: #7dd3a8;
+  --pri-d: #2d7a56;
+  --accent: #5ec492;
+  --gold: #c9a96e;
+  --text: #2d3748;
+  --text2: #4a5568;
+  --muted: #718096;
+  --light: #a0aec0;
+  --border: #e2e8f0;
+  --bg: #f7faf8;
+  --card: #ffffff;
+  --input-bg: #f7faf8;
+  --radius: 16px;
+  --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-lg: 0 4px 16px rgba(0,0,0,0.08);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Noto Sans JP', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  font-size: 15px;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Header ── */
+.app-header {
+  background: linear-gradient(135deg, #2d7a56 0%, #3a9d6e 50%, #5ec492 100%);
+  color: white;
+  padding: 28px 32px 24px;
+}
+.app-header-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.app-header h1 {
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+}
+.app-header p {
+  font-size: 0.85rem;
+  opacity: 0.85;
+  margin-top: 2px;
+}
+.header-badge {
+  background: rgba(255,255,255,0.2);
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  backdrop-filter: blur(4px);
+  white-space: nowrap;
+}
+
+/* ── Tab Bar ── */
+.tab-bar {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  gap: 0;
+  border-bottom: 2px solid var(--border);
+  background: var(--card);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+.tab-btn {
+  padding: 14px 32px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--muted);
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -2px;
+}
+.tab-btn:hover { color: var(--pri); }
+.tab-btn.active {
+  color: var(--pri);
+  border-bottom-color: var(--pri);
+}
+
+/* ── Layout (PC/iPad-first) ── */
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+.layout {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px;
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  gap: 24px;
+  align-items: start;
+}
+@media (max-width: 1024px) {
+  .layout {
+    grid-template-columns: 1fr 380px;
+    padding: 20px;
+    gap: 20px;
+  }
+}
+@media (max-width: 768px) {
+  .layout {
+    grid-template-columns: 1fr;
+    padding: 16px;
+    gap: 16px;
+  }
+  .result-panel { order: -1; }
+}
+
+/* ── Input Panel ── */
+.input-panel { display: flex; flex-direction: column; gap: 20px; }
+
+.input-card {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+.input-header {
+  padding: 14px 20px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text);
+  background: #f7faf8;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.input-header .icon { font-size: 1.1rem; }
+.input-body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* ── Toggle Group ── */
+.field-label {
+  font-size: 0.85rem;
+  color: var(--text2);
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.toggle-group {
+  display: flex;
+  gap: 0;
+  background: var(--input-bg);
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+.toggle-btn {
+  flex: 1;
+  padding: 10px 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--muted);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-align: center;
+}
+.toggle-btn.active {
+  color: var(--pri-d);
+  background: var(--pri-l);
+  font-weight: 700;
+}
+.toggle-btn:not(:last-child) { border-right: 1px solid var(--border); }
+
+/* ── Radio Group ── */
+.radio-group { display: flex; flex-direction: column; gap: 8px; }
+.radio-opt {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  cursor: pointer;
+  transition: all 0.15s;
+  background: var(--card);
+}
+.radio-opt:hover { border-color: var(--pri-m); background: #fcfefb; }
+.radio-opt.active { border-color: var(--pri); background: var(--pri-l); }
+.radio-opt .dot {
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  border: 2px solid var(--light);
+  transition: all 0.15s;
+  flex-shrink: 0;
+  position: relative;
+}
+.radio-opt.active .dot { border-color: var(--pri); }
+.radio-opt.active .dot::after {
+  content: '';
+  position: absolute; top: 3px; left: 3px;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--pri);
+}
+.radio-opt .radio-text { font-size: 0.9rem; color: var(--text2); flex: 1; }
+.radio-opt.active .radio-text { color: var(--text); font-weight: 600; }
+.radio-opt .radio-unit {
+  font-size: 0.78rem; color: var(--muted);
+  background: #f0f4f1; padding: 2px 8px;
+  border-radius: 6px; font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.radio-opt.active .radio-unit { background: #d1f0de; color: var(--pri-d); }
+
+/* ── Stepper ── */
+.stepper-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.stepper-label {
+  font-size: 0.9rem;
+  color: var(--text2);
+  font-weight: 600;
+}
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  background: var(--card);
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  overflow: hidden;
+}
+.stepper-btn {
+  width: 44px; height: 44px;
+  border: none;
+  background: transparent;
+  color: var(--pri);
+  font-size: 1.3rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s;
+}
+.stepper-btn:hover { background: var(--pri-l); }
+.stepper-btn:active { background: #d1f0de; }
+.stepper-val {
+  width: 56px;
+  text-align: center;
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--text);
+  border-left: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Checkbox List ── */
+.check-list { display: flex; flex-direction: column; gap: 8px; }
+.check-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  cursor: pointer;
+  transition: all 0.15s;
+  background: var(--card);
+}
+.check-item:hover { border-color: var(--pri-m); }
+.check-item.checked { border-color: var(--pri); background: var(--pri-l); }
+.check-item input[type="checkbox"] { display: none; }
+.check-box {
+  width: 20px; height: 20px;
+  border-radius: 6px;
+  border: 2px solid var(--light);
+  transition: all 0.15s;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.check-item.checked .check-box { border-color: var(--pri); background: var(--pri); }
+.check-box svg { width: 12px; height: 12px; opacity: 0; transition: opacity 0.15s; }
+.check-item.checked .check-box svg { opacity: 1; }
+.check-info { flex: 1; min-width: 0; }
+.check-name { font-size: 0.85rem; color: var(--text2); }
+.check-item.checked .check-name { color: var(--text); font-weight: 600; }
+.check-desc { font-size: 0.75rem; color: var(--muted); margin-top: 1px; }
+.check-val { font-size: 0.8rem; color: var(--pri); font-weight: 700; white-space: nowrap; }
+
+/* ── Sub-stepper ── */
+.sub-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: #fcfdfb;
+}
+.sub-row-label { flex: 1; font-size: 0.85rem; color: var(--text2); font-weight: 500; }
+.mini-stepper {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  background: var(--card);
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+.mini-stepper-btn {
+  width: 34px; height: 34px;
+  border: none; background: transparent;
+  color: var(--pri); font-size: 1.1rem; font-weight: 700;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+}
+.mini-stepper-btn:hover { background: var(--pri-l); }
+.mini-stepper-val {
+  width: 36px; text-align: center;
+  font-size: 1rem; font-weight: 700;
+  color: var(--text);
+  border-left: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  font-variant-numeric: tabular-nums;
+}
+.sub-row-unit { font-size: 0.78rem; color: var(--muted); white-space: nowrap; }
+
+/* ── Config ── */
+.config-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.config-label { font-size: 0.85rem; color: var(--muted); font-weight: 500; }
+.config-input {
+  width: 80px; padding: 7px 10px;
+  border: 1px solid var(--border); border-radius: 8px;
+  background: var(--card); color: var(--text);
+  font-size: 0.9rem; text-align: right; outline: none;
+  font-variant-numeric: tabular-nums;
+}
+.config-input:focus { border-color: var(--pri); box-shadow: 0 0 0 3px rgba(58,157,110,0.12); }
+.config-unit { font-size: 0.8rem; color: var(--muted); }
+
+/* ── Select ── */
+select.form-select {
+  width: 100%; padding: 10px 14px;
+  border: 1.5px solid var(--border); border-radius: 10px;
+  background: var(--card); color: var(--text);
+  font-size: 0.9rem; outline: none;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23718096' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+}
+select.form-select:focus { border-color: var(--pri); box-shadow: 0 0 0 3px rgba(58,157,110,0.12); }
+
+/* ── Hint Text ── */
+.hint { font-size: 0.78rem; color: var(--muted); line-height: 1.6; margin-top: 2px; }
+
+/* ===== Result Panel ===== */
+.result-panel { position: sticky; top: 60px; }
+@media (max-width: 768px) { .result-panel { position: static; } }
+
+.result-card {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+.result-top {
+  background: linear-gradient(135deg, #2d7a56, #3a9d6e);
+  color: white;
+  padding: 24px;
+}
+.result-label {
+  font-size: 0.82rem;
+  opacity: 0.85;
+  font-weight: 500;
+}
+.result-amount {
+  font-size: 3rem;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  margin: 4px 0 2px;
+  font-variant-numeric: tabular-nums;
+}
+.result-amount .yen { font-size: 1.2rem; font-weight: 700; margin-left: 2px; }
+.result-meta {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-size: 0.85rem;
+  opacity: 0.9;
+}
+.result-meta span { white-space: nowrap; }
+.result-prices-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.85rem;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255,255,255,0.2);
+}
+.result-prices-bar .full { opacity: 0.6; text-decoration: line-through; }
+.result-prices-bar .arrow { opacity: 0.5; }
+
+/* ── Breakdown ── */
+.breakdown { padding: 20px 24px; }
+.breakdown-title {
+  font-size: 0.8rem; font-weight: 700; color: var(--muted);
+  margin-bottom: 10px;
+  text-transform: uppercase; letter-spacing: 0.08em;
+}
+.breakdown-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 6px 0;
+  font-size: 0.88rem;
+}
+.breakdown-item .name { color: var(--text2); flex: 1; padding-right: 12px; }
+.breakdown-item .val {
+  color: var(--text); font-weight: 600;
+  white-space: nowrap; font-variant-numeric: tabular-nums;
+}
+.breakdown-sep { border-top: 1px solid var(--border); margin: 8px 0; }
+.breakdown-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 8px 0;
+  font-size: 0.95rem;
+  font-weight: 800;
+}
+.breakdown-total .val { color: var(--pri-d); }
+
+/* ── Action Buttons ── */
+.action-btns {
+  display: flex;
+  gap: 10px;
+  padding: 16px 24px;
+  border-top: 1px solid var(--border);
+}
+.btn {
+  flex: 1;
+  padding: 12px 16px;
+  border: none;
+  border-radius: 10px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.btn-pri {
+  background: var(--pri);
+  color: white;
+}
+.btn-pri:hover { background: var(--pri-d); }
+.btn-pri:active { transform: scale(0.97); }
+.btn-outline {
+  background: transparent;
+  color: var(--muted);
+  border: 1.5px solid var(--border);
+}
+.btn-outline:hover { background: var(--input-bg); color: var(--text2); }
+
+/* ── Toast ── */
+.toast {
+  position: fixed; bottom: 30px; left: 50%;
+  transform: translateX(-50%) translateY(100px);
+  background: var(--pri-d); color: white;
+  padding: 14px 28px; border-radius: 12px;
+  font-size: 0.9rem; font-weight: 700;
+  opacity: 0; transition: all 0.3s; z-index: 100;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+}
+.toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+/* ── Units badge ── */
+.units-bar {
+  padding: 0 24px 16px;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+.units-bar .total-units { color: var(--pri); font-weight: 700; }
+
+/* ── Print ── */
+@media print {
+  .tab-bar, .action-btns, .input-panel { display: none !important; }
+  .layout { grid-template-columns: 1fr !important; }
+  .result-panel { position: static !important; }
+}
+</style>
+</head>
+<body>
+
+<div class="app-header">
+  <div class="app-header-inner">
+    <div>
+      <h1>訪問看護 料金かんたん計算</h1>
+      <p>回数と時間を選ぶだけで、ひと月のお支払い目安がわかります</p>
+    </div>
+    <div class="header-badge">令和8年6月〜 改定対応</div>
+  </div>
+</div>
+
+<div class="tab-bar">
+  <button class="tab-btn active" onclick="switchTab('kaigo',this)">介護保険</button>
+  <button class="tab-btn" onclick="switchTab('iryo',this)">医療保険</button>
+</div>
+
+<!-- ==================== 介護保険 ==================== -->
+<div id="tab-kaigo" class="tab-content active">
+<div class="layout">
+
+  <!-- ── 入力 ── -->
+  <div class="input-panel">
+
+    <div class="input-card">
+      <div class="input-header"><span class="icon">👤</span> 利用者さんのこと</div>
+      <div class="input-body">
+        <div>
+          <div class="field-label">介護度</div>
+          <div class="toggle-group" id="k-careLevel">
+            <button class="toggle-btn active" data-val="kaigo" onclick="setToggle('k-careLevel',this)">要介護</button>
+            <button class="toggle-btn" data-val="shien" onclick="setToggle('k-careLevel',this)">要支援</button>
+          </div>
+        </div>
+        <div>
+          <div class="field-label">負担割合</div>
+          <div class="toggle-group" id="k-burden">
+            <button class="toggle-btn active" data-val="1" onclick="setToggle('k-burden',this)">1割</button>
+            <button class="toggle-btn" data-val="2" onclick="setToggle('k-burden',this)">2割</button>
+            <button class="toggle-btn" data-val="3" onclick="setToggle('k-burden',this)">3割</button>
+          </div>
+          <div class="hint">介護保険負担割合証に記載されている割合です（通常は1割）</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="input-card">
+      <div class="input-header"><span class="icon">🕐</span> 訪問の回数と時間</div>
+      <div class="input-body">
+        <div>
+          <div class="field-label">1回の訪問時間</div>
+          <div class="radio-group" id="k-visitTime">
+            <div class="radio-opt" data-val="20min" onclick="setRadio('k-visitTime',this)">
+              <div class="dot"></div>
+              <div class="radio-text">20分未満</div>
+              <div class="radio-unit" data-kaigo="314" data-shien="303"></div>
+            </div>
+            <div class="radio-opt" data-val="30min" onclick="setRadio('k-visitTime',this)">
+              <div class="dot"></div>
+              <div class="radio-text">30分未満</div>
+              <div class="radio-unit" data-kaigo="471" data-shien="451"></div>
+            </div>
+            <div class="radio-opt active" data-val="30-60min" onclick="setRadio('k-visitTime',this)">
+              <div class="dot"></div>
+              <div class="radio-text">30分以上1時間未満</div>
+              <div class="radio-unit" data-kaigo="823" data-shien="794"></div>
+            </div>
+            <div class="radio-opt" data-val="60-90min" onclick="setRadio('k-visitTime',this)">
+              <div class="dot"></div>
+              <div class="radio-text">1時間以上1時間30分未満</div>
+              <div class="radio-unit" data-kaigo="1128" data-shien="1090"></div>
+            </div>
+            <div class="radio-opt" data-val="pt" onclick="setRadio('k-visitTime',this)">
+              <div class="dot"></div>
+              <div class="radio-text">理学療法士等（1回20分）</div>
+              <div class="radio-unit" data-kaigo="294" data-shien="284"></div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="stepper-row">
+            <div class="stepper-label">週に何回？</div>
+            <div class="stepper">
+              <button class="stepper-btn" onclick="stepVal('k-visits',-1)">−</button>
+              <div class="stepper-val" id="k-visits">2</div>
+              <button class="stepper-btn" onclick="stepVal('k-visits',1)">+</button>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="field-label">ひと月を何週で計算？</div>
+          <div class="toggle-group" id="k-weeks">
+            <button class="toggle-btn active" data-val="4.3" onclick="setToggle('k-weeks',this)">ふつう（4.3週）</button>
+            <button class="toggle-btn" data-val="4" onclick="setToggle('k-weeks',this)">4週</button>
+          </div>
+          <div class="hint">ふつう = 365日 ÷ 12ヶ月 ÷ 7日 ≈ 4.345週</div>
+        </div>
+
+        <div class="sub-row">
+          <div class="sub-row-label">そのうち 早朝・夜間</div>
+          <div class="mini-stepper">
+            <button class="mini-stepper-btn" onclick="stepVal('k-earlyNight',-1)">−</button>
+            <div class="mini-stepper-val" id="k-earlyNight">0</div>
+            <button class="mini-stepper-btn" onclick="stepVal('k-earlyNight',1)">+</button>
+          </div>
+          <span class="sub-row-unit">回/月</span>
+        </div>
+        <div class="hint">早朝(6〜8時)・夜間(18〜22時)は所定単位数の25%増</div>
+      </div>
+    </div>
+
+    <div class="input-card">
+      <div class="input-header"><span class="icon">＋</span> 加算（該当するものを選択）</div>
+      <div class="input-body">
+        <div class="field-label">月額加算（1ヶ月に1回）</div>
+        <div class="check-list" id="k-kasan-monthly">
+          <div class="check-item" onclick="toggleCheckDiv(this)">
+            <input type="checkbox" data-units="600">
+            <div class="check-box"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></div>
+            <div class="check-info">
+              <div class="check-name">緊急時訪問看護加算（Ⅰ）</div>
+              <div class="check-desc">24時間対応＋負担軽減の取組あり</div>
+            </div>
+            <div class="check-val">600単位</div>
+          </div>
+          <div class="check-item" onclick="toggleCheckDiv(this)">
+            <input type="checkbox" data-units="574">
+            <div class="check-box"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></div>
+            <div class="check-info">
+              <div class="check-name">緊急時訪問看護加算（Ⅱ）</div>
+              <div class="check-desc">24時間対応</div>
+            </div>
+            <div class="check-val">574単位</div>
+          </div>
+          <div class="check-item" onclick="toggleCheckDiv(this)">
+            <input type="checkbox" data-units="500">
+            <div class="check-box"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></div>
+            <div class="check-info">
+              <div class="check-name">特別管理加算（Ⅰ）</div>
+              <div class="check-desc">気管カニューレ・留置カテーテル等</div>
+            </div>
+            <div class="check-val">500単位</div>
+          </div>
+          <div class="check-item" onclick="toggleCheckDiv(this)">
+            <input type="checkbox" data-units="250">
+            <div class="check-box"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></div>
+            <div class="check-info">
+              <div class="check-name">特別管理加算（Ⅱ）</div>
+              <div class="check-desc">在宅酸素・人工肛門・褥瘡等</div>
+            </div>
+            <div class="check-val">250単位</div>
+          </div>
+          <div class="check-item" onclick="toggleCheckDiv(this)">
+            <input type="checkbox" data-units="250">
+            <div class="check-box"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></div>
+            <div class="check-info">
+              <div class="check-name">専門管理加算</div>
+              <div class="check-desc">緩和ケア・褥瘡ケア等の専門看護師</div>
+            </div>
+            <div class="check-val">250単位</div>
+          </div>
+          <div class="check-item" onclick="toggleCheckDiv(this)">
+            <input type="checkbox" data-units="50">
+            <div class="check-box"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></div>
+            <div class="check-info">
+              <div class="check-name">口腔連携強化加算</div>
+              <div class="check-desc">口腔の健康状態評価・情報提供</div>
+            </div>
+            <div class="check-val">50単位</div>
+          </div>
+        </div>
+
+        <div class="field-label" style="margin-top:16px">1回ごとの加算</div>
+        <div class="check-list" id="k-kasan-visit">
+          <div class="check-item" onclick="toggleCheckDiv(this)">
+            <input type="checkbox" data-units="6">
+            <div class="check-box"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></div>
+            <div class="check-info">
+              <div class="check-name">サービス提供体制強化加算（Ⅰ）</div>
+              <div class="check-desc">勤続7年以上の看護師が30%以上</div>
+            </div>
+            <div class="check-val">6単位/回</div>
+          </div>
+          <div class="check-item" onclick="toggleCheckDiv(this)">
+            <input type="checkbox" data-units="3">
+            <div class="check-box"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></div>
+            <div class="check-info">
+              <div class="check-name">サービス提供体制強化加算（Ⅱ）</div>
+              <div class="check-desc">勤続3年以上の看護師が30%以上</div>
+            </div>
+            <div class="check-val">3単位/回</div>
+          </div>
+          <div class="check-item" onclick="toggleCheckDiv(this)">
+            <input type="checkbox" data-units="300">
+            <div class="check-box"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></div>
+            <div class="check-info">
+              <div class="check-name">長時間訪問看護加算</div>
+              <div class="check-desc">1時間30分以上の訪問（特別管理対象者）</div>
+            </div>
+            <div class="check-val">300単位/回</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="input-card">
+      <div class="input-header"><span class="icon">⚙</span> 設定</div>
+      <div class="input-body">
+        <div class="config-row">
+          <div class="config-label">地域区分単価</div>
+          <div style="display:flex;align-items:center;gap:4px">
+            <input class="config-input" type="number" id="k-unitPrice" value="10.21" step="0.01" min="10" max="12" oninput="calcKaigo()">
+            <span class="config-unit">円/単位</span>
+          </div>
+        </div>
+        <div class="hint">市川市は7級地（10.21円）です。地域によって10.00〜11.40円の範囲で異なります。</div>
+        <div class="config-row" style="margin-top:8px">
+          <label style="display:flex;align-items:center;gap:10px;cursor:pointer">
+            <input type="checkbox" id="k-shogu" checked onchange="calcKaigo()" style="accent-color:var(--pri);width:18px;height:18px">
+            <span class="config-label">処遇改善加算を含める（18/1000）</span>
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── 結果 ── -->
+  <div class="result-panel">
+    <div class="result-card">
+      <div class="result-top">
+        <div class="result-label" id="k-result-label">介護保険（要介護・1割）・ひと月のお支払い目安</div>
+        <div class="result-amount" id="k-amount">0<span class="yen">円</span></div>
+        <div class="result-meta" id="k-meta"></div>
+        <div class="result-prices-bar" id="k-prices"></div>
+      </div>
+      <div class="units-bar" id="k-units"></div>
+      <div class="breakdown" id="k-breakdown"></div>
+      <div class="action-btns">
+        <button class="btn btn-pri" onclick="copyKaigo()">説明文をコピー</button>
+        <button class="btn btn-outline" onclick="resetKaigo()">はじめに戻す</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<!-- ==================== 医療保険 ==================== -->
+<div id="tab-iryo" class="tab-content">
+<div class="layout">
+
+  <!-- ── 入力 ── -->
+  <div class="input-panel">
+
+    <div class="input-card">
+      <div class="input-header"><span class="icon">👤</span> 利用者さんのこと</div>
+      <div class="input-body">
+        <div>
+          <div class="field-label">負担割合</div>
+          <div class="toggle-group" id="i-burden">
+            <button class="toggle-btn active" data-val="1" onclick="setToggle('i-burden',this)">1割</button>
+            <button class="toggle-btn" data-val="2" onclick="setToggle('i-burden',this)">2割</button>
+            <button class="toggle-btn" data-val="3" onclick="setToggle('i-burden',this)">3割</button>
+          </div>
+        </div>
+        <div>
+          <div class="field-label">訪問の種類</div>
+          <div class="toggle-group" id="i-visitType">
+            <button class="toggle-btn active" data-val="normal" onclick="setToggle('i-visitType',this)">通常の訪問看護</button>
+            <button class="toggle-btn" data-val="seishin" onclick="setToggle('i-visitType',this)">精神科訪問看護</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="input-card">
+      <div class="input-header"><span class="icon">🏥</span> 訪問の設定</div>
+      <div class="input-body">
+        <div>
+          <div class="field-label">訪問する人</div>
+          <div class="toggle-group" id="i-staffType">
+            <button class="toggle-btn active" data-val="nurse" onclick="setToggle('i-staffType',this)">看護師</button>
+            <button class="toggle-btn" data-val="junNurse" onclick="setToggle('i-staffType',this)">准看護師</button>
+            <button class="toggle-btn" data-val="pt" onclick="setToggle('i-staffType',this)">PT・OT・ST</button>
+          </div>
+        </div>
+        <div id="i-seishinTimeWrap" style="display:none">
+          <div class="field-label">訪問時間（精神科）</div>
+          <div class="toggle-group" id="i-seishinTime">
+            <button class="toggle-btn active" data-val="long" onclick="setToggle('i-seishinTime',this)">30分以上</button>
+            <button class="toggle-btn" data-val="short" onclick="setToggle('i-seishinTime',this)">30分未満</button>
+          </div>
+        </div>
+        <div>
+          <div class="field-label">管理療養費の区分</div>
+          <select class="form-select" id="i-mgmtType" onchange="calcIryo()">
+            <option value="normal" selected>通常（上記以外の場合）— 月初日 7,710円</option>
+            <option value="func1">機能強化型1 — 月初日 13,760円</option>
+            <option value="func2">機能強化型2 — 月初日 10,460円</option>
+            <option value="func3">機能強化型3 — 月初日 9,030円</option>
+            <option value="func4">機能強化型4 — 月初日 9,030円</option>
+          </select>
+        </div>
+        <div>
+          <div class="stepper-row">
+            <div class="stepper-label">週に何回？</div>
+            <div class="stepper">
+              <button class="stepper-btn" onclick="stepVal('i-visits',-1)">−</button>
+              <div class="stepper-val" id="i-visits">3</div>
+              <button class="stepper-btn" onclick="stepVal('i-visits',1)">+</button>
+            </div>
+          </div>
+          <div class="hint">通常は週3日まで。特別訪問看護指示書がある場合は毎日可能です。</div>
+        </div>
+        <div>
+          <div class="field-label">ひと月を何週で計算？</div>
+          <div class="toggle-group" id="i-weeks">
+            <button class="toggle-btn active" data-val="4.3" onclick="setToggle('i-weeks',this)">ふつう（4.3週）</button>
+            <button class="toggle-btn" data-val="4" onclick="setToggle('i-weeks',this)">4週</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="input-card">
+      <div class="input-header"><span class="icon">＋</span> 加算</div>
+      <div class="input-body">
+        <div class="check-list" id="i-kasan">
+          <div class="check-item" onclick="toggleCheckDiv(this)">
+            <input type="checkbox" data-yen="6800" data-per="month">
+            <div class="check-box"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></div>
+            <div class="check-info">
+              <div class="check-name">24時間対応体制加算</div>
+              <div class="check-desc">看護業務の負担軽減の取組あり</div>
+            </div>
+            <div class="check-val">6,800円/月</div>
+          </div>
+          <div class="check-item" onclick="toggleCheckDiv(this)">
+            <input type="checkbox" data-yen="5000" data-per="month">
+            <div class="check-box"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></div>
+            <div class="check-info">
+              <div class="check-name">特別管理加算Ⅰ</div>
+              <div class="check-desc">気管カニューレ・留置カテーテル等</div>
+            </div>
+            <div class="check-val">5,000円/月</div>
+          </div>
+          <div class="check-item" onclick="toggleCheckDiv(this)">
+            <input type="checkbox" data-yen="2500" data-per="month">
+            <div class="check-box"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></div>
+            <div class="check-info">
+              <div class="check-name">特別管理加算Ⅱ</div>
+              <div class="check-desc">在宅酸素・人工肛門・褥瘡等</div>
+            </div>
+            <div class="check-val">2,500円/月</div>
+          </div>
+          <div class="check-item" onclick="toggleCheckDiv(this)">
+            <input type="checkbox" data-yen="1830" data-per="month">
+            <div class="check-box"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></div>
+            <div class="check-info">
+              <div class="check-name">ベースアップ評価料</div>
+              <div class="check-desc">看護職員の処遇改善</div>
+            </div>
+            <div class="check-val">1,830円/月</div>
+          </div>
+          <div class="check-item" onclick="toggleCheckDiv(this)">
+            <input type="checkbox" data-yen="0" data-per="bukka">
+            <div class="check-box"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></div>
+            <div class="check-info">
+              <div class="check-name">訪問看護物価対応料1</div>
+              <div class="check-desc">月初日 60円 ＋ 2日目以降 20円/日</div>
+            </div>
+            <div class="check-val">60+20円</div>
+          </div>
+          <div class="check-item" onclick="toggleCheckDiv(this)">
+            <input type="checkbox" data-yen="2500" data-per="month">
+            <div class="check-box"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></div>
+            <div class="check-info">
+              <div class="check-name">専門管理加算</div>
+              <div class="check-desc">緩和ケア・褥瘡ケア等の専門看護師</div>
+            </div>
+            <div class="check-val">2,500円/月</div>
+          </div>
+          <div class="check-item" onclick="toggleCheckDiv(this)">
+            <input type="checkbox" data-yen="5200" data-per="visit">
+            <div class="check-box"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></div>
+            <div class="check-info">
+              <div class="check-name">長時間訪問看護加算</div>
+              <div class="check-desc">1時間30分超の訪問（対象者限定）</div>
+            </div>
+            <div class="check-val">5,200円/回</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── 結果 ── -->
+  <div class="result-panel">
+    <div class="result-card">
+      <div class="result-top">
+        <div class="result-label" id="i-result-label">医療保険（1割）・ひと月のお支払い目安</div>
+        <div class="result-amount" id="i-amount">0<span class="yen">円</span></div>
+        <div class="result-meta" id="i-meta"></div>
+        <div class="result-prices-bar" id="i-prices"></div>
+      </div>
+      <div class="breakdown" id="i-breakdown"></div>
+      <div class="action-btns">
+        <button class="btn btn-pri" onclick="copyIryo()">説明文をコピー</button>
+        <button class="btn btn-outline" onclick="resetIryo()">はじめに戻す</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<div class="toast" id="toast">クリップボードにコピーしました</div>
+
+<script>
+/* ===== 料金データ（令和8年6月〜） ===== */
+
+// 介護保険 訪問看護費（1回あたり単位数）
+const KAIGO = {
+  kaigo: { '20min':314, '30min':471, '30-60min':823, '60-90min':1128, 'pt':294 },
+  shien: { '20min':303, '30min':451, '30-60min':794, '60-90min':1090, 'pt':284 }
+};
+const TIME_LABEL = {
+  '20min':'20分未満', '30min':'30分未満',
+  '30-60min':'30分以上1時間未満', '60-90min':'1時間以上1時間30分未満',
+  'pt':'理学療法士等（20分）'
+};
+
+// 医療保険 管理療養費
+const IRYO_MGMT = {
+  normal:{ first:7710,  daily:3010, label:'通常' },
+  func1: { first:13760, daily:3010, label:'機能強化型1' },
+  func2: { first:10460, daily:3010, label:'機能強化型2' },
+  func3: { first:9030,  daily:3010, label:'機能強化型3' },
+  func4: { first:9030,  daily:3010, label:'機能強化型4' }
+};
+
+// 医療保険 基本療養費Ⅰ（個人宅）
+const IRYO_BASIC = {
+  nurse:   { day3:5550, day4:6550 },
+  junNurse:{ day3:5050, day4:6050 },
+  pt:      { day3:5550, day4:5550 }
+};
+
+// 精神科 基本療養費Ⅰ
+const IRYO_SEISHIN = {
+  nurse_long:     { day3:5550, day4:6550 },
+  nurse_short:    { day3:4250, day4:5100 },
+  junNurse_long:  { day3:5050, day4:6050 },
+  junNurse_short: { day3:3870, day4:4720 },
+  pt_long:        { day3:5550, day4:6550 },
+  pt_short:       { day3:4250, day4:5100 }
+};
+
+const STAFF_LABEL = { nurse:'看護師', junNurse:'准看護師', pt:'PT・OT・ST' };
+
+/* ===== UI操作 ===== */
+function getVal(id) {
+  const el = document.getElementById(id);
+  if (!el) return '';
+  if (el.classList.contains('stepper-val') || el.classList.contains('mini-stepper-val'))
+    return parseInt(el.textContent) || 0;
+  return '';
+}
+function getToggle(id) {
+  const a = document.querySelector('#'+id+' .toggle-btn.active');
+  return a ? a.dataset.val : '';
+}
+function getRadioVal(id) {
+  const a = document.querySelector('#'+id+' .radio-opt.active');
+  return a ? a.dataset.val : '';
+}
+
+function setToggle(gid, btn) {
+  document.querySelectorAll('#'+gid+' .toggle-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  if (gid === 'i-visitType') {
+    document.getElementById('i-seishinTimeWrap').style.display = btn.dataset.val === 'seishin' ? '' : 'none';
+  }
+  if (gid === 'k-careLevel') updateRadioUnits();
+  recalc();
+}
+function setRadio(gid, opt) {
+  document.querySelectorAll('#'+gid+' .radio-opt').forEach(o => o.classList.remove('active'));
+  opt.classList.add('active');
+  recalc();
+}
+function stepVal(id, d) {
+  const el = document.getElementById(id);
+  let v = parseInt(el.textContent) || 0;
+  v = Math.max(0, Math.min(14, v + d));
+  el.textContent = v;
+  recalc();
+}
+function toggleCheckDiv(item) {
+  const cb = item.querySelector('input[type="checkbox"]');
+  cb.checked = !cb.checked;
+  item.classList.toggle('checked', cb.checked);
+  recalc();
+}
+
+function updateRadioUnits() {
+  const cl = getToggle('k-careLevel');
+  document.querySelectorAll('#k-visitTime .radio-unit').forEach(el => {
+    const u = cl === 'kaigo' ? el.dataset.kaigo : el.dataset.shien;
+    el.textContent = u + '単位';
+  });
+}
+
+function fmt(n) { return Math.round(n).toLocaleString('ja-JP'); }
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg || 'クリップボードにコピーしました';
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+function recalc() { calcKaigo(); calcIryo(); }
+
+function bdi(name, val) {
+  return '<div class="breakdown-item"><span class="name">'+name+'</span><span class="val">'+val+'</span></div>';
+}
+
+/* ===== 介護保険 計算 ===== */
+function calcKaigo() {
+  const cl = getToggle('k-careLevel');         // kaigo / shien
+  const burden = parseInt(getToggle('k-burden'));
+  const timeKey = getRadioVal('k-visitTime');
+  const vpw = parseInt(document.getElementById('k-visits').textContent) || 0;
+  const wpm = parseFloat(getToggle('k-weeks'));
+  const en = parseInt(document.getElementById('k-earlyNight').textContent) || 0;
+  const up = parseFloat(document.getElementById('k-unitPrice').value) || 10.00;
+  const shogu = document.getElementById('k-shogu').checked;
+
+  const baseUnit = KAIGO[cl][timeKey] || 0;
+  const mv = Math.round(vpw * wpm);        // 月間訪問回数
+  const baseTotal = baseUnit * mv;
+
+  // 早朝・夜間 25%加算
+  const enCount = Math.min(en, mv);
+  const enUnits = Math.round(baseUnit * 0.25) * enCount;
+
+  // 月額加算
+  let mKasan = 0;
+  const mItems = [];
+  document.querySelectorAll('#k-kasan-monthly input:checked').forEach(cb => {
+    const u = parseInt(cb.dataset.units);
+    mKasan += u;
+    mItems.push({ name: cb.closest('.check-item').querySelector('.check-name').textContent, units: u });
+  });
+
+  // 回数加算
+  let vKasan = 0;
+  const vItems = [];
+  document.querySelectorAll('#k-kasan-visit input:checked').forEach(cb => {
+    const u = parseInt(cb.dataset.units);
+    const t = u * mv;
+    vKasan += t;
+    vItems.push({ name: cb.closest('.check-item').querySelector('.check-name').textContent, unitsPer: u, total: t });
+  });
+
+  const sub = baseTotal + enUnits + mKasan + vKasan;
+  const shoguU = shogu ? Math.floor(sub * 18 / 1000) : 0;
+  const totalU = sub + shoguU;
+
+  // 金額計算
+  const full = Math.floor(totalU * up);
+  const insAmt = Math.floor(full * (10 - burden) / 10);
+  const userAmt = full - insAmt;
+  const perVisit = mv > 0 ? Math.round(userAmt / mv) : 0;
+
+  // 表示
+  const clLabel = cl === 'kaigo' ? '要介護' : '要支援';
+  document.getElementById('k-result-label').textContent =
+    '介護保険（' + clLabel + '・' + burden + '割）・ひと月のお支払い目安';
+  document.getElementById('k-amount').innerHTML = fmt(userAmt) + '<span class="yen">円</span>';
+  document.getElementById('k-meta').innerHTML = mv > 0 ?
+    '<span>訪問 月' + mv + '回</span><span>｜</span><span>1回あたり 約' + fmt(perVisit) + '円</span>' : '';
+  document.getElementById('k-prices').innerHTML = mv > 0 ?
+    '<span class="full">' + fmt(full) + '円（10割）</span><span class="arrow">→</span>' +
+    '<span>' + fmt(insAmt) + '円を保険でカバー</span>' : '';
+  document.getElementById('k-units').innerHTML = mv > 0 ?
+    '基本 ' + fmt(baseTotal) + '単位 → <span class="total-units">合計 ' + fmt(totalU) + '単位</span>' +
+    ' × ' + up + '円' : '';
+
+  // 内訳
+  let bd = '<div class="breakdown-title">内訳</div>';
+  if (mv > 0) {
+    bd += bdi('訪問看護費 ' + TIME_LABEL[timeKey], baseUnit + '単位 × ' + mv + '回 = ' + fmt(baseTotal) + '単位');
+    if (enUnits > 0) bd += bdi('早朝・夜間加算（25%）× ' + enCount + '回', fmt(enUnits) + '単位');
+    mItems.forEach(k => bd += bdi(k.name, fmt(k.units) + '単位/月'));
+    vItems.forEach(k => bd += bdi(k.name + ' × ' + mv + '回', fmt(k.total) + '単位'));
+    if (shoguU > 0) bd += bdi('処遇改善加算（18/1000）', fmt(shoguU) + '単位');
+    bd += '<div class="breakdown-sep"></div>';
+    bd += '<div class="breakdown-total"><span>合計 ' + fmt(totalU) + '単位</span><span class="val">' + fmt(userAmt) + '円（' + burden + '割）</span></div>';
+  }
+  document.getElementById('k-breakdown').innerHTML = bd;
+}
+
+/* ===== 医療保険 計算 ===== */
+function calcIryo() {
+  const burden = parseInt(getToggle('i-burden'));
+  const vt = getToggle('i-visitType');
+  const st = getToggle('i-staffType');
+  const mgType = document.getElementById('i-mgmtType').value;
+  const vpw = parseInt(document.getElementById('i-visits').textContent) || 0;
+  const wpm = parseFloat(getToggle('i-weeks'));
+  const sTime = getToggle('i-seishinTime');
+
+  const mv = Math.round(vpw * wpm);
+
+  // 管理療養費
+  const mg = IRYO_MGMT[mgType];
+  const mgTotal = mv > 0 ? mg.first + mg.daily * Math.max(0, mv - 1) : 0;
+
+  // 基本療養費
+  let rates;
+  if (vt === 'seishin') {
+    const tk = sTime === 'short' ? 'short' : 'long';
+    rates = IRYO_SEISHIN[st + '_' + tk] || IRYO_SEISHIN['nurse_' + tk];
+  } else {
+    rates = IRYO_BASIC[st] || IRYO_BASIC.nurse;
+  }
+  const d3pw = Math.min(vpw, 3);
+  const d4pw = Math.max(0, vpw - 3);
+  const d3m = Math.round(d3pw * wpm);
+  const d4m = mv - d3m;
+  const basicTotal = d3m * rates.day3 + d4m * rates.day4;
+
+  // 加算
+  let kasanTotal = 0;
+  const kasanItems = [];
+  document.querySelectorAll('#i-kasan input:checked').forEach(cb => {
+    const per = cb.dataset.per;
+    const name = cb.closest('.check-item').querySelector('.check-name').textContent;
+    let amt = 0;
+    if (per === 'month') {
+      amt = parseInt(cb.dataset.yen);
+    } else if (per === 'visit') {
+      amt = parseInt(cb.dataset.yen) * mv;
+    } else if (per === 'bukka') {
+      amt = mv > 0 ? 60 + 20 * Math.max(0, mv - 1) : 0;
+    }
+    kasanTotal += amt;
+    if (amt > 0) kasanItems.push({ name: name, amount: amt });
+  });
+
+  const full = mgTotal + basicTotal + kasanTotal;
+  const insAmt = Math.floor(full * (10 - burden) / 10);
+  const userAmt = full - insAmt;
+  const perVisit = mv > 0 ? Math.round(userAmt / mv) : 0;
+
+  const tl = vt === 'seishin' ? '精神科' : '';
+  document.getElementById('i-result-label').textContent =
+    '医療保険' + (tl ? '（' + tl + '）' : '') + '（' + burden + '割）・ひと月のお支払い目安';
+  document.getElementById('i-amount').innerHTML = fmt(userAmt) + '<span class="yen">円</span>';
+  document.getElementById('i-meta').innerHTML = mv > 0 ?
+    '<span>訪問 月' + mv + '回</span><span>｜</span><span>1回あたり 約' + fmt(perVisit) + '円</span>' : '';
+  document.getElementById('i-prices').innerHTML = mv > 0 ?
+    '<span class="full">' + fmt(full) + '円（10割）</span><span class="arrow">→</span>' +
+    '<span>' + fmt(insAmt) + '円を保険でカバー</span>' : '';
+
+  // 内訳
+  let bd = '<div class="breakdown-title">内訳</div>';
+  if (mv > 0) {
+    bd += bdi('管理療養費（' + mg.label + '）', fmt(mgTotal) + '円');
+    bd += bdi('　初日 ' + fmt(mg.first) + '円 ＋ ' + fmt(mg.daily) + '円 × ' + Math.max(0, mv - 1) + '日', '');
+
+    const sl = STAFF_LABEL[st];
+    if (d4m > 0) {
+      bd += bdi('基本療養費（' + sl + '・週3日目まで）× ' + d3m + '回', fmt(d3m * rates.day3) + '円');
+      bd += bdi('基本療養費（' + sl + '・週4日目以降）× ' + d4m + '回', fmt(d4m * rates.day4) + '円');
+    } else {
+      bd += bdi('基本療養費（' + sl + '）× ' + d3m + '回', fmt(basicTotal) + '円');
+    }
+    if (vt === 'seishin' && sTime === 'short') {
+      bd += bdi('　※30分未満の訪問', '');
+    }
+    kasanItems.forEach(k => bd += bdi(k.name, fmt(k.amount) + '円'));
+    bd += '<div class="breakdown-sep"></div>';
+    bd += '<div class="breakdown-total"><span>10割合計 ' + fmt(full) + '円</span><span class="val">' + fmt(userAmt) + '円（' + burden + '割）</span></div>';
+  }
+  document.getElementById('i-breakdown').innerHTML = bd;
+}
+
+/* ===== コピー ===== */
+function copyKaigo() {
+  const cl = getToggle('k-careLevel');
+  const clL = cl === 'kaigo' ? '要介護' : '要支援';
+  const burden = getToggle('k-burden');
+  const tk = getRadioVal('k-visitTime');
+  const vpw = parseInt(document.getElementById('k-visits').textContent) || 0;
+  const wpm = parseFloat(getToggle('k-weeks'));
+  const mv = Math.round(vpw * wpm);
+  const up = parseFloat(document.getElementById('k-unitPrice').value) || 10.00;
+  const bu = KAIGO[cl][tk] || 0;
+  const amt = document.getElementById('k-amount').textContent.replace(/[^\d]/g, '');
+
+  let t = '【訪問看護 料金の目安】\n';
+  t += '介護保険（' + clL + '・' + burden + '割負担）\n\n';
+  t += '■ 訪問時間：' + TIME_LABEL[tk] + '\n';
+  t += '■ 訪問回数：週' + vpw + '回（月 約' + mv + '回）\n\n';
+  t += 'お支払い目安：月額 約' + fmt(parseInt(amt)) + '円\n';
+  if (mv > 0) t += '（1回あたり 約' + fmt(Math.round(parseInt(amt) / mv)) + '円）\n';
+  t += '\n〈内訳〉\n';
+  t += '・訪問看護費 ' + bu + '単位 × ' + mv + '回 = ' + fmt(bu * mv) + '単位\n';
+  document.querySelectorAll('#k-kasan-monthly input:checked').forEach(cb => {
+    t += '・' + cb.closest('.check-item').querySelector('.check-name').textContent + ' ' + cb.dataset.units + '単位/月\n';
+  });
+  document.querySelectorAll('#k-kasan-visit input:checked').forEach(cb => {
+    t += '・' + cb.closest('.check-item').querySelector('.check-name').textContent + ' ' + cb.dataset.units + '単位 × ' + mv + '回\n';
+  });
+  t += '\n※ 地域区分単価 ' + up + '円\n';
+  t += '※ 処遇改善加算等により変動する場合があります\n';
+  t += '※ 実際の請求額は月ごとの合計で1円単位の差が生じることがあります\n';
+  t += '（令和8年6月〜 改定対応）';
+
+  navigator.clipboard.writeText(t).then(() => showToast()).catch(() => showToast('コピーに失敗しました'));
+}
+
+function copyIryo() {
+  const burden = getToggle('i-burden');
+  const vt = getToggle('i-visitType');
+  const st = getToggle('i-staffType');
+  const vpw = parseInt(document.getElementById('i-visits').textContent) || 0;
+  const wpm = parseFloat(getToggle('i-weeks'));
+  const mv = Math.round(vpw * wpm);
+  const amt = document.getElementById('i-amount').textContent.replace(/[^\d]/g, '');
+  const tl = vt === 'seishin' ? '精神科' : '';
+  const sl = STAFF_LABEL[st];
+
+  let t = '【訪問看護 料金の目安】\n';
+  t += '医療保険' + (tl ? '（' + tl + '）' : '') + '（' + burden + '割負担）\n\n';
+  t += '■ 訪問する人：' + sl + '\n';
+  t += '■ 訪問回数：週' + vpw + '回（月 約' + mv + '回）\n\n';
+  t += 'お支払い目安：月額 約' + fmt(parseInt(amt)) + '円\n';
+  if (mv > 0) t += '（1回あたり 約' + fmt(Math.round(parseInt(amt) / mv)) + '円）\n';
+  t += '\n※ 実際の請求額は月ごとの合計で差が生じることがあります\n';
+  t += '（令和8年6月〜 改定対応）';
+
+  navigator.clipboard.writeText(t).then(() => showToast()).catch(() => showToast('コピーに失敗しました'));
+}
+
+/* ===== リセット ===== */
+function resetKaigo() {
+  setToggle('k-careLevel', document.querySelector('#k-careLevel [data-val="kaigo"]'));
+  setToggle('k-burden', document.querySelector('#k-burden [data-val="1"]'));
+  setToggle('k-weeks', document.querySelector('#k-weeks [data-val="4.3"]'));
+  setRadio('k-visitTime', document.querySelector('#k-visitTime [data-val="30-60min"]'));
+  document.getElementById('k-visits').textContent = '2';
+  document.getElementById('k-earlyNight').textContent = '0';
+  document.querySelectorAll('#k-kasan-monthly input, #k-kasan-visit input').forEach(cb => {
+    cb.checked = false; cb.closest('.check-item').classList.remove('checked');
+  });
+  document.getElementById('k-unitPrice').value = '10.21';
+  document.getElementById('k-shogu').checked = true;
+  calcKaigo();
+}
+function resetIryo() {
+  setToggle('i-burden', document.querySelector('#i-burden [data-val="1"]'));
+  setToggle('i-visitType', document.querySelector('#i-visitType [data-val="normal"]'));
+  setToggle('i-staffType', document.querySelector('#i-staffType [data-val="nurse"]'));
+  setToggle('i-weeks', document.querySelector('#i-weeks [data-val="4.3"]'));
+  setToggle('i-seishinTime', document.querySelector('#i-seishinTime [data-val="long"]'));
+  document.getElementById('i-visits').textContent = '3';
+  document.getElementById('i-mgmtType').value = 'normal';
+  document.querySelectorAll('#i-kasan input').forEach(cb => {
+    cb.checked = false; cb.closest('.check-item').classList.remove('checked');
+  });
+  calcIryo();
+}
+
+/* ===== タブ ===== */
+function switchTab(tab, btn) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('tab-' + tab).classList.add('active');
+}
+
+/* ===== 初期化 ===== */
+updateRadioUnits();
+calcKaigo();
+calcIryo();
+</script>
+</body>
+</html>

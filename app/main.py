@@ -600,6 +600,12 @@ async def houmon_simulator(request: Request):
         return f.read()
 
 
+@app.get("/ryoukin-keisan", response_class=HTMLResponse)
+async def ryoukin_keisan():
+    with open("app/static/ryoukin-keisan.html", encoding="utf-8") as f:
+        return f.read()
+
+
 @app.get("/itaku-tanka", response_class=HTMLResponse)
 async def itaku_tanka(request: Request):
     if not _is_local(request):
