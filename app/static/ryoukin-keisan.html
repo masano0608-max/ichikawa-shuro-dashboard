@@ -746,12 +746,6 @@ select.form-select:focus { border-color: var(--pri); box-shadow: 0 0 0 3px rgba(
           </div>
         </div>
         <div class="hint">市川市は7級地（10.21円）です。地域によって10.00〜11.40円の範囲で異なります。</div>
-        <div class="config-row" style="margin-top:8px">
-          <label style="display:flex;align-items:center;gap:10px;cursor:pointer">
-            <input type="checkbox" id="k-shogu" checked onchange="calcKaigo()" style="accent-color:var(--pri);width:18px;height:18px">
-            <span class="config-label">処遇改善加算を含める（18/1000）</span>
-          </label>
-        </div>
       </div>
     </div>
   </div>
@@ -1067,7 +1061,6 @@ function calcKaigo() {
   const wpm = parseFloat(getToggle('k-weeks'));
   const en = parseInt(document.getElementById('k-earlyNight').textContent) || 0;
   const up = parseFloat(document.getElementById('k-unitPrice').value) || 10.00;
-  const shogu = document.getElementById('k-shogu').checked;
 
   const baseUnit = KAIGO[cl][timeKey] || 0;
   const mv = Math.round(vpw * wpm);        // 月間訪問回数
@@ -1096,9 +1089,7 @@ function calcKaigo() {
     vItems.push({ name: cb.closest('.check-item').querySelector('.check-name').textContent, unitsPer: u, total: t });
   });
 
-  const sub = baseTotal + enUnits + mKasan + vKasan;
-  const shoguU = shogu ? Math.floor(sub * 18 / 1000) : 0;
-  const totalU = sub + shoguU;
+  const totalU = baseTotal + enUnits + mKasan + vKasan;
 
   // 金額計算
   const full = Math.floor(totalU * up);
@@ -1127,7 +1118,6 @@ function calcKaigo() {
     if (enUnits > 0) bd += bdi('早朝・夜間加算（25%）× ' + enCount + '回', fmt(enUnits) + '単位');
     mItems.forEach(k => bd += bdi(k.name, fmt(k.units) + '単位/月'));
     vItems.forEach(k => bd += bdi(k.name + ' × ' + mv + '回', fmt(k.total) + '単位'));
-    if (shoguU > 0) bd += bdi('処遇改善加算（18/1000）', fmt(shoguU) + '単位');
     bd += '<div class="breakdown-sep"></div>';
     bd += '<div class="breakdown-total"><span>合計 ' + fmt(totalU) + '単位</span><span class="val">' + fmt(userAmt) + '円（' + burden + '割）</span></div>';
   }
@@ -1290,7 +1280,6 @@ function resetKaigo() {
     cb.checked = false; cb.closest('.check-item').classList.remove('checked');
   });
   document.getElementById('k-unitPrice').value = '10.21';
-  document.getElementById('k-shogu').checked = true;
   calcKaigo();
 }
 function resetIryo() {
