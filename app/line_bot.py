@@ -151,8 +151,11 @@ CUSTOMER_GREETING = (
     "・利用するにはどうすればいい？\n"
     "・費用はどのくらい？\n"
     "・対応エリアは？\n\n"
-    "営業時間: 平日 9:00〜18:00\n"
-    "ホームページ: https://ippo-kango.jp/"
+    "━━━━━━━━━━━━━━━\n"
+    "📞 電話: 047-XXX-XXXX\n"
+    "🕐 営業時間: 平日 9:00〜18:00\n"
+    "🏠 https://ippo-kango.jp/\n"
+    "━━━━━━━━━━━━━━━"
 )
 
 NIHONGO_GREETING = (
@@ -165,9 +168,8 @@ NIHONGO_GREETING = (
     "・「わかりましたの敬語は？」\n\n"
     "━━━━━━━━━━━━━━━\n"
     "📖 ビジネス日本語マニュアル:\n"
-    "https://handbook.ippo-kango.jp/\n"
-    "→「ビジネス日本語」カテゴリ\n\n"
-    "📚 いっぽハンドブック:\n"
+    "https://handbook.ippo-kango.jp/#nihongo\n\n"
+    "📚 いっぽハンドブック（全体）:\n"
     "https://handbook.ippo-kango.jp/\n"
     "━━━━━━━━━━━━━━━\n\n"
     "一緒に頑張りましょう！"

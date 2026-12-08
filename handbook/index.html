@@ -2010,6 +2010,14 @@ function saveSettings(){
 
 // 読み込み時は必ず「一覧」階層から始める（リロードで古い履歴状態が残っていても正常に戻れるように）
 try{ history.replaceState(null, ''); }catch(e){}
+// ハッシュでカテゴリ or 書類に直接遷移（例: #nihongo, #nihongo-eigyo-tel）
+(function(){
+  const h = location.hash.replace('#','');
+  if(!h) return;
+  const cat = CATS.find(c=>c.id===h);
+  if(cat){ view.cat = h; }
+  else { const doc = DOCS.find(d=>d.id===h); if(doc){ view = {...view, name:'doc', doc:h, cat:doc.cat}; } }
+})();
 render();
 
 // ── ログインユーザー情報の表示 ──
