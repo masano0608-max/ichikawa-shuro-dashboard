@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>創業計画書 — 合同会社あゆみ</title>
+<style>
+  @page { size: A4; margin: 12mm 10mm; }
+  @media print {
+    body { font-size: 9pt; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .no-print { display: none !important; }
+    .page-break { page-break-before: always; }
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", sans-serif;
+    background: #e8e8e8; color: #1a1a1a; line-height: 1.55;
+    font-size: 13px;
+  }
+  .sheet {
+    max-width: 800px; margin: 16px auto; background: #fff;
+    padding: 28px 32px; box-shadow: 0 1px 6px rgba(0,0,0,.12);
+  }
+  /* ヘッダー */
+  .form-title {
+    text-align: center; font-size: 20px; font-weight: 700;
+    letter-spacing: 6px; border-bottom: 2px solid #333;
+    padding-bottom: 10px; margin-bottom: 6px;
+  }
+  .form-meta {
+    display: flex; justify-content: space-between; font-size: 11px;
+    color: #555; margin-bottom: 18px;
+  }
+  /* セクション */
+  .section { margin-bottom: 16px; }
+  .section-title {
+    font-size: 12px; font-weight: 700; background: #f0f0f0;
+    padding: 5px 10px; border: 1px solid #999; border-bottom: none;
+    color: #333;
+  }
+  .section-body {
+    border: 1px solid #999; padding: 10px 12px;
+    font-size: 12.5px; line-height: 1.65;
+  }
+  /* テーブル共通 */
+  table { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+  th, td {
+    border: 1px solid #999; padding: 5px 8px; text-align: left;
+    vertical-align: top;
+  }
+  th { background: #f5f5f5; font-weight: 600; white-space: nowrap; font-size: 11px; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+  .total-row td { font-weight: 700; background: #e8e8e8; }
+  .sub-th { background: #fafafa; font-weight: 400; padding-left: 20px; font-size: 11px; }
+  /* 2カラム */
+  .two-col { display: flex; gap: 0; }
+  .two-col > .col { flex: 1; }
+  .two-col > .col:first-child { border-right: none; }
+  /* 略歴テーブル */
+  .career-table th { width: 90px; text-align: center; }
+  .career-table td { min-width: 100px; }
+  /* 資金テーブル */
+  .fund-table { table-layout: fixed; }
+  .fund-table th.label { width: 55%; }
+  .fund-table th.amount { width: 45%; }
+  /* 見通しテーブル */
+  .outlook-table th.label { width: 28%; }
+  .outlook-table th.period { width: 24%; text-align: center; }
+  .outlook-table td.period { text-align: right; }
+  /* 注釈 */
+  .note-text { font-size: 10.5px; color: #555; margin-top: 4px; line-height: 1.5; }
+  .fill-hint {
+    color: #1a6bb5; font-size: 10.5px; font-style: italic;
+  }
+  /* 印刷ボタン */
+  .print-bar {
+    max-width: 800px; margin: 0 auto 16px; text-align: center;
+  }
+  .print-btn {
+    display: inline-block; background: #1a3a5c; color: #fff; border: none;
+    padding: 10px 32px; border-radius: 6px; font-size: 14px; cursor: pointer;
+  }
+  .print-btn:hover { background: #264d73; }
+</style>
+</head>
+<body>
+
+<!-- ===== ページ1 ===== -->
+<div class="sheet">
+  <div class="form-title">創 業 計 画 書</div>
+  <div class="form-meta">
+    <span>日本政策金融公庫 提出用</span>
+    <span>作成日: 令和8年9月1日</span>
+  </div>
+
+  <!-- 1. 創業の動機 -->
+  <div class="section">
+    <div class="section-title">1. 創業の動機</div>
+    <div class="section-body">
+      関連会社（株式会社輝兆）の経営を通じて事業運営の経験を積む中で、在宅医療の社会的需要の高まりに着目しました。<br>
+      国の病床削減・早期退院政策により在宅医療ニーズが急増する一方、市川市・浦安市エリア（人口約67万人）では要介護認定者20,400人に対し訪問看護事業所は約50ヶ所と供給が不足しています。<br>
+      小児科・重症ケア・精神科の経験を持つ看護師を管理者に迎えることができたため、精神科・小児科・中国語対応など既存事業所では対応が難しい領域をカバーする訪問看護ステーションを開業し、地域医療に貢献したいと考え創業を決意しました。
+    </div>
+  </div>
+
+  <!-- 2. 経営者の略歴等 -->
+  <div class="section">
+    <div class="section-title">2. 経営者の略歴等</div>
+    <div class="section-body" style="padding:0;">
+      <table class="career-table">
+        <tr><th>年月</th><th>内容</th><th>経験年数</th></tr>
+        <tr><td class="fill-hint" style="text-align:center;">要記入</td><td class="fill-hint">広辺雅乃の職務経歴を記入</td><td></td></tr>
+        <tr><td style="text-align:center;">現在</td><td>株式会社輝兆 代表（現任）</td><td></td></tr>
+        <tr><td style="text-align:center;">令和8年12月</td><td>合同会社あゆみ 設立・訪問看護ステーション いっぽ 開業予定</td><td></td></tr>
+      </table>
+      <div style="padding:6px 10px;">
+        <strong>過去の事業経験:</strong> 株式会社輝兆 代表（経営全般）<br>
+        <strong>取得資格:</strong> <span class="fill-hint">要記入</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. 取扱商品・サービス -->
+  <div class="section">
+    <div class="section-title">3. 取扱商品・サービス</div>
+    <div class="section-body" style="padding:0;">
+      <table>
+        <tr><th style="width:50px;">区分</th><th>取扱商品・サービスの内容</th><th style="width:130px;">売上シェア</th></tr>
+        <tr>
+          <td style="text-align:center;">①</td>
+          <td>訪問看護（医療保険）<br>
+            <span style="font-size:10.5px;color:#555;">病状観察・医療処置・服薬管理・精神科訪問看護・小児訪問看護・ターミナルケア・24時間緊急対応</span>
+          </td>
+          <td class="num">80%</td>
+        </tr>
+        <tr>
+          <td style="text-align:center;">②</td>
+          <td>訪問看護（介護保険）<br>
+            <span style="font-size:10.5px;color:#555;">療養上の世話・リハビリテーション指導・介護相談</span>
+          </td>
+          <td class="num">20%</td>
+        </tr>
+      </table>
+      <div style="padding:8px 10px;">
+        <strong>セールスポイント:</strong><br>
+        ①24時間対応体制を開業初日から届出 — 利用者単価+6,400円/月、紹介元（医師・ケアマネ）からの信頼獲得<br>
+        ②精神科・小児科・中国語対応 — 競合が対応しにくい利用者層を取り込み、安定した紹介パイプラインを構築<br>
+        ③JR本八幡駅周辺（3路線乗入れ）に拠点 — ふたば在宅CL本八幡院（自社ST未設置）徒歩3分で連携有利
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. 取引先・取引関係等 -->
+  <div class="section">
+    <div class="section-title">4. 取引先・取引関係等</div>
+    <div class="section-body" style="padding:0;">
+      <table>
+        <tr>
+          <th style="width:70px;">区分</th>
+          <th>取引先名</th>
+          <th style="width:140px;">所在地</th>
+          <th style="width:80px;">掛取引割合</th>
+          <th style="width:100px;">回収・支払条件</th>
+        </tr>
+        <tr>
+          <td rowspan="2" style="text-align:center;vertical-align:middle;"><strong>販売先</strong></td>
+          <td>国民健康保険団体連合会（国保連）</td>
+          <td>千葉県</td>
+          <td class="num">100%</td>
+          <td>月末締め<br>翌々月払い</td>
+        </tr>
+        <tr>
+          <td>社会保険診療報酬支払基金</td>
+          <td>千葉県</td>
+          <td class="num">100%</td>
+          <td>月末締め<br>翌々月払い</td>
+        </tr>
+        <tr>
+          <td rowspan="3" style="text-align:center;vertical-align:middle;"><strong>仕入先</strong></td>
+          <td>カイポケ（株式会社エス・エム・エス）</td>
+          <td>東京都港区</td>
+          <td class="num">—</td>
+          <td>月額27,500円</td>
+        </tr>
+        <tr>
+          <td>ビジケア</td>
+          <td>—</td>
+          <td class="num">—</td>
+          <td>初期132,000円<br>+月額99,000円×3月</td>
+        </tr>
+        <tr>
+          <td>アスクル</td>
+          <td>—</td>
+          <td class="num">—</td>
+          <td>都度発注</td>
+        </tr>
+        <tr>
+          <td rowspan="2" style="text-align:center;vertical-align:middle;"><strong>外注先</strong></td>
+          <td>かめい社会保険労務士事務所</td>
+          <td>千葉県浦安市</td>
+          <td class="num">—</td>
+          <td>月額18,000円</td>
+        </tr>
+        <tr>
+          <td>吉田総合会計事務所</td>
+          <td>—</td>
+          <td class="num">—</td>
+          <td>月額未定</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- 5. 従業員 -->
+  <div class="section">
+    <div class="section-title">5. 従業員</div>
+    <div class="section-body" style="padding:0;">
+      <table>
+        <tr>
+          <th style="width:60px;">常勤役員</th>
+          <th style="width:80px;">従業員数</th>
+          <th style="width:120px;">うち家族従業員</th>
+          <th style="width:120px;">うちパート</th>
+          <th>備考</th>
+        </tr>
+        <tr>
+          <td class="num">1人</td>
+          <td class="num">4人</td>
+          <td class="num">0人</td>
+          <td class="num">2人</td>
+          <td>
+            管理者（常勤看護師）1名、正社員（看護師）1名、<br>
+            非常勤マネージャー1名（常勤換算0.5）、パート看護師2名<br>
+            <strong>常勤換算: 3.5人</strong>
+          </td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- 6. お借入の状況 -->
+  <div class="section">
+    <div class="section-title">6. お借入の状況（代表者の個人借入を含む）</div>
+    <div class="section-body" style="padding:0;">
+      <table>
+        <tr>
+          <th>借入先</th>
+          <th style="width:100px;">使いみち</th>
+          <th style="width:100px;">借入残高</th>
+          <th style="width:100px;">年間返済額</th>
+        </tr>
+        <tr>
+          <td class="fill-hint" colspan="4" style="text-align:center;padding:8px;">
+            要記入（住宅ローン・車のローン・カードローン等があれば記載）
+          </td>
+        </tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ===== ページ2 ===== -->
+<div class="sheet page-break">
+
+  <!-- 7. 必要な資金と調達方法 -->
+  <div class="section">
+    <div class="section-title">7. 必要な資金と調達方法</div>
+    <div class="section-body" style="padding:0;">
+      <div class="two-col">
+        <!-- 左: 必要な資金 -->
+        <div class="col">
+          <table class="fund-table" style="border-right:none;">
+            <tr><th class="label" colspan="2" style="text-align:center;background:#e8e8e8;">必要な資金</th></tr>
+            <tr><th colspan="2" style="background:#eef;">【設備資金】</th></tr>
+            <tr><td>物件取得費（敷金礼金・仲介・内装・看板）</td><td class="num" style="width:110px;">1,120,000</td></tr>
+            <tr><td>車両（軽自動車1台＋電動自転車4台）</td><td class="num">1,160,000</td></tr>
+            <tr><td>IT・事務設備（PC2台・コピー機・回線・机椅子等）</td><td class="num">910,000</td></tr>
+            <tr><td>医療機器（AED1台・酸素ボンベ等）</td><td class="num">390,000</td></tr>
+            <tr><td>医療物品・備品・携帯品</td><td class="num">1,100,000</td></tr>
+            <tr><td>タブレット・携帯（初期費用）</td><td class="num">40,000</td></tr>
+            <tr><td>災害・緊急対応備品</td><td class="num">150,000</td></tr>
+            <tr><td>保険・広告宣伝費</td><td class="num">500,000</td></tr>
+            <tr><td>予備費</td><td class="num">330,000</td></tr>
+            <tr style="background:#eef;"><td><strong>設備資金 小計</strong></td><td class="num"><strong>5,700,000</strong></td></tr>
+            <tr><th colspan="2" style="background:#eef;">【運転資金】</th></tr>
+            <tr><td>人件費（6ヶ月分）</td><td class="num">6,540,000</td></tr>
+            <tr><td>家賃（9ヶ月分: 9月〜5月）</td><td class="num">1,710,000</td></tr>
+            <tr><td>電子カルテ・通信・携帯（6ヶ月）</td><td class="num">645,000</td></tr>
+            <tr><td>開業サポート・社労士・準備人件費</td><td class="num">712,000</td></tr>
+            <tr><td>その他（光熱・車両・消耗品等）</td><td class="num">693,000</td></tr>
+            <tr style="background:#eef;"><td><strong>運転資金 小計</strong></td><td class="num"><strong>10,300,000</strong></td></tr>
+            <tr class="total-row"><td><strong>合計</strong></td><td class="num"><strong>16,000,000</strong></td></tr>
+          </table>
+        </div>
+        <!-- 右: 調達方法 -->
+        <div class="col">
+          <table class="fund-table">
+            <tr><th class="label" colspan="2" style="text-align:center;background:#e8e8e8;">調達の方法</th></tr>
+            <tr><th colspan="2" style="background:#eef;">【自己資金】</th></tr>
+            <tr><td>資本金（広辺雅乃 出資）</td><td class="num" style="width:110px;">1,000,000</td></tr>
+            <tr><th colspan="2" style="background:#eef;">【親・兄弟・知人等からの借入】</th></tr>
+            <tr><td>関係会社借入（株式会社輝兆）<br><span style="font-size:10px;color:#555;">無利息・返済期限なし</span></td><td class="num">5,000,000</td></tr>
+            <tr><th colspan="2" style="background:#eef;">【日本政策金融公庫 国民生活事業からの借入】</th></tr>
+            <tr><td>新創業融資制度</td><td class="num">10,000,000</td></tr>
+            <tr><td colspan="2" style="border:none;height:20px;"></td></tr>
+            <tr><td colspan="2" style="border:none;height:20px;"></td></tr>
+            <tr><td colspan="2" style="border:none;height:20px;"></td></tr>
+            <tr><td colspan="2" style="border:none;height:20px;"></td></tr>
+            <tr><td colspan="2" style="border:none;height:20px;"></td></tr>
+            <tr><td colspan="2" style="border:none;height:20px;"></td></tr>
+            <tr><td colspan="2" style="border:none;height:20px;"></td></tr>
+            <tr><td colspan="2" style="border:none;height:20px;"></td></tr>
+            <tr class="total-row"><td><strong>合計</strong></td><td class="num"><strong>16,000,000</strong></td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8. 事業の見通し -->
+  <div class="section">
+    <div class="section-title">8. 事業の見通し（月平均）</div>
+    <div class="section-body" style="padding:0;">
+      <table class="outlook-table">
+        <tr>
+          <th class="label" colspan="2"></th>
+          <th class="period">創業当初<br><span style="font-weight:400;font-size:10px;">（利用者約10名）</span></th>
+          <th class="period">軌道に乗った後<br><span style="font-weight:400;font-size:10px;">（利用者約30名）</span></th>
+          <th style="width:28%;">算出根拠</th>
+        </tr>
+        <tr>
+          <td colspan="2"><strong>売上高</strong></td>
+          <td class="num"><strong>893,000</strong></td>
+          <td class="num"><strong>2,678,000</strong></td>
+          <td style="font-size:10.5px;">
+            利用者数×89,255円/月<br>
+            （医療保険報酬+24h対応体制加算6,400円）
+          </td>
+        </tr>
+        <tr style="background:#f9f9f9;">
+          <td colspan="2">売上原価（仕入高）</td>
+          <td class="num">0</td>
+          <td class="num">0</td>
+          <td style="font-size:10.5px;">サービス業のため原価なし</td>
+        </tr>
+        <tr>
+          <td rowspan="5" style="width:12px;text-align:center;writing-mode:vertical-rl;letter-spacing:2px;background:#f5f5f5;font-weight:600;">経費</td>
+          <td>人件費</td>
+          <td class="num">1,090,000</td>
+          <td class="num">1,350,000</td>
+          <td style="font-size:10.5px;">
+            常勤2名+非常勤1名+パート2名<br>
+            軌道後はパート稼働増
+          </td>
+        </tr>
+        <tr>
+          <td>家賃</td>
+          <td class="num">190,000</td>
+          <td class="num">190,000</td>
+          <td style="font-size:10.5px;">本八幡 事務所</td>
+        </tr>
+        <tr>
+          <td>支払利息</td>
+          <td class="num">0</td>
+          <td class="num">13,000</td>
+          <td style="font-size:10.5px;">
+            公庫1,000万×2.0%・7年<br>
+            据置1年（当初は利息発生なし）
+          </td>
+        </tr>
+        <tr>
+          <td>その他</td>
+          <td class="num">120,000</td>
+          <td class="num">170,000</td>
+          <td style="font-size:10.5px;">
+            電子カルテ27,500+通信光熱30,000<br>
+            +社労士18,000+車両維持+消耗品
+          </td>
+        </tr>
+        <tr style="background:#f0f0f0;">
+          <td><strong>経費 合計</strong></td>
+          <td class="num"><strong>1,400,000</strong></td>
+          <td class="num"><strong>1,723,000</strong></td>
+          <td></td>
+        </tr>
+        <tr class="total-row">
+          <td colspan="2"><strong>利益</strong></td>
+          <td class="num" style="color:#c0392b;"><strong>▲507,000</strong></td>
+          <td class="num" style="color:#1a7a42;"><strong>955,000</strong></td>
+          <td style="font-size:10.5px;font-weight:400;">
+            月次黒字化: 5ヶ月目（2027年4月）<br>
+            累計黒字化: 9ヶ月目（2027年8月）
+          </td>
+        </tr>
+      </table>
+
+      <div style="padding:10px 12px; font-size:11px; color:#333; line-height:1.6;">
+        <strong>【補足】</strong><br>
+        ・売上単価 89,255円/月 = 訪問看護基本療養費（週3回×4週×約5,550円）+ 24時間対応体制加算 6,400円 + 管理療養費<br>
+        ・24時間対応体制加算は開業初月より届出。利用者全員に算定可能<br>
+        ・訪問看護の報酬は医療保険制度に基づく公定価格のため、単価の変動リスクは極めて小さい<br>
+        ・販売先（国保連・支払基金）の回収は翌々月。開業後2ヶ月間は売上入金がないため、運転資金で手当て<br>
+        ・<strong>年間返済額 約156万円に対し、軌道後の年間利益は約1,146万円（DSCR 7.3倍）</strong>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top:16px; font-size:11px; color:#555; line-height:1.6; border-top:1px solid #ccc; padding-top:10px;">
+    <strong>添付資料:</strong> 事業計画書（別紙） — 市場環境分析・月次収支計画・3年間収支計画・キャッシュフロー計画を含む
+  </div>
+
+</div>
+
+<div class="print-bar no-print" style="margin-top:16px;margin-bottom:24px;">
+  <button class="print-btn" onclick="window.print()">印刷 / PDF保存</button>
+  <p style="margin-top:6px;font-size:11px;color:#888;">
+    ※ A4・2ページ構成 ／ 別紙「事業計画書」と合わせて提出
+  </p>
+</div>
+
+</body>
+</html>

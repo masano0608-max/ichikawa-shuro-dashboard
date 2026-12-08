@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ハンドブックの編集方法 — いっぽ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600;700&family=Noto+Serif+JP:wght@700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    background:#faf9f7;color:#2d3748;
+    font-family:'Noto Sans JP','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif;
+    font-size:15px;line-height:1.75;
+  }
+
+  /* ヘッダー — ハンドブック本体と同じスタイル */
+  .header{
+    background:linear-gradient(135deg, rgba(255,255,255,.97), rgba(250,245,235,.95));
+    border-bottom:1px solid rgba(201,169,110,.12);
+    padding:16px 24px;
+    box-shadow:0 1px 8px rgba(0,0,0,.03);
+    text-align:center;
+  }
+  .header h1{
+    font-family:'Noto Serif JP',serif;font-size:17px;font-weight:700;
+    color:#2d7a56;letter-spacing:.05em;margin-bottom:2px;
+  }
+  .header .sub{font-size:10px;color:#c9a96e;letter-spacing:.18em;font-weight:600}
+  .header .doc-title{
+    font-size:14px;color:#718096;margin-top:8px;
+  }
+
+  .wrap{max-width:580px;margin:0 auto;padding:20px 20px 32px}
+
+  /* ステップカード — ハンドブックのカードと同じ */
+  .card{
+    background:#fff;border:1px solid #e8e5df;border-radius:14px;
+    padding:20px 22px;margin:16px 0;
+    box-shadow:0 1px 3px rgba(0,0,0,.04), 0 4px 20px rgba(0,0,0,.04);
+  }
+  .step-label{
+    display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;
+    padding:3px 12px;border-radius:99px;margin-bottom:10px;
+  }
+  .step-label.green{background:#e8f8ef;color:#2d7a56}
+  .step-label.gold{background:#faf5eb;color:#96773b}
+  .step-label.pink{background:#fdf0f4;color:#a85474}
+
+  .card h2{
+    font-size:17px;font-weight:700;color:#2d3748;margin:0 0 8px;line-height:1.5;
+  }
+  .card p{font-size:14px;color:#4a5568;margin:0 0 6px}
+  .card p:last-child{margin:0}
+
+  .btn-ex{
+    display:inline-block;padding:4px 14px;border-radius:10px;
+    font-size:12px;font-weight:600;
+  }
+  .btn-green{background:linear-gradient(135deg,#3a9d6e,#5ec492);color:#fff;box-shadow:0 2px 8px rgba(58,157,110,.18)}
+  .btn-outline{background:#fff;color:#2d3748;border:1px solid #e8e5df}
+
+  .can-do{
+    background:#e8f8ef;border-radius:10px;padding:12px 16px;margin-top:12px;
+    font-size:13.5px;color:#2d7a56;line-height:1.8;
+  }
+
+  /* 補足カード */
+  .info{
+    border-radius:12px;padding:14px 18px;margin:12px 0;font-size:13.5px;line-height:1.75;
+  }
+  .info.safe{background:#e8f8ef;border-left:3px solid #3a9d6e;color:#2d7a56}
+  .info.warn{background:#fdf0f4;border-left:3px solid #d4829e;color:#a85474}
+  .info.note{background:#faf5eb;border-left:3px solid #c9a96e;color:#96773b}
+
+  .info b{display:block;margin-bottom:4px}
+
+  .footer{text-align:center;color:#c9a96e;font-size:11px;margin-top:24px;letter-spacing:.06em}
+
+  @media print{
+    @page{margin:12mm 10mm}
+    body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .header{padding:12px 20px}
+    .wrap{padding:10px 0 0}
+    .card{padding:14px 16px;margin:10px 0}
+    .card h2{font-size:15px}
+    .card p,.can-do,.info{font-size:12.5px}
+    .info{padding:10px 14px;margin:8px 0}
+    .footer{margin-top:12px}
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>いっぽ ハンドブック</h1>
+  <div class="sub">HANDBOOK</div>
+  <div class="doc-title">ハンドブックの編集方法</div>
+</div>
+
+<div class="wrap">
+
+<!-- STEP 1 -->
+<div class="card">
+  <span class="step-label green">STEP 1</span>
+  <h2>書類を開く</h2>
+  <p><b>handbook.ippo-kango.jp</b> にログインして、<br>編集したい書類をクリックして開きます。</p>
+</div>
+
+<!-- STEP 2 -->
+<div class="card">
+  <span class="step-label gold">STEP 2</span>
+  <h2>「✎ 編集」ボタンを押す</h2>
+  <p>書類の画面の右上にある <span class="btn-ex btn-outline">✎ 編集</span> ボタンを押します。</p>
+  <p>編集画面が開いたら、変えたいところを直接書き換えてください。</p>
+  <div class="can-do">
+    <b>全部編集できます</b><br>
+    書類名・説明文・ステータス・タグ<br>
+    手順（追加・削除・並べ替え・書き換え）<br>
+    持ち物・項目リスト（追加・削除・並べ替え）<br>
+    本文・セクション（見出し＋本文の組み合わせ）<br>
+    備考欄
+  </div>
+</div>
+
+<!-- STEP 3 -->
+<div class="card">
+  <span class="step-label pink">STEP 3</span>
+  <h2>「保存」を押して完了</h2>
+  <p>編集が終わったら <span class="btn-ex btn-green">保存</span> ボタンを押せば完了。</p>
+  <p>保存した内容はすぐに全員の画面に反映されます。</p>
+</div>
+
+<!-- 補足 -->
+<div class="info safe">
+  <b>間違えて保存しても大丈夫</b>
+  もう一度「✎ 編集」を開いて「デフォルトに戻す」を押せば元通りになります。
+</div>
+
+<div class="info note">
+  <b>編集できる人</b>
+  広辺・劉・滝田 の3名のみ。ほかのスタッフは閲覧のみです。
+</div>
+
+<div class="info warn">
+  <b>困ったときは</b>
+  わからないことがあれば広辺に聞いてください。
+</div>
+
+<p class="footer">合同会社あゆみ — 訪問看護ステーション いっぽ — 2026年12月</p>
+
+</div>
+</body>
+</html>

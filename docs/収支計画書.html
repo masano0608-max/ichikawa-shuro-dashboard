@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>収支計画書 — 合同会社あゆみ（訪問看護ステーション いっぽ）</title>
+<style>
+  @page { size: A4 landscape; margin: 12mm 10mm; }
+  @media print {
+    body { font-size: 9pt; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .no-print { display: none !important; }
+    .sheet { box-shadow: none; margin: 0; padding: 16px; }
+    .tab-bar { display: none; }
+    .tab-content { display: block !important; }
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+    background: #e8e8e8; color: #1a1a1a; line-height: 1.6;
+    font-size: 13px;
+  }
+  .sheet {
+    max-width: 1200px; margin: 20px auto; background: #fff;
+    padding: 32px 36px; box-shadow: 0 1px 8px rgba(0,0,0,.12);
+  }
+  h1 {
+    text-align: center; font-size: 20px; letter-spacing: 6px;
+    border-bottom: 2px solid #333; padding-bottom: 10px; margin-bottom: 8px;
+  }
+  .subtitle { text-align: center; font-size: 12px; color: #666; margin-bottom: 24px; }
+  .tab-bar {
+    display: flex; gap: 4px; margin-bottom: 20px; flex-wrap: wrap;
+  }
+  .tab-btn {
+    padding: 8px 18px; border: 1px solid #ccc; background: #f5f5f5;
+    border-radius: 6px 6px 0 0; cursor: pointer; font-size: 13px;
+    font-family: inherit; transition: all .2s;
+  }
+  .tab-btn:hover { background: #e0e0e0; }
+  .tab-btn.active { background: #1a3a5c; color: #fff; border-color: #1a3a5c; }
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+  h2 {
+    font-size: 15px; margin: 24px 0 12px;
+    border-left: 4px solid #1a3a5c; padding-left: 10px;
+  }
+  h2:first-child { margin-top: 0; }
+  table {
+    width: 100%; border-collapse: collapse; font-size: 12px;
+    margin: 8px 0 20px;
+  }
+  th, td {
+    border: 1px solid #bbb; padding: 5px 8px; text-align: right;
+    vertical-align: middle; white-space: nowrap;
+  }
+  th { background: #f0f4f8; font-weight: 600; text-align: center; }
+  td:first-child, th:first-child { text-align: left; }
+  .cat-header { background: #e8eef5 !important; font-weight: 700; }
+  .sub-row td:first-child { padding-left: 20px; }
+  .total-row { background: #fff8e1; font-weight: 700; }
+  .total-row td { border-top: 2px solid #333; }
+  .profit-row { background: #e8f5e9; font-weight: 700; }
+  .profit-row td { border-top: 2px solid #333; }
+  .loss { color: #c62828; }
+  .gain { color: #1b5e20; }
+  .rev-row { background: #f3f8ff; }
+  .note {
+    font-size: 11px; color: #666; margin-top: 4px; line-height: 1.5;
+  }
+  .summary-box {
+    display: flex; gap: 20px; flex-wrap: wrap; margin: 16px 0;
+  }
+  .summary-card {
+    flex: 1; min-width: 200px; border: 1px solid #ccc; border-radius: 8px;
+    padding: 16px; text-align: center;
+  }
+  .summary-card .label { font-size: 12px; color: #666; }
+  .summary-card .value { font-size: 24px; font-weight: 700; margin-top: 4px; }
+  .print-bar {
+    max-width: 1200px; margin: 0 auto 24px; text-align: center;
+  }
+  .print-btn {
+    display: inline-block; background: #1a3a5c; color: #fff; border: none;
+    padding: 10px 32px; border-radius: 6px; font-size: 14px; cursor: pointer;
+    font-family: sans-serif;
+  }
+  .print-btn:hover { background: #264d73; }
+</style>
+</head>
+<body>
+
+<div class="sheet">
+
+  <h1>収 支 計 画 書</h1>
+  <p class="subtitle">合同会社あゆみ ／ 訪問看護ステーション いっぽ ／ 開業日: 2026年12月1日</p>
+
+  <div class="tab-bar">
+    <button class="tab-btn active" onclick="showTab('prep')">準備期間（8〜11月）</button>
+    <button class="tab-btn" onclick="showTab('y1')">1年目 月別（12〜11月）</button>
+    <button class="tab-btn" onclick="showTab('y2')">2年目 月別</button>
+    <button class="tab-btn" onclick="showTab('y3')">3年目 月別</button>
+    <button class="tab-btn" onclick="showTab('annual')">年間サマリー（3年）</button>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- 準備期間 -->
+  <!-- ============================================ -->
+  <div id="tab-prep" class="tab-content active">
+    <h2>準備期間（2026年8月〜11月）</h2>
+    <table>
+      <tr>
+        <th style="width:220px;">項目</th>
+        <th>8月</th>
+        <th>9月</th>
+        <th>10月</th>
+        <th>11月</th>
+        <th>準備期間 合計</th>
+      </tr>
+      <!-- 収入 -->
+      <tr class="cat-header"><td colspan="6">【収入】</td></tr>
+      <tr class="rev-row"><td>売上（訪問看護）</td><td>—</td><td>—</td><td>—</td><td>—</td><td>0</td></tr>
+      <tr class="total-row"><td>収入 合計</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+
+      <!-- 初期設備投資 -->
+      <tr class="cat-header"><td colspan="6">【初期設備投資】</td></tr>
+      <tr class="sub-row"><td>法人設立関連費</td><td>100,000</td><td>—</td><td>—</td><td>—</td><td>100,000</td></tr>
+      <tr class="sub-row"><td>物件取得費（敷金・礼金・仲介）</td><td>—</td><td>800,000</td><td>—</td><td>—</td><td>800,000</td></tr>
+      <tr class="sub-row"><td>内装・設備工事</td><td>—</td><td>300,000</td><td>—</td><td>—</td><td>300,000</td></tr>
+      <tr class="sub-row"><td>駐車場・駐輪場（初期）</td><td>—</td><td>60,000</td><td>—</td><td>—</td><td>60,000</td></tr>
+      <tr class="sub-row"><td>中古車両（1台）</td><td>—</td><td>500,000</td><td>—</td><td>—</td><td>500,000</td></tr>
+      <tr class="sub-row"><td>電動自転車（4台）</td><td>—</td><td>600,000</td><td>—</td><td>—</td><td>600,000</td></tr>
+      <tr class="sub-row"><td>PC・タブレット（3台）</td><td>—</td><td>300,000</td><td>—</td><td>—</td><td>300,000</td></tr>
+      <tr class="sub-row"><td>プリンター・複合機</td><td>—</td><td>50,000</td><td>—</td><td>—</td><td>50,000</td></tr>
+      <tr class="sub-row"><td>携帯電話（3台）・通信</td><td>—</td><td>100,000</td><td>—</td><td>—</td><td>100,000</td></tr>
+      <tr class="sub-row"><td>ユニフォーム・ポロシャツ</td><td>—</td><td>50,000</td><td>—</td><td>—</td><td>50,000</td></tr>
+      <tr class="sub-row"><td>看護バッグ（3セット）</td><td>—</td><td>30,000</td><td>—</td><td>—</td><td>30,000</td></tr>
+      <tr class="sub-row"><td>事務家具</td><td>—</td><td>80,000</td><td>—</td><td>—</td><td>80,000</td></tr>
+      <tr class="sub-row"><td>医療機器</td><td>—</td><td>100,000</td><td>—</td><td>—</td><td>100,000</td></tr>
+      <tr class="sub-row"><td>医療消耗品（初期在庫）</td><td>—</td><td>50,000</td><td>—</td><td>—</td><td>50,000</td></tr>
+      <tr class="sub-row"><td>求人広告費</td><td>—</td><td>100,000</td><td>—</td><td>—</td><td>100,000</td></tr>
+      <tr class="sub-row"><td>電子カルテ導入</td><td>—</td><td>—</td><td>150,000</td><td>—</td><td>150,000</td></tr>
+      <tr class="sub-row"><td>レセプトPC・専用回線</td><td>—</td><td>—</td><td>550,000</td><td>—</td><td>550,000</td></tr>
+      <tr class="sub-row"><td>名刺・パンフレット</td><td>—</td><td>—</td><td>50,000</td><td>—</td><td>50,000</td></tr>
+      <tr class="sub-row"><td>看板・サイン</td><td>—</td><td>—</td><td>50,000</td><td>—</td><td>50,000</td></tr>
+      <tr class="sub-row"><td>損害賠償保険（年額）</td><td>—</td><td>—</td><td>100,000</td><td>—</td><td>100,000</td></tr>
+      <tr class="sub-row"><td>各種届出・登録費</td><td>—</td><td>—</td><td>20,000</td><td>—</td><td>20,000</td></tr>
+      <tr class="sub-row"><td>予備費</td><td>—</td><td>—</td><td>200,000</td><td>—</td><td>200,000</td></tr>
+      <tr class="total-row"><td>設備投資 小計</td><td>100,000</td><td>3,120,000</td><td>1,120,000</td><td>0</td><td>4,340,000</td></tr>
+
+      <!-- 運営経費 -->
+      <tr class="cat-header"><td colspan="6">【運営経費（月次）】</td></tr>
+      <tr class="sub-row"><td>家賃</td><td>—</td><td>190,000</td><td>190,000</td><td>190,000</td><td>570,000</td></tr>
+      <tr class="sub-row"><td>運営費（光熱・通信・消耗品等）</td><td>—</td><td>60,000</td><td>60,000</td><td>108,000</td><td>228,000</td></tr>
+      <tr class="sub-row"><td>社労士（かめい事務所）</td><td>—</td><td>18,000</td><td>18,000</td><td>18,000</td><td>54,000</td></tr>
+      <tr class="sub-row"><td>ビジケア開業サポート</td><td>132,000</td><td>99,000</td><td>99,000</td><td>—</td><td>330,000</td></tr>
+      <tr class="total-row"><td>運営経費 小計</td><td>132,000</td><td>367,000</td><td>367,000</td><td>316,000</td><td>1,182,000</td></tr>
+
+      <!-- 人件費 -->
+      <tr class="cat-header"><td colspan="6">【人件費】</td></tr>
+      <tr class="sub-row"><td>金井さん（立ち上げサポート）</td><td>60,000</td><td>—</td><td>—</td><td>—</td><td>60,000</td></tr>
+      <tr class="sub-row"><td>嶋田さん（業務委託）</td><td>—</td><td>※</td><td>※</td><td>※</td><td>※</td></tr>
+      <tr class="sub-row"><td>滝田さん（作業）</td><td>21,600</td><td>21,600</td><td>21,600</td><td>60,000</td><td>124,800</td></tr>
+      <tr class="sub-row"><td>三宅さん（営業委託）</td><td>—</td><td>—</td><td>—</td><td>50,000</td><td>50,000</td></tr>
+      <tr class="total-row"><td>人件費 小計</td><td>81,600</td><td>21,600</td><td>21,600</td><td>110,000</td><td>234,800</td></tr>
+
+      <!-- 合計 -->
+      <tr class="profit-row">
+        <td>支出 合計</td>
+        <td>313,600</td>
+        <td>3,508,600</td>
+        <td>1,508,600</td>
+        <td>426,000</td>
+        <td>5,756,800</td>
+      </tr>
+      <tr class="profit-row">
+        <td>収支（収入 − 支出）</td>
+        <td class="loss">▲313,600</td>
+        <td class="loss">▲3,508,600</td>
+        <td class="loss">▲1,508,600</td>
+        <td class="loss">▲426,000</td>
+        <td class="loss">▲5,756,800</td>
+      </tr>
+    </table>
+    <p class="note">※ 嶋田さんの稼働時間は未確定のため空欄。時給1,500円（税込）×実稼働時間で計算。</p>
+    <p class="note">※ 家賃は9月〜（契約開始）。ビジケアは8月初期費+9〜10月月額。</p>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- 1年目 月別 -->
+  <!-- ============================================ -->
+  <div id="tab-y1" class="tab-content">
+    <h2>1年目（2026年12月〜2027年11月）月別収支</h2>
+
+    <div class="summary-box">
+      <div class="summary-card">
+        <div class="label">月次黒字化</div>
+        <div class="value gain">2027年4月</div>
+      </div>
+      <div class="summary-card">
+        <div class="label">累計黒字化</div>
+        <div class="value gain">2027年8月</div>
+      </div>
+      <div class="summary-card">
+        <div class="label">1年目 売上合計</div>
+        <div class="value">20,975K</div>
+      </div>
+      <div class="summary-card">
+        <div class="label">1年目 営業利益</div>
+        <div class="value gain">2,775K</div>
+      </div>
+    </div>
+
+    <table>
+      <tr>
+        <th style="width:180px;">項目</th>
+        <th>12月</th><th>1月</th><th>2月</th><th>3月</th><th>4月</th><th>5月</th>
+        <th>6月</th><th>7月</th><th>8月</th><th>9月</th><th>10月</th><th>11月</th>
+        <th>年計</th>
+      </tr>
+      <!-- 利用者数 -->
+      <tr class="cat-header">
+        <td>利用者数（人）</td>
+        <td>5</td><td>8</td><td>10</td><td>13</td><td>16</td><td>20</td>
+        <td>23</td><td>25</td><td>27</td><td>28</td><td>30</td><td>30</td>
+        <td>—</td>
+      </tr>
+      <!-- 収入 -->
+      <tr class="cat-header"><td colspan="14">【収入】</td></tr>
+      <tr class="rev-row">
+        <td>訪問看護 売上</td>
+        <td>414,275</td><td>662,840</td><td>828,550</td><td>1,077,115</td><td>1,325,680</td><td>1,657,100</td>
+        <td>1,905,665</td><td>2,071,375</td><td>2,237,085</td><td>2,319,940</td><td>2,485,650</td><td>2,485,650</td>
+        <td>19,470,925</td>
+      </tr>
+      <tr class="rev-row sub-row">
+        <td>24h対応体制加算</td>
+        <td>32,000</td><td>51,200</td><td>64,000</td><td>83,200</td><td>102,400</td><td>128,000</td>
+        <td>147,200</td><td>160,000</td><td>172,800</td><td>179,200</td><td>192,000</td><td>192,000</td>
+        <td>1,504,000</td>
+      </tr>
+      <tr class="total-row">
+        <td>収入 合計</td>
+        <td>446,275</td><td>714,040</td><td>892,550</td><td>1,160,315</td><td>1,428,080</td><td>1,785,100</td>
+        <td>2,052,865</td><td>2,231,375</td><td>2,409,885</td><td>2,499,140</td><td>2,677,650</td><td>2,677,650</td>
+        <td>20,974,925</td>
+      </tr>
+      <!-- 経費 -->
+      <tr class="cat-header"><td colspan="14">【人件費】</td></tr>
+      <tr class="sub-row">
+        <td>管理者（リュウナ）</td>
+        <td>517,500</td><td>517,500</td><td>517,500</td><td>517,500</td><td>517,500</td><td>517,500</td>
+        <td>517,500</td><td>517,500</td><td>517,500</td><td>517,500</td><td>517,500</td><td>517,500</td>
+        <td>6,210,000</td>
+      </tr>
+      <tr class="sub-row">
+        <td>正社員1名</td>
+        <td>402,500</td><td>402,500</td><td>402,500</td><td>402,500</td><td>402,500</td><td>402,500</td>
+        <td>402,500</td><td>402,500</td><td>402,500</td><td>402,500</td><td>402,500</td><td>402,500</td>
+        <td>4,830,000</td>
+      </tr>
+      <tr class="sub-row">
+        <td>滝田さん（作業+訪問）</td>
+        <td>96,000</td><td>96,000</td><td>96,000</td><td>96,000</td><td>96,000</td><td>96,000</td>
+        <td>96,000</td><td>96,000</td><td>96,000</td><td>96,000</td><td>96,000</td><td>96,000</td>
+        <td>1,152,000</td>
+      </tr>
+      <tr class="sub-row">
+        <td>パート（2名・変動）</td>
+        <td>0</td><td>0</td><td>0</td><td>36,000</td><td>54,000</td><td>72,000</td>
+        <td>90,000</td><td>90,000</td><td>90,000</td><td>90,000</td><td>108,000</td><td>108,000</td>
+        <td>738,000</td>
+      </tr>
+      <tr class="sub-row">
+        <td>三宅さん（営業委託）</td>
+        <td>50,000</td><td>50,000</td><td>50,000</td><td>50,000</td><td>50,000</td><td>—</td>
+        <td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td>
+        <td>250,000</td>
+      </tr>
+      <tr class="sub-row">
+        <td>嶋田さん（業務委託）</td>
+        <td>※</td><td>※</td><td>※</td><td>※</td><td>※</td><td>※</td>
+        <td>※</td><td>※</td><td>※</td><td>※</td><td>※</td><td>※</td>
+        <td>※</td>
+      </tr>
+      <tr class="total-row">
+        <td>人件費 小計</td>
+        <td>1,066,000</td><td>1,066,000</td><td>1,066,000</td><td>1,102,000</td><td>1,120,000</td><td>1,088,000</td>
+        <td>1,106,000</td><td>1,106,000</td><td>1,106,000</td><td>1,106,000</td><td>1,124,000</td><td>1,124,000</td>
+        <td>13,180,000</td>
+      </tr>
+
+      <tr class="cat-header"><td colspan="14">【固定費】</td></tr>
+      <tr class="sub-row">
+        <td>家賃</td>
+        <td>190,000</td><td>190,000</td><td>190,000</td><td>190,000</td><td>190,000</td><td>190,000</td>
+        <td>190,000</td><td>190,000</td><td>190,000</td><td>190,000</td><td>190,000</td><td>190,000</td>
+        <td>2,280,000</td>
+      </tr>
+      <tr class="sub-row">
+        <td>車両費（ガソリン・駐車場）</td>
+        <td>25,000</td><td>25,000</td><td>25,000</td><td>25,000</td><td>25,000</td><td>25,000</td>
+        <td>25,000</td><td>25,000</td><td>25,000</td><td>25,000</td><td>25,000</td><td>25,000</td>
+        <td>300,000</td>
+      </tr>
+      <tr class="sub-row">
+        <td>通信費（携帯3台+Wi-Fi）</td>
+        <td>15,000</td><td>15,000</td><td>15,000</td><td>15,000</td><td>15,000</td><td>15,000</td>
+        <td>15,000</td><td>15,000</td><td>15,000</td><td>15,000</td><td>15,000</td><td>15,000</td>
+        <td>180,000</td>
+      </tr>
+      <tr class="sub-row">
+        <td>カイポケ（電子カルテ）</td>
+        <td>27,500</td><td>27,500</td><td>27,500</td><td>27,500</td><td>27,500</td><td>27,500</td>
+        <td>27,500</td><td>27,500</td><td>27,500</td><td>27,500</td><td>27,500</td><td>27,500</td>
+        <td>330,000</td>
+      </tr>
+      <tr class="sub-row">
+        <td>医療消耗品</td>
+        <td>8,000</td><td>8,000</td><td>8,000</td><td>8,000</td><td>8,000</td><td>8,000</td>
+        <td>8,000</td><td>8,000</td><td>8,000</td><td>8,000</td><td>8,000</td><td>8,000</td>
+        <td>96,000</td>
+      </tr>
+      <tr class="sub-row">
+        <td>損害賠償保険</td>
+        <td>5,000</td><td>5,000</td><td>5,000</td><td>5,000</td><td>5,000</td><td>5,000</td>
+        <td>5,000</td><td>5,000</td><td>5,000</td><td>5,000</td><td>5,000</td><td>5,000</td>
+        <td>60,000</td>
+      </tr>
+      <tr class="sub-row">
+        <td>光熱費</td>
+        <td>10,000</td><td>10,000</td><td>10,000</td><td>10,000</td><td>10,000</td><td>10,000</td>
+        <td>10,000</td><td>10,000</td><td>10,000</td><td>10,000</td><td>10,000</td><td>10,000</td>
+        <td>120,000</td>
+      </tr>
+      <tr class="sub-row">
+        <td>事務用品・雑費</td>
+        <td>10,000</td><td>10,000</td><td>10,000</td><td>10,000</td><td>10,000</td><td>10,000</td>
+        <td>10,000</td><td>10,000</td><td>10,000</td><td>10,000</td><td>10,000</td><td>10,000</td>
+        <td>120,000</td>
+      </tr>
+      <tr class="sub-row">
+        <td>社労士</td>
+        <td>18,000</td><td>18,000</td><td>18,000</td><td>18,000</td><td>18,000</td><td>18,000</td>
+        <td>18,000</td><td>18,000</td><td>18,000</td><td>18,000</td><td>18,000</td><td>18,000</td>
+        <td>216,000</td>
+      </tr>
+      <tr class="sub-row">
+        <td>Render（HP）</td>
+        <td>1,100</td><td>1,100</td><td>1,100</td><td>1,100</td><td>1,100</td><td>1,100</td>
+        <td>1,100</td><td>1,100</td><td>1,100</td><td>1,100</td><td>1,100</td><td>1,100</td>
+        <td>13,200</td>
+      </tr>
+      <tr class="total-row">
+        <td>固定費 小計</td>
+        <td>309,600</td><td>309,600</td><td>309,600</td><td>309,600</td><td>309,600</td><td>309,600</td>
+        <td>309,600</td><td>309,600</td><td>309,600</td><td>309,600</td><td>309,600</td><td>309,600</td>
+        <td>3,715,200</td>
+      </tr>
+
+      <!-- 支出合計 -->
+      <tr class="total-row">
+        <td>支出 合計</td>
+        <td>1,375,600</td><td>1,375,600</td><td>1,375,600</td><td>1,411,600</td><td>1,429,600</td><td>1,397,600</td>
+        <td>1,415,600</td><td>1,415,600</td><td>1,415,600</td><td>1,415,600</td><td>1,433,600</td><td>1,433,600</td>
+        <td>16,895,200</td>
+      </tr>
+      <!-- 月次損益 -->
+      <tr class="profit-row">
+        <td>月次 損益</td>
+        <td class="loss">▲929,325</td><td class="loss">▲661,560</td><td class="loss">▲483,050</td>
+        <td class="loss">▲251,285</td>
+        <td class="loss">▲1,520</td>
+        <td class="gain">+387,500</td>
+        <td class="gain">+637,265</td><td class="gain">+815,775</td><td class="gain">+994,285</td>
+        <td class="gain">+1,083,540</td><td class="gain">+1,244,050</td><td class="gain">+1,244,050</td>
+        <td class="gain">+4,079,725</td>
+      </tr>
+      <!-- 累計損益 -->
+      <tr class="profit-row">
+        <td>累計 損益</td>
+        <td class="loss">▲929,325</td><td class="loss">▲1,590,885</td><td class="loss">▲2,073,935</td>
+        <td class="loss">▲2,325,220</td><td class="loss">▲2,326,740</td><td class="loss">▲1,939,240</td>
+        <td class="loss">▲1,301,975</td><td class="loss">▲486,200</td>
+        <td class="gain">+508,085</td><td class="gain">+1,591,625</td><td class="gain">+2,835,675</td><td class="gain">+4,079,725</td>
+        <td>—</td>
+      </tr>
+    </table>
+    <p class="note">※ 売上は1利用者あたり月82,855円（Y1）で計算。24h対応体制加算6,400円/人/月を含む。</p>
+    <p class="note">※ パートは利用者増加に応じて段階的に稼働（1件1,800円×30分）。</p>
+    <p class="note">※ 嶋田さんの稼働時間は未確定のため別枠。確定次第追加。</p>
+    <p class="note">※ 三宅さん営業委託は6ヶ月契約（11月〜4月）。レンタカー代20,000円/月込み。</p>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- 2年目 月別 -->
+  <!-- ============================================ -->
+  <div id="tab-y2" class="tab-content">
+    <h2>2年目（2027年12月〜2028年11月）月別収支</h2>
+    <table>
+      <tr>
+        <th style="width:180px;">項目</th>
+        <th>12月</th><th>1月</th><th>2月</th><th>3月</th><th>4月</th><th>5月</th>
+        <th>6月</th><th>7月</th><th>8月</th><th>9月</th><th>10月</th><th>11月</th>
+        <th>年計</th>
+      </tr>
+      <tr class="cat-header">
+        <td>利用者数（人）</td>
+        <td>32</td><td>33</td><td>35</td><td>36</td><td>37</td><td>38</td>
+        <td>39</td><td>40</td><td>41</td><td>42</td><td>43</td><td>44</td>
+        <td>—</td>
+      </tr>
+      <tr class="cat-header"><td colspan="14">【収入】</td></tr>
+      <tr class="rev-row">
+        <td>訪問看護 売上</td>
+        <td>2,856,160</td><td>2,945,415</td><td>3,123,925</td><td>3,213,180</td><td>3,302,435</td><td>3,391,690</td>
+        <td>3,480,945</td><td>3,570,200</td><td>3,659,455</td><td>3,748,710</td><td>3,837,965</td><td>3,927,220</td>
+        <td>40,057,300</td>
+      </tr>
+      <tr class="total-row">
+        <td>収入 合計</td>
+        <td>2,856,160</td><td>2,945,415</td><td>3,123,925</td><td>3,213,180</td><td>3,302,435</td><td>3,391,690</td>
+        <td>3,480,945</td><td>3,570,200</td><td>3,659,455</td><td>3,748,710</td><td>3,837,965</td><td>3,927,220</td>
+        <td>40,057,300</td>
+      </tr>
+      <tr class="cat-header"><td colspan="14">【人件費】</td></tr>
+      <tr class="sub-row">
+        <td>管理者（リュウナ）</td>
+        <td>517,500</td><td>517,500</td><td>517,500</td><td>517,500</td><td>517,500</td><td>517,500</td>
+        <td>517,500</td><td>517,500</td><td>517,500</td><td>517,500</td><td>517,500</td><td>517,500</td>
+        <td>6,210,000</td>
+      </tr>
+      <tr class="sub-row">
+        <td>正社員1名</td>
+        <td>402,500</td><td>402,500</td><td>402,500</td><td>402,500</td><td>402,500</td><td>402,500</td>
+        <td>402,500</td><td>402,500</td><td>402,500</td><td>402,500</td><td>402,500</td><td>402,500</td>
+        <td>4,830,000</td>
+      </tr>
+      <tr class="sub-row">
+        <td>滝田さん</td>
+        <td>96,000</td><td>96,000</td><td>96,000</td><td>96,000</td><td>96,000</td><td>96,000</td>
+        <td>96,000</td><td>96,000</td><td>96,000</td><td>96,000</td><td>96,000</td><td>96,000</td>
+        <td>1,152,000</td>
+      </tr>
+      <tr class="sub-row">
+        <td>パート（2名・変動）</td>
+        <td>126,000</td><td>126,000</td><td>144,000</td><td>144,000</td><td>162,000</td><td>162,000</td>
+        <td>162,000</td><td>180,000</td><td>180,000</td><td>180,000</td><td>198,000</td><td>198,000</td>
+        <td>1,962,000</td>
+      </tr>
+      <tr class="total-row">
+        <td>人件費 小計</td>
+        <td>1,142,000</td><td>1,142,000</td><td>1,160,000</td><td>1,160,000</td><td>1,178,000</td><td>1,178,000</td>
+        <td>1,178,000</td><td>1,196,000</td><td>1,196,000</td><td>1,196,000</td><td>1,214,000</td><td>1,214,000</td>
+        <td>14,154,000</td>
+      </tr>
+      <tr class="cat-header"><td colspan="14">【固定費】</td></tr>
+      <tr class="sub-row">
+        <td>家賃</td>
+        <td>190,000</td><td>190,000</td><td>190,000</td><td>190,000</td><td>190,000</td><td>190,000</td>
+        <td>190,000</td><td>190,000</td><td>190,000</td><td>190,000</td><td>190,000</td><td>190,000</td>
+        <td>2,280,000</td>
+      </tr>
+      <tr class="sub-row">
+        <td>運営費（通信・車両・消耗品等）</td>
+        <td>108,000</td><td>108,000</td><td>108,000</td><td>108,000</td><td>108,000</td><td>108,000</td>
+        <td>108,000</td><td>108,000</td><td>108,000</td><td>108,000</td><td>108,000</td><td>108,000</td>
+        <td>1,296,000</td>
+      </tr>
+      <tr class="sub-row">
+        <td>カイポケ</td>
+        <td>27,500</td><td>27,500</td><td>27,500</td><td>27,500</td><td>27,500</td><td>27,500</td>
+        <td>27,500</td><td>27,500</td><td>27,500</td><td>27,500</td><td>27,500</td><td>27,500</td>
+        <td>330,000</td>
+      </tr>
+      <tr class="sub-row">
+        <td>社労士・その他</td>
+        <td>19,100</td><td>19,100</td><td>19,100</td><td>19,100</td><td>19,100</td><td>19,100</td>
+        <td>19,100</td><td>19,100</td><td>19,100</td><td>19,100</td><td>19,100</td><td>19,100</td>
+        <td>229,200</td>
+      </tr>
+      <tr class="sub-row">
+        <td>融資返済（公庫7年@2%）</td>
+        <td>130,000</td><td>130,000</td><td>130,000</td><td>130,000</td><td>130,000</td><td>130,000</td>
+        <td>130,000</td><td>130,000</td><td>130,000</td><td>130,000</td><td>130,000</td><td>130,000</td>
+        <td>1,560,000</td>
+      </tr>
+      <tr class="total-row">
+        <td>固定費 小計</td>
+        <td>474,600</td><td>474,600</td><td>474,600</td><td>474,600</td><td>474,600</td><td>474,600</td>
+        <td>474,600</td><td>474,600</td><td>474,600</td><td>474,600</td><td>474,600</td><td>474,600</td>
+        <td>5,695,200</td>
+      </tr>
+      <tr class="total-row">
+        <td>支出 合計</td>
+        <td>1,616,600</td><td>1,616,600</td><td>1,634,600</td><td>1,634,600</td><td>1,652,600</td><td>1,652,600</td>
+        <td>1,652,600</td><td>1,670,600</td><td>1,670,600</td><td>1,670,600</td><td>1,688,600</td><td>1,688,600</td>
+        <td>19,849,200</td>
+      </tr>
+      <tr class="profit-row">
+        <td>月次 損益</td>
+        <td class="gain">+1,239,560</td><td class="gain">+1,328,815</td><td class="gain">+1,489,325</td>
+        <td class="gain">+1,578,580</td><td class="gain">+1,649,835</td><td class="gain">+1,739,090</td>
+        <td class="gain">+1,828,345</td><td class="gain">+1,899,600</td><td class="gain">+1,988,855</td>
+        <td class="gain">+2,078,110</td><td class="gain">+2,149,365</td><td class="gain">+2,238,620</td>
+        <td class="gain">+21,208,100</td>
+      </tr>
+    </table>
+    <p class="note">※ 2年目売上は1利用者あたり月89,255円（24h加算込み）で計算。</p>
+    <p class="note">※ 融資返済は据置期間1年後の2年目から開始（月額約130,000円）。</p>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- 3年目 月別 -->
+  <!-- ============================================ -->
+  <div id="tab-y3" class="tab-content">
+    <h2>3年目（2028年12月〜2029年11月）月別収支</h2>
+    <table>
+      <tr>
+        <th style="width:180px;">項目</th>
+        <th>12月</th><th>1月</th><th>2月</th><th>3月</th><th>4月</th><th>5月</th>
+        <th>6月</th><th>7月</th><th>8月</th><th>9月</th><th>10月</th><th>11月</th>
+        <th>年計</th>
+      </tr>
+      <tr class="cat-header">
+        <td>利用者数（人）</td>
+        <td>45</td><td>45</td><td>46</td><td>46</td><td>47</td><td>47</td>
+        <td>48</td><td>48</td><td>49</td><td>49</td><td>50</td><td>50</td>
+        <td>—</td>
+      </tr>
+      <tr class="cat-header"><td colspan="14">【収入】</td></tr>
+      <tr class="rev-row">
+        <td>訪問看護 売上</td>
+        <td>4,016,475</td><td>4,016,475</td><td>4,105,730</td><td>4,105,730</td><td>4,194,985</td><td>4,194,985</td>
+        <td>4,284,240</td><td>4,284,240</td><td>4,373,495</td><td>4,373,495</td><td>4,462,750</td><td>4,462,750</td>
+        <td>50,875,350</td>
+      </tr>
+      <tr class="total-row">
+        <td>収入 合計</td>
+        <td>4,016,475</td><td>4,016,475</td><td>4,105,730</td><td>4,105,730</td><td>4,194,985</td><td>4,194,985</td>
+        <td>4,284,240</td><td>4,284,240</td><td>4,373,495</td><td>4,373,495</td><td>4,462,750</td><td>4,462,750</td>
+        <td>50,875,350</td>
+      </tr>
+      <tr class="cat-header"><td colspan="14">【人件費】</td></tr>
+      <tr class="sub-row">
+        <td>管理者</td>
+        <td>517,500</td><td>517,500</td><td>517,500</td><td>517,500</td><td>517,500</td><td>517,500</td>
+        <td>517,500</td><td>517,500</td><td>517,500</td><td>517,500</td><td>517,500</td><td>517,500</td>
+        <td>6,210,000</td>
+      </tr>
+      <tr class="sub-row">
+        <td>正社員（2名想定）</td>
+        <td>805,000</td><td>805,000</td><td>805,000</td><td>805,000</td><td>805,000</td><td>805,000</td>
+        <td>805,000</td><td>805,000</td><td>805,000</td><td>805,000</td><td>805,000</td><td>805,000</td>
+        <td>9,660,000</td>
+      </tr>
+      <tr class="sub-row">
+        <td>滝田さん</td>
+        <td>96,000</td><td>96,000</td><td>96,000</td><td>96,000</td><td>96,000</td><td>96,000</td>
+        <td>96,000</td><td>96,000</td><td>96,000</td><td>96,000</td><td>96,000</td><td>96,000</td>
+        <td>1,152,000</td>
+      </tr>
+      <tr class="sub-row">
+        <td>パート（変動）</td>
+        <td>216,000</td><td>216,000</td><td>234,000</td><td>234,000</td><td>234,000</td><td>234,000</td>
+        <td>252,000</td><td>252,000</td><td>252,000</td><td>252,000</td><td>270,000</td><td>270,000</td>
+        <td>2,916,000</td>
+      </tr>
+      <tr class="total-row">
+        <td>人件費 小計</td>
+        <td>1,634,500</td><td>1,634,500</td><td>1,652,500</td><td>1,652,500</td><td>1,652,500</td><td>1,652,500</td>
+        <td>1,670,500</td><td>1,670,500</td><td>1,670,500</td><td>1,670,500</td><td>1,688,500</td><td>1,688,500</td>
+        <td>19,938,000</td>
+      </tr>
+      <tr class="cat-header"><td colspan="14">【固定費】</td></tr>
+      <tr class="sub-row">
+        <td>家賃+運営費+カイポケ+社労士等</td>
+        <td>344,600</td><td>344,600</td><td>344,600</td><td>344,600</td><td>344,600</td><td>344,600</td>
+        <td>344,600</td><td>344,600</td><td>344,600</td><td>344,600</td><td>344,600</td><td>344,600</td>
+        <td>4,135,200</td>
+      </tr>
+      <tr class="sub-row">
+        <td>融資返済</td>
+        <td>130,000</td><td>130,000</td><td>130,000</td><td>130,000</td><td>130,000</td><td>130,000</td>
+        <td>130,000</td><td>130,000</td><td>130,000</td><td>130,000</td><td>130,000</td><td>130,000</td>
+        <td>1,560,000</td>
+      </tr>
+      <tr class="total-row">
+        <td>固定費 小計</td>
+        <td>474,600</td><td>474,600</td><td>474,600</td><td>474,600</td><td>474,600</td><td>474,600</td>
+        <td>474,600</td><td>474,600</td><td>474,600</td><td>474,600</td><td>474,600</td><td>474,600</td>
+        <td>5,695,200</td>
+      </tr>
+      <tr class="total-row">
+        <td>支出 合計</td>
+        <td>2,109,100</td><td>2,109,100</td><td>2,127,100</td><td>2,127,100</td><td>2,127,100</td><td>2,127,100</td>
+        <td>2,145,100</td><td>2,145,100</td><td>2,145,100</td><td>2,145,100</td><td>2,163,100</td><td>2,163,100</td>
+        <td>25,633,200</td>
+      </tr>
+      <tr class="profit-row">
+        <td>月次 損益</td>
+        <td class="gain">+1,907,375</td><td class="gain">+1,907,375</td><td class="gain">+1,978,630</td>
+        <td class="gain">+1,978,630</td><td class="gain">+2,067,885</td><td class="gain">+2,067,885</td>
+        <td class="gain">+2,139,140</td><td class="gain">+2,139,140</td><td class="gain">+2,228,395</td>
+        <td class="gain">+2,228,395</td><td class="gain">+2,299,650</td><td class="gain">+2,299,650</td>
+        <td class="gain">+25,242,150</td>
+      </tr>
+    </table>
+    <p class="note">※ 3年目は正社員2名体制を想定（利用者増に対応）。</p>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- 年間サマリー -->
+  <!-- ============================================ -->
+  <div id="tab-annual" class="tab-content">
+    <h2>3年間 年間サマリー</h2>
+
+    <div class="summary-box">
+      <div class="summary-card">
+        <div class="label">準備期間 投資額</div>
+        <div class="value loss">5,757K</div>
+      </div>
+      <div class="summary-card">
+        <div class="label">1年目 営業利益</div>
+        <div class="value gain">4,080K</div>
+      </div>
+      <div class="summary-card">
+        <div class="label">2年目 営業利益</div>
+        <div class="value gain">21,208K</div>
+      </div>
+      <div class="summary-card">
+        <div class="label">3年目 営業利益</div>
+        <div class="value gain">25,242K</div>
+      </div>
+    </div>
+
+    <table>
+      <tr>
+        <th style="width:240px;">項目</th>
+        <th>準備期間<br>(8〜11月)</th>
+        <th>1年目<br>(12月〜11月)</th>
+        <th>2年目<br>(12月〜11月)</th>
+        <th>3年目<br>(12月〜11月)</th>
+        <th>3年間 累計</th>
+      </tr>
+      <tr class="cat-header"><td colspan="6">【収入】</td></tr>
+      <tr class="rev-row"><td>訪問看護 売上</td><td>0</td><td>20,974,925</td><td>40,057,300</td><td>50,875,350</td><td>111,907,575</td></tr>
+      <tr class="total-row"><td>収入 合計</td><td>0</td><td>20,974,925</td><td>40,057,300</td><td>50,875,350</td><td>111,907,575</td></tr>
+
+      <tr class="cat-header"><td colspan="6">【支出】</td></tr>
+      <tr class="sub-row"><td>初期設備投資</td><td>4,340,000</td><td>—</td><td>—</td><td>—</td><td>4,340,000</td></tr>
+      <tr class="sub-row"><td>人件費</td><td>234,800</td><td>13,180,000</td><td>14,154,000</td><td>19,938,000</td><td>47,506,800</td></tr>
+      <tr class="sub-row"><td>家賃</td><td>570,000</td><td>2,280,000</td><td>2,280,000</td><td>2,280,000</td><td>7,410,000</td></tr>
+      <tr class="sub-row"><td>運営費・固定費</td><td>612,000</td><td>1,435,200</td><td>1,855,200</td><td>1,855,200</td><td>5,757,600</td></tr>
+      <tr class="sub-row"><td>融資返済</td><td>—</td><td>—</td><td>1,560,000</td><td>1,560,000</td><td>3,120,000</td></tr>
+      <tr class="total-row"><td>支出 合計</td><td>5,756,800</td><td>16,895,200</td><td>19,849,200</td><td>25,633,200</td><td>68,134,400</td></tr>
+
+      <tr class="profit-row">
+        <td>営業損益</td>
+        <td class="loss">▲5,756,800</td>
+        <td class="gain">+4,079,725</td>
+        <td class="gain">+20,208,100</td>
+        <td class="gain">+25,242,150</td>
+        <td class="gain">+43,773,175</td>
+      </tr>
+
+      <tr class="cat-header"><td colspan="6">【キャッシュフロー】</td></tr>
+      <tr class="sub-row"><td>期首 現金残高</td><td>16,000,000</td><td>10,243,200</td><td>14,322,925</td><td>34,531,025</td><td>—</td></tr>
+      <tr class="sub-row"><td>期末 現金残高</td><td>10,243,200</td><td>14,322,925</td><td>34,531,025</td><td>59,773,175</td><td>—</td></tr>
+    </table>
+
+    <h2>主要KPI</h2>
+    <table>
+      <tr>
+        <th style="width:240px;">指標</th>
+        <th>1年目</th>
+        <th>2年目</th>
+        <th>3年目</th>
+      </tr>
+      <tr><td>平均利用者数（人/月）</td><td>約20</td><td>約38</td><td>約48</td></tr>
+      <tr><td>1利用者あたり月売上</td><td>82,855円</td><td>89,255円</td><td>89,255円</td></tr>
+      <tr><td>営業利益率</td><td>19.5%</td><td>50.5%</td><td>49.6%</td></tr>
+      <tr><td>損益分岐 利用者数</td><td colspan="3">約16人/月（固定費ベース）</td></tr>
+      <tr><td>DSCR（返済余力）</td><td>—</td><td>13.0倍</td><td>16.2倍</td></tr>
+      <tr><td>常勤換算</td><td>3.5人</td><td>3.5人</td><td>4.5人</td></tr>
+    </table>
+
+    <h2>資金調達</h2>
+    <table>
+      <tr><th style="width:240px;">調達先</th><th>金額</th><th>備考</th></tr>
+      <tr><td>自己資本（資本金）</td><td>1,000,000</td><td>広辺個人出資</td></tr>
+      <tr><td>株式会社輝兆 借入</td><td>5,000,000</td><td>無利息・返済期限なし</td></tr>
+      <tr><td>日本政策金融公庫 融資</td><td>10,000,000</td><td>申請中 / 7年返済@2%</td></tr>
+      <tr class="total-row"><td>調達 合計</td><td>16,000,000</td><td>—</td></tr>
+    </table>
+  </div>
+
+</div>
+
+<div class="print-bar no-print" style="margin-top:16px; margin-bottom:24px;">
+  <button class="print-btn" onclick="window.print()">印刷 / PDF保存</button>
+</div>
+
+<script>
+function showTab(id) {
+  document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  event.target.classList.add('active');
+}
+</script>
+
+</body>
+</html>

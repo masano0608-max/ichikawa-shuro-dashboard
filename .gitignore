@@ -21,3 +21,9 @@ __pycache__/
 11_*/
 freee_証憑/
 freee証憑_*.zip
+
+# Claude出力（画像・PDF等）
+Claude outputs/
+
+# 認証トークン
+*_token.json
