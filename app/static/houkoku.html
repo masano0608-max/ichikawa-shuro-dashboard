@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>訪問報告 | 訪問看護ステーション いっぽ</title>
+<link rel="icon" href="/static/images/favicon-ippo.png">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --pri: #3a9d6e;
+  --pri-l: #e8f8ef;
+  --pri-m: #7dd3a8;
+  --pri-d: #2d7a56;
+  --accent: #5ec492;
+  --text: #2d3748;
+  --text2: #4a5568;
+  --muted: #718096;
+  --border: #e2e8f0;
+  --bg: #f7faf8;
+  --card: #ffffff;
+  --radius: 16px;
+  --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-lg: 0 4px 16px rgba(0,0,0,0.08);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Noto Sans JP',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+
+/* ── Header ── */
+.app-header{background:linear-gradient(135deg,#2d7a56 0%,#3a9d6e 50%,#5ec492 100%);color:#fff;padding:20px 24px}
+.app-header-inner{max-width:680px;margin:0 auto;display:flex;align-items:center;gap:14px}
+.app-header h1{font-size:1.3rem;font-weight:700;line-height:1.3}
+.app-header p{font-size:.8rem;opacity:.85}
+
+/* ── Main ── */
+.main{max-width:680px;margin:0 auto;padding:20px 16px 80px}
+
+/* ── Card ── */
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;margin-bottom:16px}
+.card-label{font-size:.85rem;font-weight:600;color:var(--text2);margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.card-label .num{background:var(--pri);color:#fff;width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700}
+.card-label .optional{font-size:.7rem;color:var(--muted);font-weight:400;margin-left:4px}
+
+/* ── Inputs ── */
+select,input[type="date"],input[type="time"],input[type="number"],textarea{
+  width:100%;padding:12px 14px;border:1.5px solid var(--border);border-radius:12px;
+  font-size:1rem;font-family:inherit;background:var(--bg);color:var(--text);
+  transition:border-color .2s;
+}
+input:focus,textarea:focus{outline:none;border-color:var(--pri);box-shadow:0 0 0 3px rgba(58,157,110,.12)}
+textarea{resize:vertical;min-height:100px;line-height:1.6}
+.input-row{display:flex;gap:10px;align-items:center}
+.input-row input{flex:1}
+
+/* ── Quick buttons ── */
+.quick-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.quick-btn{
+  padding:8px 16px;border:1.5px solid var(--border);border-radius:10px;
+  background:#fff;font-size:.9rem;font-weight:500;color:var(--text2);cursor:pointer;
+  transition:all .15s;
+}
+.quick-btn:hover{border-color:var(--pri-m);color:var(--pri)}
+.quick-btn.active{background:var(--pri);color:#fff;border-color:var(--pri)}
+
+/* ── Alert ── */
+.alert{padding:10px 14px;border-radius:10px;font-size:.85rem;font-weight:500;margin-top:8px;display:none}
+.alert-red{background:#fef2f2;color:#dc2626;border:1px solid #fecaca}
+.alert-grey{background:#f3f4f6;color:#6b7280;border:1px solid #e5e7eb}
+.alert-yellow{background:#fffbeb;color:#d97706;border:1px solid #fde68a}
+
+/* ── Submit button ── */
+.submit-btn{
+  width:100%;padding:16px;border:none;border-radius:14px;
+  background:linear-gradient(135deg,var(--pri-d),var(--pri));
+  color:#fff;font-size:1.1rem;font-weight:700;font-family:inherit;
+  cursor:pointer;transition:opacity .2s;box-shadow:var(--shadow-lg);
+}
+.submit-btn:hover{opacity:.9}
+.submit-btn:disabled{opacity:.5;cursor:not-allowed}
+
+/* ── Result screen ── */
+.result-screen{display:none}
+.result-header{text-align:center;padding:24px 0}
+.result-header .icon{font-size:3rem;margin-bottom:8px}
+.result-header h2{font-size:1.3rem;font-weight:700;color:var(--pri)}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:20px;font-size:.85rem;font-weight:600;margin:4px}
+.badge-green{background:var(--pri-l);color:var(--pri)}
+.badge-grey{background:#f3f4f6;color:#6b7280}
+
+/* ── Kaipoke copy area ── */
+.copy-area{position:relative}
+.copy-area pre{
+  background:var(--bg);border:1.5px solid var(--border);border-radius:12px;
+  padding:16px;font-family:inherit;font-size:.9rem;line-height:1.7;
+  white-space:pre-wrap;word-wrap:break-word;color:var(--text);
+}
+.copy-btn{
+  position:absolute;top:8px;right:8px;padding:8px 14px;border:none;border-radius:8px;
+  background:var(--pri);color:#fff;font-size:.8rem;font-weight:600;font-family:inherit;
+  cursor:pointer;transition:opacity .2s;
+}
+.copy-btn:hover{opacity:.85}
+
+.new-btn{
+  width:100%;padding:14px;border:2px solid var(--pri);border-radius:14px;
+  background:#fff;color:var(--pri);font-size:1rem;font-weight:700;font-family:inherit;
+  cursor:pointer;margin-top:16px;transition:all .15s;
+}
+.new-btn:hover{background:var(--pri-l)}
+
+/* ── Toast ── */
+.toast{
+  position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(100px);
+  background:#1a202c;color:#fff;padding:12px 24px;border-radius:12px;
+  font-size:.9rem;font-weight:500;z-index:999;transition:transform .3s ease;
+}
+.toast.show{transform:translateX(-50%) translateY(0)}
+
+/* ── Loading ── */
+.loading{display:none;text-align:center;padding:20px}
+.spinner{width:36px;height:36px;border:3px solid var(--border);border-top-color:var(--pri);border-radius:50%;animation:spin .6s linear infinite;margin:0 auto 10px}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+
+<div class="app-header">
+  <div class="app-header-inner">
+    <img src="/static/images/logo-ippo-icon.png" alt="いっぽ" style="width:48px;height:48px;border-radius:12px;background:white;padding:2px">
+    <div>
+      <h1>訪問報告</h1>
+      <p>訪問看護ステーション いっぽ</p>
+    </div>
+  </div>
+</div>
+
+<!-- ── 入力フォーム ── -->
+<div class="main" id="formScreen">
+
+  <!-- ① 訪問日時 -->
+  <div class="card">
+    <div class="card-label"><span class="num">1</span>訪問日時</div>
+    <div class="input-row">
+      <input type="date" id="visitDate">
+      <input type="time" id="visitTime">
+    </div>
+  </div>
+
+  <!-- ② 滞在時間 -->
+  <div class="card">
+    <div class="card-label"><span class="num">2</span>滞在時間（分）</div>
+    <select id="stayMin">
+      <option value="">選択してください</option>
+      <option value="15">15分</option>
+      <option value="20">20分</option>
+      <option value="25">25分</option>
+      <option value="30">30分</option>
+      <option value="35">35分</option>
+      <option value="40">40分</option>
+      <option value="45">45分</option>
+      <option value="50">50分</option>
+      <option value="55">55分</option>
+      <option value="60">60分</option>
+      <option value="65">65分</option>
+      <option value="70">70分</option>
+      <option value="75">75分</option>
+      <option value="80">80分</option>
+      <option value="85">85分</option>
+      <option value="90">90分</option>
+    </select>
+    <div class="alert alert-red" id="alertOver30">⚠ 滞在時間が30分を超えています</div>
+    <div class="alert alert-grey" id="alertUnder30">✓ 30分以内</div>
+  </div>
+
+  <!-- ③ 実施した看護概要 -->
+  <div class="card">
+    <div class="card-label"><span class="num">3</span>実施した看護概要</div>
+    <textarea id="nursingNote" placeholder="ざっくりでOK（例：表情明るい、食欲出てきた、眠剤飲んでるけど2時に目覚める、服薬自己管理できてる）→ AIが看護記録に整えます" rows="5"></textarea>
+  </div>
+
+  <!-- ④ 相談 -->
+  <div class="card" id="consultCard">
+    <div class="card-label"><span class="num">4</span>相談したいこと、悩んでいること<span class="optional">（任意）</span></div>
+    <textarea id="consultation" placeholder="管理者や医師に共有したい事項があれば" rows="3"></textarea>
+    <div class="alert alert-yellow" id="alertConsult">💬 相談事項が管理者に共有されます</div>
+  </div>
+
+  <!-- 送信ボタン -->
+  <button class="submit-btn" id="submitBtn" onclick="submit()">報告を送信</button>
+
+  <div class="loading" id="loading">
+    <div class="spinner"></div>
+    <div style="color:var(--muted);font-size:.9rem">送信中… AIが看護記録を生成しています</div>
+  </div>
+</div>
+
+<!-- ── 完了画面 ── -->
+<div class="main result-screen" id="resultScreen">
+  <div class="card">
+    <div class="result-header">
+      <div class="icon">✅</div>
+      <h2>報告を送信しました</h2>
+      <div style="margin-top:12px" id="badges"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-label">📋 カイポケ用テキスト（AI生成）</div>
+    <div class="copy-area">
+      <pre id="kaipokeText"></pre>
+      <button class="copy-btn" onclick="copyKaipoke()">コピー</button>
+    </div>
+  </div>
+
+  <button class="new-btn" onclick="resetForm()">新しい報告を作成</button>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ── 初期値セット ──
+(function init() {
+  const now = new Date();
+  const pad = n => String(n).padStart(2, '0');
+  document.getElementById('visitDate').value =
+    `${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`;
+  document.getElementById('visitTime').value =
+    `${pad(now.getHours())}:${pad(now.getMinutes())}`;
+})();
+
+// ── 滞在時間 ──
+const stayInput = document.getElementById('stayMin');
+
+stayInput.addEventListener('change', () => {
+  checkStayAlert();
+});
+
+function checkStayAlert() {
+  const val = parseInt(stayInput.value);
+  const over = document.getElementById('alertOver30');
+  const under = document.getElementById('alertUnder30');
+  if (!val || isNaN(val)) {
+    over.style.display = 'none';
+    under.style.display = 'none';
+    return;
+  }
+  if (val > 30) {
+    over.style.display = 'block';
+    under.style.display = 'none';
+  } else {
+    over.style.display = 'none';
+    under.style.display = 'block';
+  }
+}
+
+// ── 相談ハイライト ──
+const consultArea = document.getElementById('consultation');
+const consultCard = document.getElementById('consultCard');
+const alertConsult = document.getElementById('alertConsult');
+
+consultArea.addEventListener('input', () => {
+  const has = consultArea.value.trim().length > 0;
+  consultCard.style.borderLeft = has ? '4px solid #d97706' : '';
+  alertConsult.style.display = has ? 'block' : 'none';
+});
+
+// ── 送信 ──
+async function submit() {
+  const date = document.getElementById('visitDate').value;
+  const time = document.getElementById('visitTime').value;
+  const stay = parseInt(stayInput.value);
+  const note = document.getElementById('nursingNote').value.trim();
+  const consult = consultArea.value.trim();
+
+  if (!date || !time) { alert('訪問日時を入力してください'); return; }
+  if (!stay || stay < 1) { alert('滞在時間を選択してください'); return; }
+  if (!note) { alert('実施した看護内容を入力してください'); return; }
+
+  const btn = document.getElementById('submitBtn');
+  const loading = document.getElementById('loading');
+  btn.disabled = true;
+  btn.style.display = 'none';
+  loading.style.display = 'block';
+
+  try {
+    const res = await fetch('/api/houkoku', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        visit_date: date,
+        visit_time: time,
+        stay_minutes: stay,
+        nursing_note: note,
+        consultation: consult || null,
+      }),
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.detail || '送信失敗');
+    showResult(data);
+  } catch (e) {
+    alert('エラー: ' + e.message);
+    btn.disabled = false;
+    btn.style.display = '';
+    loading.style.display = 'none';
+  }
+}
+
+// ── 完了画面 ──
+function showResult(data) {
+  document.getElementById('formScreen').style.display = 'none';
+  const rs = document.getElementById('resultScreen');
+  rs.style.display = 'block';
+
+  // バッジ
+  const badges = document.getElementById('badges');
+  if (data.discord_sent) {
+    badges.innerHTML = '<span class="badge badge-green">✓ Discord送信済み</span>';
+  } else {
+    badges.innerHTML = '<span class="badge badge-grey">— Discord未設定（ログのみ）</span>';
+  }
+
+  // カイポケテキスト
+  document.getElementById('kaipokeText').textContent = data.kaipoke_text;
+}
+
+// ── コピー ──
+function copyKaipoke() {
+  const text = document.getElementById('kaipokeText').textContent;
+  navigator.clipboard.writeText(text).then(() => showToast('コピーしました'));
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2000);
+}
+
+// ── リセット ──
+function resetForm() {
+  document.getElementById('resultScreen').style.display = 'none';
+  document.getElementById('formScreen').style.display = '';
+  document.getElementById('submitBtn').disabled = false;
+  document.getElementById('submitBtn').style.display = '';
+  document.getElementById('loading').style.display = 'none';
+
+  // フォームリセット
+  stayInput.value = '';
+  document.getElementById('nursingNote').value = '';
+  consultArea.value = '';
+  consultCard.style.borderLeft = '';
+  alertConsult.style.display = 'none';
+  document.getElementById('alertOver30').style.display = 'none';
+  document.getElementById('alertUnder30').style.display = 'none';
+
+  // 日時を再セット
+  const now = new Date();
+  const pad = n => String(n).padStart(2, '0');
+  document.getElementById('visitDate').value =
+    `${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`;
+  document.getElementById('visitTime').value =
+    `${pad(now.getHours())}:${pad(now.getMinutes())}`;
+}
+</script>
+</body>
+</html>

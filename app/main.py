@@ -490,6 +490,126 @@ class GanttSaveRequest(BaseModel):
     data: str
 
 
+class HoukokuRequest(BaseModel):
+    visit_date: str
+    visit_time: str
+    stay_minutes: int
+    nursing_note: str
+    consultation: Optional[str] = None
+
+
+def _generate_kaipoke_record(nursing_note: str, consultation: Optional[str] = None) -> str:
+    """ざっくりメモからカイポケ観察記録用のSOAP形式テキストを生成"""
+    api_key = os.environ.get("ANTHROPIC_API_KEY", "")
+    if not api_key:
+        logger.warning("ANTHROPIC_API_KEY が未設定のためAI整形をスキップ")
+        lines = [nursing_note]
+        if consultation and consultation.strip():
+            lines += ["", f"【相談事項】{consultation}"]
+        return "\n".join(lines)
+
+    prompt_text = nursing_note
+    if consultation and consultation.strip():
+        prompt_text += f"\n\n相談したいこと: {consultation}"
+
+    payload = _json.dumps({
+        "model": "claude-haiku-4-5-20251001",
+        "max_tokens": 1500,
+        "messages": [{"role": "user", "content": prompt_text}],
+        "system": (
+            "あなたは精神科訪問看護の看護記録を整形するアシスタントです。\n"
+            "スタッフが入力したざっくりしたメモを、カイポケの「観察記録」欄に貼れるSOAP形式の看護記録に整えてください。\n\n"
+            "【フォーマット】\n"
+            "S）利用者の発言・訴え（メモにあれば）\n\n"
+            "O）客観的観察（精神・表情面、身体・移動面、セルフケア、排泄、個人衛生、服薬・睡眠、対人・支援環境など、メモに含まれる項目のみ）\n\n"
+            "A）アセスメント（状態の分析・評価）\n\n"
+            "P）計画（今後の看護方針・次回の注意点）\n\n"
+            "【ルール】\n"
+            "- メモにない情報は絶対に捏造しない\n"
+            "- メモの内容を忠実に反映し、文章として整える\n"
+            "- 箇条書きで簡潔に。長文にしすぎない\n"
+            "- 「〜である。」「〜と考えられる。」のように記録体で書く\n"
+            "- S）に該当する発言がメモにない場合はS）を省略する\n"
+            "- 余計な前置き・説明は不要。SOAP本文のみ出力する"
+        ),
+    }).encode("utf-8")
+
+    req = urllib.request.Request(
+        "https://api.anthropic.com/v1/messages",
+        data=payload,
+        headers={
+            "x-api-key": api_key,
+            "anthropic-version": "2023-06-01",
+            "Content-Type": "application/json",
+            "User-Agent": "ippo-houkoku/1.0",
+        },
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            result = _json.loads(resp.read().decode())
+        generated = result["content"][0]["text"]
+        logger.info("カイポケ記録 AI生成完了")
+        return generated
+    except Exception as e:
+        logger.error(f"カイポケ記録 AI生成失敗: {e}")
+        lines = [nursing_note]
+        if consultation and consultation.strip():
+            lines += ["", f"【相談事項】{consultation}"]
+        return "\n".join(lines)
+
+
+@app.post("/api/houkoku")
+def api_houkoku(body: HoukokuRequest):
+    """訪問報告 → Discord Webhook送信 + カイポケテキスト生成"""
+    # Discord Embed 色: 緑(通常) / 黄(相談あり) / 赤(30分超過)
+    has_consult = bool(body.consultation and body.consultation.strip())
+    over_30 = body.stay_minutes > 30
+    if over_30:
+        color = 0xDC2626  # 赤
+    elif has_consult:
+        color = 0xD97706  # 黄
+    else:
+        color = 0x3A9D6E  # 緑
+
+    fields = [
+        {"name": "📅 訪問日時", "value": f"{body.visit_date} {body.visit_time}", "inline": True},
+        {"name": "⏱ 滞在時間", "value": f"{body.stay_minutes}分" + (" ⚠超過" if over_30 else ""), "inline": True},
+        {"name": "📝 実施した看護概要", "value": body.nursing_note[:1024], "inline": False},
+    ]
+    if has_consult:
+        fields.append({"name": "💬 相談したいこと、悩んでいること", "value": body.consultation[:1024], "inline": False})
+
+    embed = {
+        "title": "訪問報告",
+        "color": color,
+        "fields": fields,
+    }
+
+    discord_sent = False
+    webhook_url = os.environ.get("DISCORD_WEBHOOK_HOUKOKU", "")
+    if webhook_url:
+        payload = _json.dumps({"embeds": [embed]}).encode("utf-8")
+        req = urllib.request.Request(
+            webhook_url,
+            data=payload,
+            headers={"Content-Type": "application/json", "User-Agent": "ippo-houkoku/1.0"},
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=10) as resp:
+                resp.read()
+            discord_sent = True
+            logger.info("訪問報告 Discord送信完了")
+        except Exception as e:
+            logger.error(f"訪問報告 Discord送信失敗: {e}")
+    else:
+        logger.warning("DISCORD_WEBHOOK_HOUKOKU が未設定のためDiscord送信をスキップ")
+
+    # カイポケ用テキスト生成（Claude APIで整形）
+    kaipoke_text = _generate_kaipoke_record(body.nursing_note, body.consultation)
+
+    return {"ok": True, "discord_sent": discord_sent, "kaipoke_text": kaipoke_text}
+
+
 @app.put("/api/gantt")
 def api_gantt_save(body: GanttSaveRequest):
     kv_set("gantt", body.data)
@@ -605,6 +725,12 @@ async def houmon_simulator(request: Request):
     if not _is_local(request):
         raise HTTPException(status_code=403, detail="ローカル環境からのみアクセスできます")
     with open("app/static/houmon-simulator.html", encoding="utf-8") as f:
+        return f.read()
+
+
+@app.get("/ippo/houkoku", response_class=HTMLResponse)
+async def ippo_houkoku():
+    with open("app/static/houkoku.html", encoding="utf-8") as f:
         return f.read()
 
 
