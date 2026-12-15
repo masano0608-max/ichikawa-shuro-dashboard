@@ -11,6 +11,7 @@
   --pri: #3a9d6e;
   --pri-l: #e8f8ef;
   --pri-d: #2d7a56;
+  --accent: #5ec492;
   --text: #2d3748;
   --text2: #4a5568;
   --muted: #718096;
@@ -19,43 +20,97 @@
   --card: #ffffff;
   --radius: 16px;
   --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-lg: 0 4px 16px rgba(0,0,0,0.08);
 }
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:'Noto Sans JP',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+
+/* ── Header ── */
 .app-header{background:linear-gradient(135deg,#2d7a56 0%,#3a9d6e 50%,#5ec492 100%);color:#fff;padding:20px 24px}
 .app-header-inner{max-width:680px;margin:0 auto;display:flex;align-items:center;gap:14px}
 .app-header h1{font-size:1.3rem;font-weight:700;line-height:1.3}
 .app-header p{font-size:.8rem;opacity:.85}
 .main{max-width:680px;margin:0 auto;padding:20px 16px 80px}
 
-/* ── Auth screen ── */
-.auth-screen{text-align:center;padding:40px 0}
-.auth-screen select{width:100%;padding:14px;border:1.5px solid var(--border);border-radius:12px;font-size:1rem;font-family:inherit;background:var(--bg);color:var(--text);margin-bottom:12px}
-.auth-btn{width:100%;padding:14px;border:none;border-radius:14px;background:linear-gradient(135deg,var(--pri-d),var(--pri));color:#fff;font-size:1rem;font-weight:700;font-family:inherit;cursor:pointer}
-.auth-btn:hover{opacity:.9}
-.admin-link{display:block;margin-top:16px;color:var(--muted);font-size:.85rem;cursor:pointer;text-decoration:underline}
-.pin-input{width:100%;padding:14px;border:1.5px solid var(--border);border-radius:12px;font-size:1rem;font-family:inherit;background:var(--bg);text-align:center;margin-bottom:12px;letter-spacing:8px}
+/* ── Login ── */
+.login-card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow-lg);padding:32px 24px;margin-top:24px;text-align:center}
+.login-icon{font-size:2.5rem;margin-bottom:12px}
+.login-title{font-size:1.1rem;font-weight:700;color:var(--text);margin-bottom:4px}
+.login-sub{font-size:.85rem;color:var(--muted);margin-bottom:24px}
+.pin-input{
+  width:160px;padding:16px;border:2px solid var(--border);border-radius:14px;
+  font-size:1.5rem;font-family:inherit;background:var(--bg);text-align:center;
+  letter-spacing:10px;font-weight:700;color:var(--text);
+  transition:border-color .2s;
+}
+.pin-input:focus{outline:none;border-color:var(--pri);box-shadow:0 0 0 3px rgba(58,157,110,.12)}
+.login-btn{
+  display:block;width:100%;margin-top:16px;padding:14px;border:none;border-radius:14px;
+  background:linear-gradient(135deg,var(--pri-d),var(--pri));
+  color:#fff;font-size:1rem;font-weight:700;font-family:inherit;
+  cursor:pointer;box-shadow:var(--shadow);transition:opacity .2s;
+}
+.login-btn:hover{opacity:.9}
+.login-hint{font-size:.75rem;color:var(--muted);margin-top:12px}
 
-/* ── Filter bar ── */
-.filter-bar{display:flex;gap:8px;margin-bottom:16px;align-items:center}
-.filter-bar select{flex:1;padding:10px 14px;border:1.5px solid var(--border);border-radius:12px;font-size:.9rem;font-family:inherit;background:var(--bg)}
-.back-link{color:var(--pri);font-size:.9rem;font-weight:600;text-decoration:none}
+/* ── Toolbar ── */
+.toolbar{display:flex;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+.toolbar-left{display:flex;gap:8px;align-items:center}
+.toolbar-right{margin-left:auto}
+.tool-btn{
+  padding:8px 16px;border:1.5px solid var(--border);border-radius:10px;
+  background:#fff;font-size:.85rem;font-weight:600;color:var(--text2);
+  cursor:pointer;text-decoration:none;font-family:inherit;transition:all .15s;
+}
+.tool-btn:hover{border-color:var(--pri-m);color:var(--pri)}
+.mode-badge{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:6px 12px;border-radius:20px;font-size:.8rem;font-weight:600;
+  background:var(--pri-l);color:var(--pri);
+}
 
 /* ── Report card ── */
-.report{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;margin-bottom:12px}
-.report-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
-.report-name{font-weight:700;font-size:.95rem}
-.report-date{font-size:.8rem;color:var(--muted)}
-.report-meta{display:flex;gap:12px;font-size:.8rem;color:var(--text2);margin-bottom:10px}
-.report-section{margin-bottom:8px}
-.report-section-title{font-size:.75rem;font-weight:600;color:var(--muted);margin-bottom:4px}
-.report-section-body{font-size:.9rem;line-height:1.6;white-space:pre-wrap}
-.copy-area{position:relative;margin-top:10px}
-.copy-area pre{background:var(--bg);border:1.5px solid var(--border);border-radius:10px;padding:12px;font-family:inherit;font-size:.85rem;line-height:1.6;white-space:pre-wrap;word-wrap:break-word}
-.copy-btn{position:absolute;top:6px;right:6px;padding:6px 12px;border:none;border-radius:8px;background:var(--pri);color:#fff;font-size:.75rem;font-weight:600;font-family:inherit;cursor:pointer}
+.report{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:14px;overflow:hidden}
+.report-top{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid var(--border)}
+.report-name-date{display:flex;align-items:center;gap:10px}
+.report-avatar{width:32px;height:32px;border-radius:50%;background:var(--pri);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:700}
+.report-name{font-weight:700;font-size:.9rem}
+.report-date{font-size:.75rem;color:var(--muted)}
+.report-stay{font-size:.8rem;font-weight:600;color:var(--text2);padding:2px 10px;border-radius:8px;background:var(--bg)}
+.report-stay.over{background:#fef2f2;color:#dc2626}
+.report-body{padding:14px 16px}
+.report-section{margin-bottom:10px}
+.report-section:last-child{margin-bottom:0}
+.section-label{font-size:.7rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+.section-text{font-size:.88rem;line-height:1.7;color:var(--text)}
+.consult-box{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:10px 12px}
+.consult-box .section-label{color:#d97706}
+
+/* ── Kaipoke area ── */
+.kaipoke-toggle{
+  display:flex;align-items:center;gap:6px;padding:10px 16px;
+  border-top:1px solid var(--border);cursor:pointer;
+  font-size:.85rem;font-weight:600;color:var(--pri);
+  background:none;border-left:none;border-right:none;border-bottom:none;
+  width:100%;font-family:inherit;transition:background .15s;
+}
+.kaipoke-toggle:hover{background:var(--pri-l)}
+.kaipoke-area{display:none;padding:0 16px 14px;position:relative}
+.kaipoke-area pre{
+  background:var(--bg);border:1.5px solid var(--border);border-radius:10px;
+  padding:14px;padding-right:70px;font-family:inherit;font-size:.85rem;line-height:1.7;
+  white-space:pre-wrap;word-wrap:break-word;color:var(--text);
+}
+.copy-btn{
+  position:absolute;top:8px;right:24px;padding:8px 14px;border:none;border-radius:8px;
+  background:var(--pri);color:#fff;font-size:.8rem;font-weight:600;font-family:inherit;
+  cursor:pointer;transition:opacity .2s;
+}
 .copy-btn:hover{opacity:.85}
-.toggle-kaipoke{color:var(--pri);font-size:.8rem;font-weight:600;cursor:pointer;text-decoration:underline;border:none;background:none;font-family:inherit;padding:0}
-.empty{text-align:center;color:var(--muted);padding:40px 0;font-size:.95rem}
+
+.empty{text-align:center;padding:60px 20px}
+.empty-icon{font-size:3rem;margin-bottom:12px;opacity:.5}
+.empty-text{font-size:1rem;color:var(--muted);font-weight:500}
 
 .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(100px);background:#1a202c;color:#fff;padding:12px 24px;border-radius:12px;font-size:.9rem;font-weight:500;z-index:999;transition:transform .3s ease}
 .toast.show{transform:translateX(-50%) translateY(0)}
@@ -73,21 +128,27 @@ body{font-family:'Noto Sans JP',sans-serif;background:var(--bg);color:var(--text
   </div>
 </div>
 
-<!-- ── 認証画面 ── -->
+<!-- ── ログイン ── -->
 <div class="main" id="authScreen">
-  <div class="auth-screen">
-    <div style="font-size:1.1rem;font-weight:600;margin-bottom:16px">PINを入力してください</div>
-    <input type="password" class="pin-input" id="loginPin" placeholder="PIN" maxlength="6" inputmode="numeric">
-    <button class="auth-btn" onclick="login()">ログイン</button>
+  <div class="login-card">
+    <div class="login-icon">🔐</div>
+    <div class="login-title">訪問報告の履歴を確認</div>
+    <div class="login-sub">PINを入力してください</div>
+    <input type="password" class="pin-input" id="loginPin" placeholder="••••" maxlength="6" inputmode="numeric" onkeydown="if(event.key==='Enter')login()">
+    <button class="login-btn" onclick="login()">ログイン</button>
+    <div class="login-hint">PINがわからない場合は管理者に確認してください</div>
   </div>
 </div>
 
-<!-- ── 一覧画面 ── -->
+<!-- ── 一覧 ── -->
 <div class="main" id="listScreen" style="display:none">
-  <div class="filter-bar">
-    <a href="/ippo/houkoku" class="back-link">← 新規報告</a>
-    <div style="flex:1"></div>
-    <span id="modeLabel" style="font-size:.85rem;font-weight:600;color:var(--pri)"></span>
+  <div class="toolbar">
+    <div class="toolbar-left">
+      <a href="/ippo/houkoku" class="tool-btn">＋ 新規報告</a>
+    </div>
+    <div class="toolbar-right">
+      <span class="mode-badge" id="modeLabel"></span>
+    </div>
   </div>
   <div id="reportList"></div>
 </div>
@@ -103,10 +164,12 @@ const PINS = {
 let currentMode = '';
 let currentName = '';
 
+document.getElementById('loginPin').focus();
+
 function login() {
   const pin = document.getElementById('loginPin').value;
   const user = PINS[pin];
-  if (!user) { alert('PINが違います'); return; }
+  if (!user) { alert('PINが違います'); document.getElementById('loginPin').value = ''; return; }
   currentMode = user.mode;
   currentName = user.name;
   loadReports();
@@ -123,45 +186,61 @@ async function loadReports() {
   document.getElementById('authScreen').style.display = 'none';
   document.getElementById('listScreen').style.display = 'block';
   document.getElementById('modeLabel').textContent =
-    currentMode === 'admin' ? '管理者モード（全員）' : `${currentName}の報告`;
+    currentMode === 'admin' ? '👑 管理者（全員）' : `👤 ${currentName}`;
 
   const list = document.getElementById('reportList');
   if (data.length === 0) {
-    list.innerHTML = '<div class="empty">まだ報告がありません</div>';
+    list.innerHTML = `
+      <div class="empty">
+        <div class="empty-icon">📭</div>
+        <div class="empty-text">まだ報告がありません</div>
+      </div>`;
     return;
   }
 
-  list.innerHTML = data.map((r, i) => `
+  list.innerHTML = data.map((r, i) => {
+    const over = r.stay_minutes > 30;
+    const initial = (r.reporter || '?')[0];
+    return `
     <div class="report">
-      <div class="report-header">
-        <span class="report-name">${esc(r.reporter)}</span>
-        <span class="report-date">${r.visit_date} ${r.visit_time}</span>
+      <div class="report-top">
+        <div class="report-name-date">
+          <div class="report-avatar">${esc(initial)}</div>
+          <div>
+            <div class="report-name">${esc(r.reporter)}</div>
+            <div class="report-date">${r.visit_date} ${r.visit_time}</div>
+          </div>
+        </div>
+        <span class="report-stay ${over ? 'over' : ''}">${r.stay_minutes}分${over ? ' ⚠' : ''}</span>
       </div>
-      <div class="report-meta">
-        <span>⏱ ${r.stay_minutes}分</span>
-        <span>📅 ${r.created_at || ''}</span>
+      <div class="report-body">
+        <div class="report-section">
+          <div class="section-label">入力メモ</div>
+          <div class="section-text">${esc(r.nursing_note)}</div>
+        </div>
+        ${r.consultation ? `
+        <div class="report-section consult-box">
+          <div class="section-label">💬 相談事項</div>
+          <div class="section-text">${esc(r.consultation)}</div>
+        </div>` : ''}
       </div>
-      <div class="report-section">
-        <div class="report-section-title">看護概要（入力メモ）</div>
-        <div class="report-section-body">${esc(r.nursing_note)}</div>
-      </div>
-      ${r.consultation ? `
-      <div class="report-section">
-        <div class="report-section-title">💬 相談事項</div>
-        <div class="report-section-body">${esc(r.consultation)}</div>
-      </div>` : ''}
-      <button class="toggle-kaipoke" onclick="toggleKaipoke(${i})">カイポケ用テキストを表示</button>
-      <div class="copy-area" id="kaipoke-${i}" style="display:none">
+      <button class="kaipoke-toggle" onclick="toggleKaipoke(${i})">
+        <span id="arrow-${i}">▶</span> カイポケ用テキスト（AI生成）
+      </button>
+      <div class="kaipoke-area" id="kaipoke-${i}">
         <pre>${esc(r.kaipoke_text || '')}</pre>
         <button class="copy-btn" onclick="copyText(${i})">コピー</button>
       </div>
-    </div>
-  `).join('');
+    </div>`;
+  }).join('');
 }
 
 function toggleKaipoke(i) {
   const el = document.getElementById('kaipoke-' + i);
-  el.style.display = el.style.display === 'none' ? 'block' : 'none';
+  const arrow = document.getElementById('arrow-' + i);
+  const isHidden = el.style.display === 'none' || !el.style.display;
+  el.style.display = isHidden ? 'block' : 'none';
+  arrow.textContent = isHidden ? '▼' : '▶';
 }
 
 function copyText(i) {
