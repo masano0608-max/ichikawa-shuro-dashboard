@@ -573,10 +573,13 @@ def api_houkoku(body: HoukokuRequest):
     else:
         color = 0x3A9D6E  # 緑
 
+    # カイポケ用テキスト生成（AI整形）
+    kaipoke_text = _generate_kaipoke_record(body.nursing_note, body.consultation)
+
     fields = [
         {"name": "📅 訪問日時", "value": f"{body.visit_date} {body.visit_time}", "inline": True},
         {"name": "⏱ 滞在時間", "value": f"{body.stay_minutes}分" + (" ⚠超過" if over_30 else ""), "inline": True},
-        {"name": "📝 実施した看護概要", "value": body.nursing_note[:1024], "inline": False},
+        {"name": "📝 看護記録", "value": kaipoke_text[:1024], "inline": False},
     ]
     if has_consult:
         fields.append({"name": "💬 相談したいこと、悩んでいること", "value": body.consultation[:1024], "inline": False})
@@ -605,9 +608,6 @@ def api_houkoku(body: HoukokuRequest):
             logger.error(f"訪問報告 Discord送信失敗: {e}")
     else:
         logger.warning("DISCORD_WEBHOOK_HOUKOKU が未設定のためDiscord送信をスキップ")
-
-    # カイポケ用テキスト生成（Claude APIで整形）
-    kaipoke_text = _generate_kaipoke_record(body.nursing_note, body.consultation)
 
     # DB保存
     save_houkoku(body.reporter, body.visit_date, body.visit_time,
