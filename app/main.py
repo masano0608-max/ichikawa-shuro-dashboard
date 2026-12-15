@@ -624,6 +624,15 @@ def api_houkoku_list(reporter: Optional[str] = None):
     return get_houkoku_all()
 
 
+@app.delete("/api/houkoku/{report_id}")
+def api_houkoku_delete(report_id: int):
+    """訪問報告を削除（管理者用）"""
+    from app.database import get_conn
+    with get_conn() as conn:
+        conn.execute("DELETE FROM houkoku_reports WHERE id=?", (report_id,))
+    return {"ok": True}
+
+
 @app.put("/api/gantt")
 def api_gantt_save(body: GanttSaveRequest):
     kv_set("gantt", body.data)
