@@ -76,19 +76,9 @@ body{font-family:'Noto Sans JP',sans-serif;background:var(--bg);color:var(--text
 <!-- ── 認証画面 ── -->
 <div class="main" id="authScreen">
   <div class="auth-screen">
-    <div style="font-size:1.1rem;font-weight:600;margin-bottom:16px">自分の報告を確認</div>
-    <select id="authName">
-      <option value="">名前を選択</option>
-      <option value="滝田">滝田</option>
-      <option value="劉">劉</option>
-      <option value="管理者">管理者</option>
-    </select>
-    <button class="auth-btn" onclick="loginAsStaff()">自分の報告を見る</button>
-    <span class="admin-link" onclick="showAdminLogin()">管理者ログイン（全員の報告を見る）</span>
-    <div id="adminForm" style="display:none;margin-top:16px">
-      <input type="password" class="pin-input" id="adminPin" placeholder="管理者PIN" maxlength="6">
-      <button class="auth-btn" onclick="loginAsAdmin()">ログイン</button>
-    </div>
+    <div style="font-size:1.1rem;font-weight:600;margin-bottom:16px">PINを入力してください</div>
+    <input type="password" class="pin-input" id="loginPin" placeholder="PIN" maxlength="6" inputmode="numeric">
+    <button class="auth-btn" onclick="login()">ログイン</button>
   </div>
 </div>
 
@@ -105,27 +95,20 @@ body{font-family:'Noto Sans JP',sans-serif;background:var(--bg);color:var(--text
 <div class="toast" id="toast"></div>
 
 <script>
-const ADMIN_PIN = '1192';
-let currentMode = ''; // 'staff' or 'admin'
+const PINS = {
+  '1001': {name: '滝田', mode: 'staff'},
+  '1002': {name: '劉', mode: 'staff'},
+  '1192': {name: '管理者', mode: 'admin'},
+};
+let currentMode = '';
 let currentName = '';
 
-function showAdminLogin() {
-  document.getElementById('adminForm').style.display = 'block';
-}
-
-function loginAsStaff() {
-  const name = document.getElementById('authName').value;
-  if (!name) { alert('名前を選択してください'); return; }
-  currentMode = 'staff';
-  currentName = name;
-  loadReports();
-}
-
-function loginAsAdmin() {
-  const pin = document.getElementById('adminPin').value;
-  if (pin !== ADMIN_PIN) { alert('PINが違います'); return; }
-  currentMode = 'admin';
-  currentName = '';
+function login() {
+  const pin = document.getElementById('loginPin').value;
+  const user = PINS[pin];
+  if (!user) { alert('PINが違います'); return; }
+  currentMode = user.mode;
+  currentName = user.name;
   loadReports();
 }
 
