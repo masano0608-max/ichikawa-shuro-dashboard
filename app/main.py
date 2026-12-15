@@ -498,11 +498,29 @@ class HoukokuRequest(BaseModel):
     consultation: Optional[str] = None
 
 
+SOAP_SYSTEM_PROMPT = (
+    "あなたは精神科訪問看護の看護記録を整形するアシスタントです。\n"
+    "スタッフが入力したざっくりしたメモを、カイポケの「観察記録」欄に貼れるSOAP形式の看護記録に整えてください。\n\n"
+    "【フォーマット】\n"
+    "S）利用者の発言・訴え（メモにあれば）\n\n"
+    "O）客観的観察（精神・表情面、身体・移動面、セルフケア、排泄、個人衛生、服薬・睡眠、対人・支援環境など、メモに含まれる項目のみ）\n\n"
+    "A）アセスメント（状態の分析・評価）\n\n"
+    "P）計画（今後の看護方針・次回の注意点）\n\n"
+    "【ルール】\n"
+    "- メモにない情報は絶対に捏造しない\n"
+    "- メモの内容を忠実に反映し、文章として整える\n"
+    "- 箇条書きで簡潔に。長文にしすぎない\n"
+    "- 「〜である。」「〜と考えられる。」のように記録体で書く\n"
+    "- S）に該当する発言がメモにない場合はS）を省略する\n"
+    "- 余計な前置き・説明は不要。SOAP本文のみ出力する"
+)
+
+
 def _generate_kaipoke_record(nursing_note: str, consultation: Optional[str] = None) -> str:
     """ざっくりメモからカイポケ観察記録用のSOAP形式テキストを生成"""
-    api_key = os.environ.get("ANTHROPIC_API_KEY", "")
+    api_key = os.environ.get("GEMINI_API_KEY", "")
     if not api_key:
-        logger.warning("ANTHROPIC_API_KEY が未設定のためAI整形をスキップ")
+        logger.warning("GEMINI_API_KEY が未設定のためAI整形をスキップ")
         lines = [nursing_note]
         if consultation and consultation.strip():
             lines += ["", f"【相談事項】{consultation}"]
@@ -513,41 +531,21 @@ def _generate_kaipoke_record(nursing_note: str, consultation: Optional[str] = No
         prompt_text += f"\n\n相談したいこと: {consultation}"
 
     payload = _json.dumps({
-        "model": "claude-haiku-4-5-20251001",
-        "max_tokens": 1500,
-        "messages": [{"role": "user", "content": prompt_text}],
-        "system": (
-            "あなたは精神科訪問看護の看護記録を整形するアシスタントです。\n"
-            "スタッフが入力したざっくりしたメモを、カイポケの「観察記録」欄に貼れるSOAP形式の看護記録に整えてください。\n\n"
-            "【フォーマット】\n"
-            "S）利用者の発言・訴え（メモにあれば）\n\n"
-            "O）客観的観察（精神・表情面、身体・移動面、セルフケア、排泄、個人衛生、服薬・睡眠、対人・支援環境など、メモに含まれる項目のみ）\n\n"
-            "A）アセスメント（状態の分析・評価）\n\n"
-            "P）計画（今後の看護方針・次回の注意点）\n\n"
-            "【ルール】\n"
-            "- メモにない情報は絶対に捏造しない\n"
-            "- メモの内容を忠実に反映し、文章として整える\n"
-            "- 箇条書きで簡潔に。長文にしすぎない\n"
-            "- 「〜である。」「〜と考えられる。」のように記録体で書く\n"
-            "- S）に該当する発言がメモにない場合はS）を省略する\n"
-            "- 余計な前置き・説明は不要。SOAP本文のみ出力する"
-        ),
+        "contents": [{"parts": [{"text": prompt_text}]}],
+        "systemInstruction": {"parts": [{"text": SOAP_SYSTEM_PROMPT}]},
+        "generationConfig": {"maxOutputTokens": 1500},
     }).encode("utf-8")
 
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key={api_key}"
     req = urllib.request.Request(
-        "https://api.anthropic.com/v1/messages",
+        url,
         data=payload,
-        headers={
-            "x-api-key": api_key,
-            "anthropic-version": "2023-06-01",
-            "Content-Type": "application/json",
-            "User-Agent": "ippo-houkoku/1.0",
-        },
+        headers={"Content-Type": "application/json"},
     )
     try:
         with urllib.request.urlopen(req, timeout=30) as resp:
             result = _json.loads(resp.read().decode())
-        generated = result["content"][0]["text"]
+        generated = result["candidates"][0]["content"]["parts"][0]["text"]
         logger.info("カイポケ記録 AI生成完了")
         return generated
     except Exception as e:
