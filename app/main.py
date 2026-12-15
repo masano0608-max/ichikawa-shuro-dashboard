@@ -536,7 +536,7 @@ def _generate_kaipoke_record(nursing_note: str, consultation: Optional[str] = No
         "generationConfig": {"maxOutputTokens": 1500},
     }).encode("utf-8")
 
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key={api_key}"
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key={api_key}"
     req = urllib.request.Request(
         url,
         data=payload,
