@@ -569,7 +569,7 @@ def api_houkoku(body: HoukokuRequest):
     if over_30:
         color = 0xDC2626  # 赤
     elif has_consult:
-        color = 0xD97706  # 黄
+        color = 0xFBBF24  # 黄
     else:
         color = 0x3A9D6E  # 緑
 
