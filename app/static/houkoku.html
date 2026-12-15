@@ -137,6 +137,16 @@ textarea{resize:vertical;min-height:100px;line-height:1.6}
 <!-- ── 入力フォーム ── -->
 <div class="main" id="formScreen">
 
+  <!-- 報告者 -->
+  <div class="card">
+    <div class="card-label">報告者</div>
+    <select id="reporter">
+      <option value="">選択してください</option>
+      <option value="滝田">滝田</option>
+      <option value="劉">劉</option>
+    </select>
+  </div>
+
   <!-- ① 訪問日時 -->
   <div class="card">
     <div class="card-label"><span class="num">1</span>訪問日時</div>
@@ -213,6 +223,7 @@ textarea{resize:vertical;min-height:100px;line-height:1.6}
   </div>
 
   <button class="new-btn" onclick="resetForm()">新しい報告を作成</button>
+  <a class="new-btn" href="/ippo/houkoku-list" style="display:block;text-align:center;text-decoration:none;margin-top:8px">過去の報告を見る</a>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -266,12 +277,14 @@ consultArea.addEventListener('input', () => {
 
 // ── 送信 ──
 async function submit() {
+  const reporter = document.getElementById('reporter').value;
   const date = document.getElementById('visitDate').value;
   const time = document.getElementById('visitTime').value;
   const stay = parseInt(stayInput.value);
   const note = document.getElementById('nursingNote').value.trim();
   const consult = consultArea.value.trim();
 
+  if (!reporter) { alert('報告者を選択してください'); return; }
   if (!date || !time) { alert('訪問日時を入力してください'); return; }
   if (!stay || stay < 1) { alert('滞在時間を選択してください'); return; }
   if (!note) { alert('実施した看護内容を入力してください'); return; }
@@ -287,6 +300,7 @@ async function submit() {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
+        reporter: reporter,
         visit_date: date,
         visit_time: time,
         stay_minutes: stay,

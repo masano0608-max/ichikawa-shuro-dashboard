@@ -33,6 +33,9 @@ from app.database import (
     get_recruits,
     save_survey,
     get_surveys,
+    save_houkoku,
+    get_houkoku_all,
+    get_houkoku_by_reporter,
 )
 from app.scheduler import run_houmon_update, start_scheduler, stop_scheduler
 from app.fetcher_houmon import fetch_houmon_comparison
@@ -491,6 +494,7 @@ class GanttSaveRequest(BaseModel):
 
 
 class HoukokuRequest(BaseModel):
+    reporter: str
     visit_date: str
     visit_time: str
     stay_minutes: int
@@ -605,7 +609,18 @@ def api_houkoku(body: HoukokuRequest):
     # カイポケ用テキスト生成（Claude APIで整形）
     kaipoke_text = _generate_kaipoke_record(body.nursing_note, body.consultation)
 
+    # DB保存
+    save_houkoku(body.reporter, body.visit_date, body.visit_time,
+                 body.stay_minutes, body.nursing_note, body.consultation, kaipoke_text)
+
     return {"ok": True, "discord_sent": discord_sent, "kaipoke_text": kaipoke_text}
+
+
+@app.get("/api/houkoku/list")
+def api_houkoku_list(reporter: Optional[str] = None):
+    if reporter:
+        return get_houkoku_by_reporter(reporter)
+    return get_houkoku_all()
 
 
 @app.put("/api/gantt")
@@ -729,6 +744,12 @@ async def houmon_simulator(request: Request):
 @app.get("/ippo/houkoku", response_class=HTMLResponse)
 async def ippo_houkoku():
     with open("app/static/houkoku.html", encoding="utf-8") as f:
+        return f.read()
+
+
+@app.get("/ippo/houkoku-list", response_class=HTMLResponse)
+async def ippo_houkoku_list():
+    with open("app/static/houkoku-list.html", encoding="utf-8") as f:
         return f.read()
 
 

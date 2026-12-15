@@ -83,6 +83,18 @@ def init_db():
             created_at TEXT DEFAULT (datetime('now','localtime'))
         );
 
+        CREATE TABLE IF NOT EXISTS houkoku_reports (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            reporter TEXT NOT NULL,
+            visit_date TEXT NOT NULL,
+            visit_time TEXT NOT NULL,
+            stay_minutes INTEGER NOT NULL,
+            nursing_note TEXT NOT NULL,
+            consultation TEXT,
+            kaipoke_text TEXT,
+            created_at TEXT DEFAULT (datetime('now','localtime'))
+        );
+
         CREATE TABLE IF NOT EXISTS survey_submissions (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             name TEXT NOT NULL,
@@ -317,6 +329,33 @@ def save_survey(name: str, phone: str, email: str, desired_salary: str,
             "INSERT INTO survey_submissions (name, phone, email, desired_salary, desired_type, form_data, file_path, file_original_name) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
             (name, phone, email, desired_salary, desired_type, form_data, file_path, file_original_name)
         )
+
+
+def save_houkoku(reporter: str, visit_date: str, visit_time: str,
+                 stay_minutes: int, nursing_note: str,
+                 consultation: Optional[str], kaipoke_text: str):
+    with get_conn() as conn:
+        conn.execute(
+            "INSERT INTO houkoku_reports (reporter, visit_date, visit_time, stay_minutes, nursing_note, consultation, kaipoke_text) VALUES (?, ?, ?, ?, ?, ?, ?)",
+            (reporter, visit_date, visit_time, stay_minutes, nursing_note, consultation, kaipoke_text)
+        )
+
+
+def get_houkoku_all():
+    with get_conn() as conn:
+        rows = conn.execute(
+            "SELECT * FROM houkoku_reports ORDER BY created_at DESC"
+        ).fetchall()
+        return [dict(r) for r in rows]
+
+
+def get_houkoku_by_reporter(reporter: str):
+    with get_conn() as conn:
+        rows = conn.execute(
+            "SELECT * FROM houkoku_reports WHERE reporter=? ORDER BY created_at DESC",
+            (reporter,)
+        ).fetchall()
+        return [dict(r) for r in rows]
 
 
 def get_surveys():
