@@ -496,6 +496,7 @@ class GanttSaveRequest(BaseModel):
 class HoukokuRequest(BaseModel):
     reporter: str
     client_name: str = ""
+    visit_type: str = "psychiatric"  # "psychiatric" or "physical"
     visit_date: str
     visit_time: str
     stay_minutes: int
@@ -521,25 +522,42 @@ SOAP_SYSTEM_PROMPT = (
     "- 余計な前置き・説明は不要。SOAP本文のみ出力する"
 )
 
+PSYCHIATRIC_SYSTEM_PROMPT = (
+    "あなたは精神科訪問看護の看護記録を整形するアシスタントです。\n"
+    "スタッフが入力したざっくりしたメモを、カイポケの精神科訪問看護記録の各項目に振り分けて整えてください。\n\n"
+    "【出力フォーマット（JSON）】\n"
+    "以下のJSON形式で出力してください。各項目はメモの内容から該当するものを記録体で記載します。\n"
+    "該当する情報がメモにない項目は空文字にしてください。\n"
+    "{\n"
+    '  "daily_rhythm": "生活リズムの確立に関する記録",\n'
+    '  "life_skills": "家事能力、社会技能等の獲得に関する記録",\n'
+    '  "relationships": "対人関係の改善（家族含む）に関する記録",\n'
+    '  "social_resources": "社会資源活用の支援に関する記録",\n'
+    '  "medication": "薬物療法継続への援助に関する記録",\n'
+    '  "physical_complication": "身体合併症の発症・悪化の防止に関する記録",\n'
+    '  "other": "その他の記録",\n'
+    '  "gaf": GAFスコア（1-100の整数。判定できない場合は0）\n'
+    "}\n\n"
+    "【ルール】\n"
+    "- メモにない情報は絶対に捏造しない\n"
+    "- メモの内容を忠実に各項目に振り分け、文章として整える\n"
+    "- 「〜である。」「〜と考えられる。」のように記録体で書く\n"
+    "- GAFスコアはメモの内容から推定する。睡眠・食事・服薬・対人関係・就労状況などを総合的に判断する\n"
+    "- 余計な前置き・説明は不要。JSON本文のみ出力する"
+)
 
-def _generate_kaipoke_record(nursing_note: str, consultation: Optional[str] = None) -> str:
-    """ざっくりメモからカイポケ観察記録用のSOAP形式テキストを生成"""
+
+def _call_gemini(system_prompt: str, user_text: str, max_tokens: int = 1500) -> Optional[str]:
+    """Gemini APIを呼び出す共通関数"""
     api_key = os.environ.get("GEMINI_API_KEY", "")
     if not api_key:
         logger.warning("GEMINI_API_KEY が未設定のためAI整形をスキップ")
-        lines = [nursing_note]
-        if consultation and consultation.strip():
-            lines += ["", f"【相談事項】{consultation}"]
-        return "\n".join(lines)
-
-    prompt_text = nursing_note
-    if consultation and consultation.strip():
-        prompt_text += f"\n\n相談したいこと: {consultation}"
+        return None
 
     payload = _json.dumps({
-        "contents": [{"parts": [{"text": prompt_text}]}],
-        "systemInstruction": {"parts": [{"text": SOAP_SYSTEM_PROMPT}]},
-        "generationConfig": {"maxOutputTokens": 1500},
+        "contents": [{"parts": [{"text": user_text}]}],
+        "systemInstruction": {"parts": [{"text": system_prompt}]},
+        "generationConfig": {"maxOutputTokens": max_tokens},
     }).encode("utf-8")
 
     url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key={api_key}"
@@ -551,15 +569,59 @@ def _generate_kaipoke_record(nursing_note: str, consultation: Optional[str] = No
     try:
         with urllib.request.urlopen(req, timeout=30) as resp:
             result = _json.loads(resp.read().decode())
-        generated = result["candidates"][0]["content"]["parts"][0]["text"]
+        return result["candidates"][0]["content"]["parts"][0]["text"]
+    except Exception as e:
+        logger.error(f"Gemini API呼び出し失敗: {e}")
+        return None
+
+
+def _generate_kaipoke_record(nursing_note: str, consultation: Optional[str] = None) -> str:
+    """ざっくりメモからカイポケ観察記録用のSOAP形式テキストを生成"""
+    prompt_text = nursing_note
+    if consultation and consultation.strip():
+        prompt_text += f"\n\n相談したいこと: {consultation}"
+
+    generated = _call_gemini(SOAP_SYSTEM_PROMPT, prompt_text)
+    if generated:
         logger.info("カイポケ記録 AI生成完了")
         return generated
-    except Exception as e:
-        logger.error(f"カイポケ記録 AI生成失敗: {e}")
-        lines = [nursing_note]
-        if consultation and consultation.strip():
-            lines += ["", f"【相談事項】{consultation}"]
-        return "\n".join(lines)
+
+    lines = [nursing_note]
+    if consultation and consultation.strip():
+        lines += ["", f"【相談事項】{consultation}"]
+    return "\n".join(lines)
+
+
+def _generate_psychiatric_record(nursing_note: str, consultation: Optional[str] = None) -> dict:
+    """ざっくりメモから精神科訪問看護7項目+GAFを生成"""
+    prompt_text = nursing_note
+    if consultation and consultation.strip():
+        prompt_text += f"\n\n相談したいこと: {consultation}"
+
+    generated = _call_gemini(PSYCHIATRIC_SYSTEM_PROMPT, prompt_text, max_tokens=2000)
+    if generated:
+        try:
+            # ```json ... ``` で囲まれている場合を除去
+            text = generated.strip()
+            if text.startswith("```"):
+                text = text.split("\n", 1)[1]
+                text = text.rsplit("```", 1)[0]
+            parsed = _json.loads(text)
+            logger.info("精神科記録 AI生成完了")
+            return parsed
+        except Exception as e:
+            logger.error(f"精神科記録 JSONパース失敗: {e}")
+
+    return {
+        "daily_rhythm": "",
+        "life_skills": "",
+        "relationships": "",
+        "social_resources": "",
+        "medication": "",
+        "physical_complication": "",
+        "other": nursing_note,
+        "gaf": 0,
+    }
 
 
 @app.post("/api/houkoku")
@@ -578,12 +640,35 @@ def api_houkoku(body: HoukokuRequest):
     # カイポケ用テキスト生成（AI整形）
     kaipoke_text = _generate_kaipoke_record(body.nursing_note, body.consultation)
 
+    # 精神科の場合は追加で7項目+GAFを生成
+    psych_record = None
+    if body.visit_type == "psychiatric":
+        psych_record = _generate_psychiatric_record(body.nursing_note, body.consultation)
+
+    type_label = "精神科" if body.visit_type == "psychiatric" else "身体科"
     fields = [
         {"name": "👤 利用者", "value": body.client_name or "（未入力）", "inline": True},
+        {"name": "🏥 種別", "value": type_label, "inline": True},
         {"name": "📅 訪問日時", "value": f"{body.visit_date} {body.visit_time}", "inline": True},
         {"name": "⏱ 滞在時間", "value": f"{body.stay_minutes}分" + (" ⚠超過" if over_30 else ""), "inline": True},
-        {"name": "📝 看護記録", "value": kaipoke_text[:1024], "inline": False},
+        {"name": "📝 看護記録（SOAP）", "value": kaipoke_text[:1024], "inline": False},
     ]
+    if psych_record:
+        psych_items = {
+            "生活リズムの確立": psych_record.get("daily_rhythm", ""),
+            "家事能力・社会技能等の獲得": psych_record.get("life_skills", ""),
+            "対人関係の改善": psych_record.get("relationships", ""),
+            "社会資源活用の支援": psych_record.get("social_resources", ""),
+            "薬物療法継続への援助": psych_record.get("medication", ""),
+            "身体合併症の発症・悪化の防止": psych_record.get("physical_complication", ""),
+            "その他": psych_record.get("other", ""),
+        }
+        psych_lines = [f"・{k}: {v}" for k, v in psych_items.items() if v]
+        gaf = psych_record.get("gaf", 0)
+        if psych_lines:
+            fields.append({"name": "🧠 精神科記録", "value": "\n".join(psych_lines)[:1024], "inline": False})
+        if gaf:
+            fields.append({"name": "📊 GAF", "value": f"{gaf}点", "inline": True})
     if has_consult:
         fields.append({"name": "💬 相談したいこと、悩んでいること", "value": body.consultation[:1024], "inline": False})
 
@@ -614,11 +699,16 @@ def api_houkoku(body: HoukokuRequest):
         logger.warning("DISCORD_WEBHOOK_HOUKOKU が未設定のためDiscord送信をスキップ")
 
     # DB保存
+    psych_json = _json.dumps(psych_record, ensure_ascii=False) if psych_record else None
     save_houkoku(body.reporter, body.visit_date, body.visit_time,
                  body.stay_minutes, body.nursing_note, body.consultation, kaipoke_text,
-                 client_name=body.client_name)
+                 client_name=body.client_name, visit_type=body.visit_type,
+                 psychiatric_record=psych_json)
 
-    return {"ok": True, "discord_sent": discord_sent, "kaipoke_text": kaipoke_text}
+    result = {"ok": True, "discord_sent": discord_sent, "kaipoke_text": kaipoke_text}
+    if psych_record:
+        result["psychiatric_record"] = psych_record
+    return result
 
 
 @app.get("/api/houkoku/list")

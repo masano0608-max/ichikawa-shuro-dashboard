@@ -87,12 +87,14 @@ def init_db():
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             reporter TEXT NOT NULL,
             client_name TEXT DEFAULT '',
+            visit_type TEXT DEFAULT 'psychiatric',
             visit_date TEXT NOT NULL,
             visit_time TEXT NOT NULL,
             stay_minutes INTEGER NOT NULL,
             nursing_note TEXT NOT NULL,
             consultation TEXT,
             kaipoke_text TEXT,
+            psychiatric_record TEXT,
             created_at TEXT DEFAULT (datetime('now','localtime'))
         );
 
@@ -110,11 +112,16 @@ def init_db():
         );
         """)
 
-        # マイグレーション: houkoku_reports に client_name カラム追加
-        try:
-            conn.execute("ALTER TABLE houkoku_reports ADD COLUMN client_name TEXT DEFAULT ''")
-        except sqlite3.OperationalError:
-            pass  # 既に存在する場合は無視
+        # マイグレーション: houkoku_reports に新カラム追加
+        for col, default in [
+            ("client_name", "''"),
+            ("visit_type", "'psychiatric'"),
+            ("psychiatric_record", "NULL"),
+        ]:
+            try:
+                conn.execute(f"ALTER TABLE houkoku_reports ADD COLUMN {col} TEXT DEFAULT {default}")
+            except sqlite3.OperationalError:
+                pass  # 既に存在する場合は無視
 
 
 @contextmanager
@@ -341,11 +348,12 @@ def save_survey(name: str, phone: str, email: str, desired_salary: str,
 def save_houkoku(reporter: str, visit_date: str, visit_time: str,
                  stay_minutes: int, nursing_note: str,
                  consultation: Optional[str], kaipoke_text: str,
-                 client_name: str = ""):
+                 client_name: str = "", visit_type: str = "psychiatric",
+                 psychiatric_record: Optional[str] = None):
     with get_conn() as conn:
         conn.execute(
-            "INSERT INTO houkoku_reports (reporter, client_name, visit_date, visit_time, stay_minutes, nursing_note, consultation, kaipoke_text) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
-            (reporter, client_name, visit_date, visit_time, stay_minutes, nursing_note, consultation, kaipoke_text)
+            "INSERT INTO houkoku_reports (reporter, client_name, visit_type, visit_date, visit_time, stay_minutes, nursing_note, consultation, kaipoke_text, psychiatric_record) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+            (reporter, client_name, visit_type, visit_date, visit_time, stay_minutes, nursing_note, consultation, kaipoke_text, psychiatric_record)
         )
 
 

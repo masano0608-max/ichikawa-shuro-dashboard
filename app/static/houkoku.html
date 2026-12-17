@@ -116,6 +116,28 @@ textarea{resize:vertical;min-height:100px;line-height:1.6}
 }
 .toast.show{transform:translateX(-50%) translateY(0)}
 
+/* ── Psych record items ── */
+.psych-item{margin-bottom:12px}
+.psych-item-label{font-size:.8rem;font-weight:600;color:var(--muted);margin-bottom:4px}
+.psych-item-row{display:flex;align-items:flex-start;gap:8px}
+.psych-item-text{
+  flex:1;background:var(--bg);border:1.5px solid var(--border);border-radius:10px;
+  padding:10px 12px;font-size:.88rem;line-height:1.6;color:var(--text);min-height:40px;
+  white-space:pre-wrap;word-wrap:break-word;
+}
+.psych-item-text.empty{color:var(--muted);font-style:italic}
+.psych-copy-btn{
+  padding:6px 12px;border:none;border-radius:8px;
+  background:var(--pri);color:#fff;font-size:.75rem;font-weight:600;
+  font-family:inherit;cursor:pointer;white-space:nowrap;flex-shrink:0;
+}
+.psych-copy-btn:hover{opacity:.85}
+.gaf-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:8px 16px;border-radius:12px;font-size:1rem;font-weight:700;
+  background:var(--pri-l);color:var(--pri);
+}
+
 /* ── Loading ── */
 .loading{display:none;text-align:center;padding:20px}
 .spinner{width:36px;height:36px;border:3px solid var(--border);border-top-color:var(--pri);border-radius:50%;animation:spin .6s linear infinite;margin:0 auto 10px}
@@ -152,6 +174,15 @@ textarea{resize:vertical;min-height:100px;line-height:1.6}
   <div class="card">
     <div class="card-label">利用者名</div>
     <input type="text" id="clientName" placeholder="利用者のお名前を入力">
+  </div>
+
+  <!-- 訪問種別 -->
+  <div class="card">
+    <div class="card-label">訪問種別</div>
+    <div class="quick-btns">
+      <button type="button" class="quick-btn active" id="typePsych" onclick="setVisitType('psychiatric')">精神科</button>
+      <button type="button" class="quick-btn" id="typePhys" onclick="setVisitType('physical')">身体科</button>
+    </div>
   </div>
 
   <!-- ① 訪問日時 -->
@@ -222,11 +253,16 @@ textarea{resize:vertical;min-height:100px;line-height:1.6}
   </div>
 
   <div class="card">
-    <div class="card-label">📋 カイポケ用テキスト（AI生成）</div>
+    <div class="card-label">📋 観察記録 SOAP（AI生成）</div>
     <div class="copy-area">
       <pre id="kaipokeText"></pre>
-      <button class="copy-btn" onclick="copyKaipoke()">コピー</button>
+      <button class="copy-btn" onclick="copyText('kaipokeText')">コピー</button>
     </div>
+  </div>
+
+  <div class="card" id="psychCard" style="display:none">
+    <div class="card-label">🧠 精神科記録（AI生成）</div>
+    <div id="psychItems"></div>
   </div>
 
   <button class="new-btn" onclick="resetForm()">新しい報告を作成</button>
@@ -236,6 +272,14 @@ textarea{resize:vertical;min-height:100px;line-height:1.6}
 <div class="toast" id="toast"></div>
 
 <script>
+// ── 訪問種別 ──
+let visitType = 'psychiatric';
+function setVisitType(type) {
+  visitType = type;
+  document.getElementById('typePsych').classList.toggle('active', type === 'psychiatric');
+  document.getElementById('typePhys').classList.toggle('active', type === 'physical');
+}
+
 // ── 初期値セット ──
 (function init() {
   const now = new Date();
@@ -310,6 +354,7 @@ async function submit() {
       body: JSON.stringify({
         reporter: reporter,
         client_name: clientName,
+        visit_type: visitType,
         visit_date: date,
         visit_time: time,
         stay_minutes: stay,
@@ -329,6 +374,16 @@ async function submit() {
 }
 
 // ── 完了画面 ──
+const PSYCH_LABELS = {
+  daily_rhythm: '生活リズムの確立',
+  life_skills: '家事能力、社会技能等の獲得',
+  relationships: '対人関係の改善（家族含む）',
+  social_resources: '社会資源活用の支援',
+  medication: '薬物療法継続への援助',
+  physical_complication: '身体合併症の発症・悪化の防止',
+  other: 'その他',
+};
+
 function showResult(data) {
   document.getElementById('formScreen').style.display = 'none';
   const rs = document.getElementById('resultScreen');
@@ -344,11 +399,42 @@ function showResult(data) {
 
   // カイポケテキスト
   document.getElementById('kaipokeText').textContent = data.kaipoke_text;
+
+  // 精神科記録
+  const psychCard = document.getElementById('psychCard');
+  const psychItems = document.getElementById('psychItems');
+  if (data.psychiatric_record) {
+    const pr = data.psychiatric_record;
+    let html = '';
+    for (const [key, label] of Object.entries(PSYCH_LABELS)) {
+      const val = pr[key] || '';
+      html += `
+        <div class="psych-item">
+          <div class="psych-item-label">${label}</div>
+          <div class="psych-item-row">
+            <div class="psych-item-text ${val ? '' : 'empty'}" id="psych-${key}">${val || '（該当なし）'}</div>
+            ${val ? `<button class="psych-copy-btn" onclick="copyPsychItem('psych-${key}')">コピー</button>` : ''}
+          </div>
+        </div>`;
+    }
+    if (pr.gaf) {
+      html += `<div class="psych-item"><div class="psych-item-label">GAF</div><div class="gaf-badge">${pr.gaf}点</div></div>`;
+    }
+    psychItems.innerHTML = html;
+    psychCard.style.display = '';
+  } else {
+    psychCard.style.display = 'none';
+  }
 }
 
 // ── コピー ──
-function copyKaipoke() {
-  const text = document.getElementById('kaipokeText').textContent;
+function copyText(id) {
+  const text = document.getElementById(id).textContent;
+  navigator.clipboard.writeText(text).then(() => showToast('コピーしました'));
+}
+
+function copyPsychItem(id) {
+  const text = document.getElementById(id).textContent;
   navigator.clipboard.writeText(text).then(() => showToast('コピーしました'));
 }
 
@@ -369,6 +455,7 @@ function resetForm() {
 
   // フォームリセット
   document.getElementById('clientName').value = '';
+  setVisitType('psychiatric');
   stayInput.value = '';
   document.getElementById('nursingNote').value = '';
   consultArea.value = '';
