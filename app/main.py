@@ -857,6 +857,12 @@ async def ippo_houkoku_list():
         return f.read()
 
 
+@app.get("/ippo/houkoku-manual", response_class=HTMLResponse)
+async def ippo_houkoku_manual():
+    with open("app/static/houkoku-manual.html", encoding="utf-8") as f:
+        return f.read()
+
+
 @app.get("/ippo/ryoukin", response_class=HTMLResponse)
 async def ippo_ryoukin():
     with open("app/static/ryoukin-keisan.html", encoding="utf-8") as f:

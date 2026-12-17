@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>操作マニュアル | 訪問報告システム</title>
+<link rel="icon" href="/static/images/favicon-ippo.png">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--pri:#3a9d6e;--pri-l:#e8f8ef;--pri-d:#2d7a56;--text:#2d3748;--text2:#4a5568;--muted:#718096;--border:#e2e8f0;--bg:#f7faf8;--card:#fff;--radius:16px;--shadow:0 1px 3px rgba(0,0,0,.06),0 1px 2px rgba(0,0,0,.04);--shadow-lg:0 4px 16px rgba(0,0,0,.08)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Noto Sans JP',sans-serif;background:#fff;color:var(--text);line-height:1.8}
+
+/* ── Hero ── */
+.hero{background:linear-gradient(135deg,#2d7a56 0%,#3a9d6e 50%,#5ec492 100%);color:#fff;padding:48px 24px;text-align:center}
+.hero-inner{max-width:640px;margin:0 auto}
+.hero-icon{width:64px;height:64px;border-radius:16px;background:#fff;padding:4px;margin:0 auto 16px}
+.hero h1{font-size:1.6rem;font-weight:900;margin-bottom:8px}
+.hero p{font-size:.95rem;opacity:.9}
+.hero-badges{display:flex;gap:8px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+.hero-badge{background:rgba(255,255,255,.2);padding:6px 14px;border-radius:20px;font-size:.8rem;font-weight:600}
+
+/* ── Container ── */
+.container{max-width:720px;margin:0 auto;padding:0 20px 80px}
+
+/* ── TOC ── */
+.toc{background:var(--pri-l);border-radius:var(--radius);padding:24px;margin:32px 0}
+.toc h2{font-size:1rem;font-weight:700;color:var(--pri-d);margin-bottom:12px}
+.toc ol{padding-left:20px}
+.toc li{margin-bottom:6px}
+.toc a{color:var(--pri-d);text-decoration:none;font-weight:500;font-size:.95rem}
+.toc a:hover{text-decoration:underline}
+
+/* ── Section ── */
+.section{margin-top:48px}
+.section-num{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:var(--pri);color:#fff;font-size:1rem;font-weight:900;margin-bottom:12px}
+.section h2{font-size:1.3rem;font-weight:700;margin-bottom:16px;padding-bottom:8px;border-bottom:2px solid var(--pri-l)}
+
+/* ── Step ── */
+.step{display:flex;gap:16px;margin-bottom:28px;align-items:flex-start}
+.step-badge{flex-shrink:0;width:32px;height:32px;border-radius:50%;background:var(--pri);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.85rem;font-weight:700;margin-top:2px}
+.step-body{flex:1}
+.step-body h3{font-size:1rem;font-weight:700;margin-bottom:4px}
+.step-body p{font-size:.9rem;color:var(--text2)}
+
+/* ── Mock UI ── */
+.mock{background:var(--bg);border:2px solid var(--border);border-radius:14px;padding:16px;margin:12px 0;position:relative}
+.mock::before{content:'画面イメージ';position:absolute;top:-10px;left:14px;background:var(--bg);padding:0 8px;font-size:.7rem;color:var(--muted);font-weight:600}
+.mock-label{font-size:.8rem;font-weight:600;color:var(--text2);margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.mock-label .dot{width:18px;height:18px;border-radius:50%;background:var(--pri);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:.65rem;font-weight:700}
+.mock-select{width:100%;padding:10px 12px;border:1.5px solid var(--border);border-radius:10px;background:#fff;font-size:.9rem;color:var(--text);font-family:inherit}
+.mock-input{width:100%;padding:10px 12px;border:1.5px solid var(--border);border-radius:10px;background:#fff;font-size:.9rem;color:var(--muted);font-family:inherit}
+.mock-textarea{width:100%;padding:10px 12px;border:1.5px solid var(--border);border-radius:10px;background:#fff;font-size:.85rem;color:var(--text);font-family:inherit;min-height:80px;line-height:1.6;resize:none}
+.mock-row{display:flex;gap:8px}
+.mock-row>*{flex:1}
+.mock-btns{display:flex;gap:6px}
+.mock-btn{padding:7px 14px;border:1.5px solid var(--border);border-radius:8px;background:#fff;font-size:.85rem;font-weight:500;color:var(--text2)}
+.mock-btn.active{background:var(--pri);color:#fff;border-color:var(--pri)}
+.mock-submit{width:100%;padding:14px;border:none;border-radius:12px;background:linear-gradient(135deg,var(--pri-d),var(--pri));color:#fff;font-size:1rem;font-weight:700;font-family:inherit;margin-top:8px}
+.mock-alert-red{background:#fef2f2;color:#dc2626;border:1px solid #fecaca;padding:8px 12px;border-radius:8px;font-size:.8rem;font-weight:500;margin-top:6px}
+.mock-alert-yellow{background:#fffbeb;color:#d97706;border:1px solid #fde68a;padding:8px 12px;border-radius:8px;font-size:.8rem;font-weight:500;margin-top:6px}
+.mock-alert-green{background:#f0fdf4;color:#16a34a;border:1px solid #bbf7d0;padding:8px 12px;border-radius:8px;font-size:.8rem;font-weight:500;margin-top:6px}
+
+/* ── Mock result ── */
+.mock-result{background:#f0fdf4;border:2px solid #bbf7d0;border-radius:14px;padding:16px;margin:12px 0;position:relative}
+.mock-result::before{content:'完了画面イメージ';position:absolute;top:-10px;left:14px;background:#f0fdf4;padding:0 8px;font-size:.7rem;color:var(--pri);font-weight:600}
+.mock-result-header{text-align:center;margin-bottom:12px}
+.mock-result-header .icon{font-size:2rem}
+.mock-result-header h4{font-size:1rem;font-weight:700;color:var(--pri)}
+.mock-soap{background:#fff;border:1.5px solid var(--border);border-radius:10px;padding:12px;font-size:.82rem;line-height:1.7;color:var(--text);position:relative;margin-bottom:10px}
+.mock-copy{position:absolute;top:6px;right:6px;padding:5px 10px;border:none;border-radius:6px;background:var(--pri);color:#fff;font-size:.7rem;font-weight:600}
+.mock-psych-item{margin-bottom:8px}
+.mock-psych-label{font-size:.75rem;font-weight:600;color:var(--muted);margin-bottom:2px}
+.mock-psych-row{display:flex;align-items:flex-start;gap:6px}
+.mock-psych-text{flex:1;background:var(--bg);border:1.5px solid var(--border);border-radius:8px;padding:8px 10px;font-size:.8rem;line-height:1.5;color:var(--text)}
+.mock-psych-copy{padding:4px 8px;border:none;border-radius:6px;background:var(--pri);color:#fff;font-size:.65rem;font-weight:600;flex-shrink:0}
+.mock-gaf{display:inline-flex;align-items:center;gap:4px;padding:6px 12px;border-radius:10px;font-size:.9rem;font-weight:700;background:var(--pri-l);color:var(--pri)}
+
+/* ── Callout ── */
+.callout{border-radius:12px;padding:16px 18px;margin:16px 0;font-size:.9rem}
+.callout-tip{background:#f0fdf4;border-left:4px solid var(--pri)}
+.callout-tip::before{content:'💡 ポイント';display:block;font-weight:700;color:var(--pri);margin-bottom:4px;font-size:.85rem}
+.callout-warn{background:#fffbeb;border-left:4px solid #d97706}
+.callout-warn::before{content:'⚠ 注意';display:block;font-weight:700;color:#d97706;margin-bottom:4px;font-size:.85rem}
+.callout-info{background:#eff6ff;border-left:4px solid #3b82f6}
+.callout-info::before{content:'ℹ 補足';display:block;font-weight:700;color:#3b82f6;margin-bottom:4px;font-size:.85rem}
+
+/* ── Arrow annotation ── */
+.arrow-note{display:flex;align-items:flex-start;gap:8px;margin:8px 0 8px 8px;font-size:.82rem;color:var(--pri-d);font-weight:500}
+.arrow-note::before{content:'👆';font-size:1rem;flex-shrink:0}
+
+/* ── Compare table ── */
+.compare{width:100%;border-collapse:collapse;margin:16px 0;font-size:.88rem}
+.compare th{background:var(--pri);color:#fff;padding:10px 14px;text-align:left;font-weight:600}
+.compare td{padding:10px 14px;border-bottom:1px solid var(--border)}
+.compare tr:nth-child(even) td{background:var(--bg)}
+.compare .mark{color:var(--pri);font-weight:700}
+.compare .dim{color:var(--muted)}
+
+/* ── PIN table ── */
+.pin-table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.88rem}
+.pin-table th{background:var(--pri-l);color:var(--pri-d);padding:10px 14px;text-align:left;font-weight:600}
+.pin-table td{padding:10px 14px;border-bottom:1px solid var(--border)}
+
+/* ── FAQ ── */
+.faq{margin-bottom:16px}
+.faq-q{font-weight:700;font-size:.95rem;margin-bottom:4px;display:flex;gap:8px;align-items:flex-start}
+.faq-q::before{content:'Q';display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--pri);color:#fff;font-size:.75rem;font-weight:700;flex-shrink:0;margin-top:2px}
+.faq-a{font-size:.9rem;color:var(--text2);padding-left:32px;margin-bottom:4px}
+
+/* ── Flow diagram ── */
+.flow{display:flex;align-items:center;justify-content:center;gap:0;margin:24px 0;flex-wrap:wrap}
+.flow-step{background:var(--pri-l);border:2px solid var(--pri);border-radius:12px;padding:12px 16px;text-align:center;min-width:120px}
+.flow-step-title{font-size:.75rem;font-weight:700;color:var(--pri-d)}
+.flow-step-desc{font-size:.7rem;color:var(--text2);margin-top:2px}
+.flow-arrow{font-size:1.5rem;color:var(--pri);padding:0 4px;flex-shrink:0}
+
+/* ── Footer ── */
+.manual-footer{text-align:center;padding:32px 20px;color:var(--muted);font-size:.8rem;border-top:1px solid var(--border);margin-top:48px}
+
+/* ── Responsive ── */
+@media(max-width:480px){
+  .hero h1{font-size:1.3rem}
+  .step{flex-direction:column;gap:8px}
+  .flow{flex-direction:column}
+  .flow-arrow{transform:rotate(90deg)}
+}
+</style>
+</head>
+<body>
+
+<!-- ══ Hero ══ -->
+<div class="hero">
+  <div class="hero-inner">
+    <img class="hero-icon" src="/static/images/logo-ippo-icon.png" alt="いっぽ">
+    <h1>訪問報告システム<br>操作マニュアル</h1>
+    <p>訪問看護ステーション いっぽ</p>
+    <div class="hero-badges">
+      <span class="hero-badge">スマホ対応</span>
+      <span class="hero-badge">AI自動生成</span>
+      <span class="hero-badge">Discord連携</span>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+<!-- ══ TOC ══ -->
+<div class="toc">
+  <h2>もくじ</h2>
+  <ol>
+    <li><a href="#overview">このシステムでできること</a></li>
+    <li><a href="#flow">全体の流れ</a></li>
+    <li><a href="#howto">報告の作成手順</a></li>
+    <li><a href="#types">精神科と身体科のちがい</a></li>
+    <li><a href="#result">完了画面の使い方</a></li>
+    <li><a href="#history">過去の報告を見る</a></li>
+    <li><a href="#faq">よくある質問</a></li>
+  </ol>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<div class="section" id="overview">
+  <div class="section-num">1</div>
+  <h2>このシステムでできること</h2>
+  <p>訪問が終わったら、スマホから<strong>ざっくりメモ</strong>を入力して送信するだけ。あとはAIが自動でやってくれます。</p>
+
+  <div class="callout callout-tip">
+    <strong>スタッフがやること：</strong>メモを入力して送信ボタンを押すだけ<br>
+    <strong>AIがやること：</strong>SOAP形式の看護記録 + 精神科7項目 + GAFスコアを自動生成
+  </div>
+
+  <p>生成された記録は<strong>カイポケにコピー＆ペースト</strong>するだけで入力が完了します。報告はDiscordにも自動投稿されるので、管理者にリアルタイムで共有されます。</p>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<div class="section" id="flow">
+  <div class="section-num">2</div>
+  <h2>全体の流れ</h2>
+
+  <div class="flow">
+    <div class="flow-step">
+      <div class="flow-step-title">訪問終了</div>
+      <div class="flow-step-desc">利用者さんのお宅を出る</div>
+    </div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step">
+      <div class="flow-step-title">メモ入力</div>
+      <div class="flow-step-desc">スマホで報告画面を開く</div>
+    </div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step">
+      <div class="flow-step-title">送信</div>
+      <div class="flow-step-desc">AIが記録を自動生成</div>
+    </div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step">
+      <div class="flow-step-title">コピペ</div>
+      <div class="flow-step-desc">カイポケに貼り付け</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<div class="section" id="howto">
+  <div class="section-num">3</div>
+  <h2>報告の作成手順</h2>
+
+  <p style="margin-bottom:20px">下記URLにスマホまたはPCのブラウザからアクセスしてください。ブックマークしておくと便利です。</p>
+
+  <div class="callout callout-info">
+    <strong>報告画面URL：</strong><br>
+    <a href="/ippo/houkoku" style="color:#3b82f6;word-break:break-all">https://ichikawa-shuro-dashboard.onrender.com/ippo/houkoku</a>
+  </div>
+
+  <!-- Step 1 -->
+  <div class="step">
+    <div class="step-badge">1</div>
+    <div class="step-body">
+      <h3>報告者を選ぶ</h3>
+      <p>プルダウンから自分の名前を選択します。</p>
+      <div class="mock">
+        <div class="mock-label">報告者</div>
+        <div class="mock-select" style="color:var(--text)">滝田 ▾</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Step 2 -->
+  <div class="step">
+    <div class="step-badge">2</div>
+    <div class="step-body">
+      <h3>利用者名を入力する</h3>
+      <p>訪問した利用者さんのお名前を入力します。</p>
+      <div class="mock">
+        <div class="mock-label">利用者名</div>
+        <div class="mock-input" style="color:var(--text)">山田 太郎</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Step 3 -->
+  <div class="step">
+    <div class="step-badge">3</div>
+    <div class="step-body">
+      <h3>訪問種別を選ぶ</h3>
+      <p>「精神科」か「身体科」をタップして選びます。<br><strong>精神科がデフォルト</strong>で選ばれています。身体科の場合のみ切り替えてください。</p>
+      <div class="mock">
+        <div class="mock-label">訪問種別</div>
+        <div class="mock-btns">
+          <div class="mock-btn active">精神科</div>
+          <div class="mock-btn">身体科</div>
+        </div>
+      </div>
+      <div class="arrow-note">緑色になっている方が選択中です</div>
+    </div>
+  </div>
+
+  <!-- Step 4 -->
+  <div class="step">
+    <div class="step-badge">4</div>
+    <div class="step-body">
+      <h3>訪問日時を確認する</h3>
+      <p>ページを開いた時点の日時が自動で入ります。違う場合だけ修正してください。</p>
+      <div class="mock">
+        <div class="mock-label"><span class="dot">1</span>訪問日時</div>
+        <div class="mock-row">
+          <div class="mock-input" style="color:var(--text)">2026-12-17</div>
+          <div class="mock-input" style="color:var(--text)">14:30</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Step 5 -->
+  <div class="step">
+    <div class="step-badge">5</div>
+    <div class="step-body">
+      <h3>滞在時間を選ぶ</h3>
+      <p>プルダウンから滞在時間を選びます。30分を超えると赤い警告が出ます（入力ミス防止のため）。</p>
+      <div class="mock">
+        <div class="mock-label"><span class="dot">2</span>滞在時間（分）</div>
+        <div class="mock-select" style="color:var(--text)">30分 ▾</div>
+        <div class="mock-alert-green">✓ 30分以内</div>
+      </div>
+      <div style="height:8px"></div>
+      <div class="mock">
+        <div class="mock-label"><span class="dot">2</span>滞在時間（分）</div>
+        <div class="mock-select" style="color:var(--text)">60分 ▾</div>
+        <div class="mock-alert-red">⚠ 滞在時間が30分を超えています</div>
+      </div>
+      <div class="arrow-note">赤くなっても送信はできます。超過の確認用です</div>
+    </div>
+  </div>
+
+  <!-- Step 6 -->
+  <div class="step">
+    <div class="step-badge">6</div>
+    <div class="step-body">
+      <h3>実施した看護概要を入力する</h3>
+      <p><strong>ここが一番大事です。</strong>ざっくりしたメモでOKです。AIがこのメモを元に看護記録を整えます。</p>
+      <div class="mock">
+        <div class="mock-label"><span class="dot">3</span>実施した看護概要</div>
+        <textarea class="mock-textarea" readonly>表情穏やか。昨夜は23時就寝、6時起床で生活リズム安定。自炊で朝食を準備できている。母親との関係は良好で週末に電話している。デイケアに週3回通所中。リスパダール2mg朝夕服用継続、自己管理できている。血圧128/82、体重変化なし。</textarea>
+      </div>
+
+      <div class="callout callout-tip">
+        <strong>メモに入れると精度が上がる情報：</strong><br>
+        ・表情や様子（穏やか、暗い、イライラしている等）<br>
+        ・睡眠（就寝・起床時間、中途覚醒の有無）<br>
+        ・食事（自炊できているか、食欲の有無）<br>
+        ・服薬状況（薬名、自己管理の可否）<br>
+        ・対人関係（家族との関係、通所状況）<br>
+        ・身体面（バイタル、体重変化）<br>
+        ・利用者の発言（「最近眠れている」等）
+      </div>
+    </div>
+  </div>
+
+  <!-- Step 7 -->
+  <div class="step">
+    <div class="step-badge">7</div>
+    <div class="step-body">
+      <h3>相談したいこと（任意）</h3>
+      <p>管理者や医師に共有したい事項があれば入力します。<strong>入力するとDiscordで黄色の警告付きで投稿</strong>されるので、管理者がすぐ気づけます。</p>
+      <div class="mock">
+        <div class="mock-label"><span class="dot">4</span>相談したいこと、悩んでいること <span style="font-size:.7rem;color:var(--muted);font-weight:400">（任意）</span></div>
+        <textarea class="mock-textarea" readonly style="min-height:50px;border-left:4px solid #d97706">服薬を自己中断している可能性あり。次回受診時に主治医に確認したい。</textarea>
+        <div class="mock-alert-yellow">💬 相談事項が管理者に共有されます</div>
+      </div>
+      <div class="arrow-note">入力するとカードの左側に黄色い線が表示されます</div>
+    </div>
+  </div>
+
+  <!-- Step 8 -->
+  <div class="step">
+    <div class="step-badge">8</div>
+    <div class="step-body">
+      <h3>「報告を送信」ボタンを押す</h3>
+      <p>すべて入力したら送信ボタンを押します。<strong>AIが記録を生成するため5〜10秒ほどかかります。</strong>画面が切り替わるまでお待ちください。</p>
+      <div class="mock">
+        <div class="mock-submit">報告を送信</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<div class="section" id="types">
+  <div class="section-num">4</div>
+  <h2>精神科と身体科のちがい</h2>
+  <p>訪問種別によって、AIが生成する記録の種類が変わります。</p>
+
+  <table class="compare">
+    <tr>
+      <th>AIが生成する記録</th>
+      <th>身体科</th>
+      <th>精神科</th>
+    </tr>
+    <tr>
+      <td>SOAP（観察記録）</td>
+      <td class="mark">○</td>
+      <td class="mark">○</td>
+    </tr>
+    <tr>
+      <td>生活リズムの確立</td>
+      <td class="dim">—</td>
+      <td class="mark">○</td>
+    </tr>
+    <tr>
+      <td>家事能力、社会技能等の獲得</td>
+      <td class="dim">—</td>
+      <td class="mark">○</td>
+    </tr>
+    <tr>
+      <td>対人関係の改善（家族含む）</td>
+      <td class="dim">—</td>
+      <td class="mark">○</td>
+    </tr>
+    <tr>
+      <td>社会資源活用の支援</td>
+      <td class="dim">—</td>
+      <td class="mark">○</td>
+    </tr>
+    <tr>
+      <td>薬物療法継続への援助</td>
+      <td class="dim">—</td>
+      <td class="mark">○</td>
+    </tr>
+    <tr>
+      <td>身体合併症の発症・悪化の防止</td>
+      <td class="dim">—</td>
+      <td class="mark">○</td>
+    </tr>
+    <tr>
+      <td>その他</td>
+      <td class="dim">—</td>
+      <td class="mark">○</td>
+    </tr>
+    <tr>
+      <td>GAFスコア</td>
+      <td class="dim">—</td>
+      <td class="mark">○</td>
+    </tr>
+  </table>
+
+  <div class="callout callout-info">
+    精神科7項目はカイポケの「精神科」欄にそのまま貼り付けできます。AIがメモ内容を各項目に自動振り分けするので、メモにはできるだけ多くの情報を入れてください。
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<div class="section" id="result">
+  <div class="section-num">5</div>
+  <h2>完了画面の使い方</h2>
+  <p>送信が完了すると、AIが生成した看護記録が表示されます。ここからカイポケにコピー＆ペーストします。</p>
+
+  <!-- SOAP結果のモック -->
+  <h3 style="font-size:.95rem;margin:20px 0 8px">観察記録 SOAP</h3>
+  <p style="font-size:.9rem;color:var(--text2);margin-bottom:8px">すべての訪問種別で表示されます。右上の「コピー」ボタンでコピーし、カイポケの<strong>「観察記録」欄</strong>に貼り付けます。</p>
+
+  <div class="mock-result">
+    <div class="mock-result-header">
+      <div class="icon">✅</div>
+      <h4>報告を送信しました</h4>
+      <span style="display:inline-block;margin-top:6px;background:var(--pri-l);color:var(--pri);padding:4px 12px;border-radius:16px;font-size:.8rem;font-weight:600">✓ Discord送信済み</span>
+    </div>
+
+    <div style="font-size:.8rem;font-weight:600;color:var(--text2);margin-bottom:6px">📋 観察記録 SOAP（AI生成）</div>
+    <div class="mock-soap">
+      <div class="mock-copy">コピー</div>
+      S）「最近よく眠れている」と話される。<br><br>
+      O）<br>
+      ・表情：穏やかである。<br>
+      ・睡眠：23時就寝、6時起床。生活リズムは安定。<br>
+      ・食事：自炊で朝食を準備できている。<br>
+      ・服薬：リスパダール2mg朝夕服用継続、自己管理可。<br>
+      ・身体：血圧128/82、体重変化なし。<br>
+      ・対人：母親との関係良好。デイケア週3回通所中。<br><br>
+      A）生活リズム安定、服薬自己管理良好。<br><br>
+      P）現状の生活リズムおよび服薬継続を支援。
+    </div>
+    <div class="arrow-note">「コピー」ボタンを押す → カイポケの「観察記録」欄に貼り付け</div>
+  </div>
+
+  <!-- 精神科記録のモック -->
+  <h3 style="font-size:.95rem;margin:24px 0 8px">精神科記録（精神科の場合のみ）</h3>
+  <p style="font-size:.9rem;color:var(--text2);margin-bottom:8px">精神科を選択した場合に表示されます。各項目ごとに「コピー」ボタンがあるので、カイポケの<strong>精神科の該当欄</strong>にそれぞれ貼り付けます。</p>
+
+  <div class="mock-result">
+    <div style="font-size:.8rem;font-weight:600;color:var(--text2);margin-bottom:10px">🧠 精神科記録（AI生成）</div>
+
+    <div class="mock-psych-item">
+      <div class="mock-psych-label">生活リズムの確立</div>
+      <div class="mock-psych-row">
+        <div class="mock-psych-text">昨夜は23時就寝、6時起床であり、生活リズムは安定している。</div>
+        <div class="mock-psych-copy">コピー</div>
+      </div>
+    </div>
+    <div class="mock-psych-item">
+      <div class="mock-psych-label">家事能力、社会技能等の獲得</div>
+      <div class="mock-psych-row">
+        <div class="mock-psych-text">自炊により朝食を準備できている。</div>
+        <div class="mock-psych-copy">コピー</div>
+      </div>
+    </div>
+    <div class="mock-psych-item">
+      <div class="mock-psych-label">対人関係の改善（家族含む）</div>
+      <div class="mock-psych-row">
+        <div class="mock-psych-text">母親との関係は良好であり、週末に電話をしている。</div>
+        <div class="mock-psych-copy">コピー</div>
+      </div>
+    </div>
+    <div class="mock-psych-item">
+      <div class="mock-psych-label">社会資源活用の支援</div>
+      <div class="mock-psych-row">
+        <div class="mock-psych-text">デイケアに週3回通所している。</div>
+        <div class="mock-psych-copy">コピー</div>
+      </div>
+    </div>
+    <div class="mock-psych-item">
+      <div class="mock-psych-label">薬物療法継続への援助</div>
+      <div class="mock-psych-row">
+        <div class="mock-psych-text">リスパダール2mgを朝夕に服用しており、自己管理できている。</div>
+        <div class="mock-psych-copy">コピー</div>
+      </div>
+    </div>
+    <div class="mock-psych-item">
+      <div class="mock-psych-label">身体合併症の発症・悪化の防止</div>
+      <div class="mock-psych-row">
+        <div class="mock-psych-text">血圧は128/82mmHgであり、体重の変化は認められない。</div>
+        <div class="mock-psych-copy">コピー</div>
+      </div>
+    </div>
+    <div class="mock-psych-item">
+      <div class="mock-psych-label">GAF</div>
+      <div class="mock-gaf">65点</div>
+    </div>
+
+    <div class="arrow-note">各項目の「コピー」→ カイポケの精神科の対応する欄に貼り付け</div>
+  </div>
+
+  <div class="callout callout-warn">
+    AIが生成した記録は<strong>あくまで下書き</strong>です。内容に誤りや不足がある場合は、カイポケに貼り付けた後に修正してください。特にGAFスコアはAIの推定値なので、ご自身の判断で調整してください。
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<div class="section" id="history">
+  <div class="section-num">6</div>
+  <h2>過去の報告を見る</h2>
+  <p>過去に送信した報告は履歴画面で確認できます。報告送信後の完了画面にも「過去の報告を見る」リンクがあります。</p>
+
+  <div class="callout callout-info">
+    <strong>履歴画面URL：</strong><br>
+    <a href="/ippo/houkoku-list" style="color:#3b82f6;word-break:break-all">https://ichikawa-shuro-dashboard.onrender.com/ippo/houkoku-list</a>
+  </div>
+
+  <div class="step">
+    <div class="step-badge">1</div>
+    <div class="step-body">
+      <h3>PINを入力してログイン</h3>
+      <p>履歴画面にアクセスすると、PINの入力を求められます。</p>
+      <table class="pin-table">
+        <tr><th>PIN</th><th>ユーザー</th><th>見える範囲</th></tr>
+        <tr><td><strong>1001</strong></td><td>滝田</td><td>自分の報告のみ</td></tr>
+        <tr><td><strong>1002</strong></td><td>劉</td><td>自分の報告のみ</td></tr>
+        <tr><td><strong>1192</strong></td><td>管理者</td><td>全員の報告</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-badge">2</div>
+    <div class="step-body">
+      <h3>報告カードを確認</h3>
+      <p>ログインすると、報告が<strong>新しい順にカード形式</strong>で表示されます。各カードには以下の情報が表示されます。</p>
+      <ul style="font-size:.9rem;color:var(--text2);padding-left:20px;margin-top:8px">
+        <li>報告者名 → 利用者名</li>
+        <li>訪問日時・滞在時間</li>
+        <li>入力したメモ</li>
+        <li>相談事項（入力した場合のみ黄色で表示）</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-badge">3</div>
+    <div class="step-body">
+      <h3>AI生成テキストを再コピー</h3>
+      <p>各カードの下にある「▶ カイポケ用テキスト（AI生成）」をタップすると、SOAP記録を展開してコピーできます。</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<div class="section" id="faq">
+  <div class="section-num">7</div>
+  <h2>よくある質問</h2>
+
+  <div class="faq">
+    <div class="faq-q">メモはどのくらい詳しく書けばいい？</div>
+    <div class="faq-a">ざっくりでOKです。ただし「表情穏やか」「23時就寝6時起床」「リスパダール2mg服用中」のように<strong>具体的な情報</strong>を入れるほど、AIの記録精度が上がります。箇条書きでも文章でも大丈夫です。</div>
+  </div>
+
+  <div class="faq">
+    <div class="faq-q">AIが生成した記録が間違っていたら？</div>
+    <div class="faq-a">カイポケに貼り付けた後に修正してください。AIはメモに書かれていない情報は生成しませんが、解釈が異なる場合があります。<strong>最終的な記録の責任はスタッフにあります。</strong></div>
+  </div>
+
+  <div class="faq">
+    <div class="faq-q">GAFスコアは信用していい？</div>
+    <div class="faq-a">AIがメモ内容から推定した<strong>参考値</strong>です。最終的なGAFスコアはスタッフの専門的判断で調整してください。</div>
+  </div>
+
+  <div class="faq">
+    <div class="faq-q">ページが表示されない・エラーになる</div>
+    <div class="faq-a">サーバー（Render無料プラン）は一定時間アクセスがないとスリープします。<strong>初回アクセス時に30秒ほどかかる場合があります。</strong>少し待ってから再読み込みしてください。</div>
+  </div>
+
+  <div class="faq">
+    <div class="faq-q">相談事項を入力するとどうなる？</div>
+    <div class="faq-a">Discordに<strong>黄色の警告付き</strong>で投稿されます。管理者がすぐに確認できるようになっています。</div>
+  </div>
+
+  <div class="faq">
+    <div class="faq-q">身体科を選んだのに精神科の記録が出ない</div>
+    <div class="faq-a">仕様通りです。身体科ではSOAP記録のみ生成されます。精神科7項目とGAFが必要な場合は、訪問種別を「精神科」に切り替えてから送信してください。</div>
+  </div>
+</div>
+
+<div class="manual-footer">
+  訪問看護ステーション いっぽ ｜ 訪問報告システム操作マニュアル
+</div>
+
+</div>
+</body>
+</html>
