@@ -207,7 +207,7 @@ async function loadReports() {
         <div class="report-name-date">
           <div class="report-avatar">${esc(initial)}</div>
           <div>
-            <div class="report-name">${esc(r.reporter)}</div>
+            <div class="report-name">${esc(r.reporter)}${r.client_name ? ' → ' + esc(r.client_name) + ' 様' : ''}</div>
             <div class="report-date">${r.visit_date} ${r.visit_time}</div>
           </div>
         </div>

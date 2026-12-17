@@ -86,6 +86,7 @@ def init_db():
         CREATE TABLE IF NOT EXISTS houkoku_reports (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             reporter TEXT NOT NULL,
+            client_name TEXT DEFAULT '',
             visit_date TEXT NOT NULL,
             visit_time TEXT NOT NULL,
             stay_minutes INTEGER NOT NULL,
@@ -108,6 +109,12 @@ def init_db():
             created_at TEXT DEFAULT (datetime('now','localtime'))
         );
         """)
+
+        # マイグレーション: houkoku_reports に client_name カラム追加
+        try:
+            conn.execute("ALTER TABLE houkoku_reports ADD COLUMN client_name TEXT DEFAULT ''")
+        except sqlite3.OperationalError:
+            pass  # 既に存在する場合は無視
 
 
 @contextmanager
@@ -333,11 +340,12 @@ def save_survey(name: str, phone: str, email: str, desired_salary: str,
 
 def save_houkoku(reporter: str, visit_date: str, visit_time: str,
                  stay_minutes: int, nursing_note: str,
-                 consultation: Optional[str], kaipoke_text: str):
+                 consultation: Optional[str], kaipoke_text: str,
+                 client_name: str = ""):
     with get_conn() as conn:
         conn.execute(
-            "INSERT INTO houkoku_reports (reporter, visit_date, visit_time, stay_minutes, nursing_note, consultation, kaipoke_text) VALUES (?, ?, ?, ?, ?, ?, ?)",
-            (reporter, visit_date, visit_time, stay_minutes, nursing_note, consultation, kaipoke_text)
+            "INSERT INTO houkoku_reports (reporter, client_name, visit_date, visit_time, stay_minutes, nursing_note, consultation, kaipoke_text) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+            (reporter, client_name, visit_date, visit_time, stay_minutes, nursing_note, consultation, kaipoke_text)
         )
 
 

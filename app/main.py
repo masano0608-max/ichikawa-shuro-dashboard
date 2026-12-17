@@ -495,6 +495,7 @@ class GanttSaveRequest(BaseModel):
 
 class HoukokuRequest(BaseModel):
     reporter: str
+    client_name: str = ""
     visit_date: str
     visit_time: str
     stay_minutes: int
@@ -578,6 +579,7 @@ def api_houkoku(body: HoukokuRequest):
     kaipoke_text = _generate_kaipoke_record(body.nursing_note, body.consultation)
 
     fields = [
+        {"name": "👤 利用者", "value": body.client_name or "（未入力）", "inline": True},
         {"name": "📅 訪問日時", "value": f"{body.visit_date} {body.visit_time}", "inline": True},
         {"name": "⏱ 滞在時間", "value": f"{body.stay_minutes}分" + (" ⚠超過" if over_30 else ""), "inline": True},
         {"name": "📝 看護記録", "value": kaipoke_text[:1024], "inline": False},
@@ -585,8 +587,9 @@ def api_houkoku(body: HoukokuRequest):
     if has_consult:
         fields.append({"name": "💬 相談したいこと、悩んでいること", "value": body.consultation[:1024], "inline": False})
 
+    embed_title = f"訪問報告（{body.reporter}）"
     embed = {
-        "title": "訪問報告",
+        "title": embed_title,
         "color": color,
         "fields": fields,
     }
@@ -612,7 +615,8 @@ def api_houkoku(body: HoukokuRequest):
 
     # DB保存
     save_houkoku(body.reporter, body.visit_date, body.visit_time,
-                 body.stay_minutes, body.nursing_note, body.consultation, kaipoke_text)
+                 body.stay_minutes, body.nursing_note, body.consultation, kaipoke_text,
+                 client_name=body.client_name)
 
     return {"ok": True, "discord_sent": discord_sent, "kaipoke_text": kaipoke_text}
 

@@ -148,6 +148,12 @@ textarea{resize:vertical;min-height:100px;line-height:1.6}
     </select>
   </div>
 
+  <!-- 利用者名 -->
+  <div class="card">
+    <div class="card-label">利用者名</div>
+    <input type="text" id="clientName" placeholder="利用者のお名前を入力">
+  </div>
+
   <!-- ① 訪問日時 -->
   <div class="card">
     <div class="card-label"><span class="num">1</span>訪問日時</div>
@@ -279,6 +285,7 @@ consultArea.addEventListener('input', () => {
 // ── 送信 ──
 async function submit() {
   const reporter = document.getElementById('reporter').value;
+  const clientName = document.getElementById('clientName').value.trim();
   const date = document.getElementById('visitDate').value;
   const time = document.getElementById('visitTime').value;
   const stay = parseInt(stayInput.value);
@@ -302,6 +309,7 @@ async function submit() {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         reporter: reporter,
+        client_name: clientName,
         visit_date: date,
         visit_time: time,
         stay_minutes: stay,
@@ -360,6 +368,7 @@ function resetForm() {
   document.getElementById('loading').style.display = 'none';
 
   // フォームリセット
+  document.getElementById('clientName').value = '';
   stayInput.value = '';
   document.getElementById('nursingNote').value = '';
   consultArea.value = '';
