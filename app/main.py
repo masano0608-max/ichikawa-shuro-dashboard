@@ -728,8 +728,8 @@ def _get_houkoku_pins() -> dict:
         return pins
     # フォールバック（環境変数未設定時）
     return {
-        "1001": {"name": "滝田", "mode": "staff"},
-        "1002": {"name": "劉", "mode": "staff"},
+        "1001": {"name": "滝田", "mode": "admin"},
+        "1002": {"name": "劉", "mode": "admin"},
         "1192": {"name": "管理者", "mode": "admin"},
     }
 
