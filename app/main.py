@@ -711,6 +711,39 @@ def api_houkoku(body: HoukokuRequest):
     return result
 
 
+class HoukokuAuthRequest(BaseModel):
+    pin: str
+
+
+# PIN → ユーザー情報（環境変数から取得、フォールバック付き）
+def _get_houkoku_pins() -> dict:
+    raw = os.environ.get("HOUKOKU_PINS", "")
+    if raw:
+        # 形式: "1001:滝田:staff,1002:劉:staff,1192:管理者:admin"
+        pins = {}
+        for entry in raw.split(","):
+            parts = entry.strip().split(":")
+            if len(parts) == 3:
+                pins[parts[0]] = {"name": parts[1], "mode": parts[2]}
+        return pins
+    # フォールバック（環境変数未設定時）
+    return {
+        "1001": {"name": "滝田", "mode": "staff"},
+        "1002": {"name": "劉", "mode": "staff"},
+        "1192": {"name": "管理者", "mode": "admin"},
+    }
+
+
+@app.post("/api/houkoku/auth")
+def api_houkoku_auth(body: HoukokuAuthRequest):
+    """PIN認証（サーバーサイド）"""
+    pins = _get_houkoku_pins()
+    user = pins.get(body.pin)
+    if not user:
+        raise HTTPException(status_code=401, detail="PINが違います")
+    return {"name": user["name"], "mode": user["mode"]}
+
+
 @app.get("/api/houkoku/list")
 def api_houkoku_list(reporter: Optional[str] = None):
     if reporter:

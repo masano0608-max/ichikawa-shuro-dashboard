@@ -156,23 +156,32 @@ body{font-family:'Noto Sans JP',sans-serif;background:var(--bg);color:var(--text
 <div class="toast" id="toast"></div>
 
 <script>
-const PINS = {
-  '1001': {name: '滝田', mode: 'staff'},
-  '1002': {name: '劉', mode: 'staff'},
-  '1192': {name: '管理者', mode: 'admin'},
-};
 let currentMode = '';
 let currentName = '';
 
 document.getElementById('loginPin').focus();
 
-function login() {
+async function login() {
   const pin = document.getElementById('loginPin').value;
-  const user = PINS[pin];
-  if (!user) { alert('PINが違います'); document.getElementById('loginPin').value = ''; return; }
-  currentMode = user.mode;
-  currentName = user.name;
-  loadReports();
+  if (!pin) return;
+  try {
+    const res = await fetch('/api/houkoku/auth', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({pin})
+    });
+    if (!res.ok) {
+      alert('PINが違います');
+      document.getElementById('loginPin').value = '';
+      return;
+    }
+    const user = await res.json();
+    currentMode = user.mode;
+    currentName = user.name;
+    loadReports();
+  } catch (e) {
+    alert('認証に失敗しました');
+  }
 }
 
 async function loadReports() {
